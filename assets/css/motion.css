@@ -1,0 +1,233 @@
+/* ============================================================
+   MOBILE CART PH — Motion
+   The stylesheet half of the three reusable motion modules. Self-contained:
+   copy this file and assets/js/{reveal,reveal-elements,parallax}.js into
+   another project and they work with no other CSS.
+
+   Every module hides its targets only under .js, which each page sets inline
+   in <head>, so with JS off the content is simply visible.
+   ============================================================ */
+
+:root {
+  /* text reveal (reveal.js) */
+  --reveal-duration: 900ms;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Room for descenders inside the mask. The cut sits on the baseline, so
+     without this a 'g' or 'y' stays clipped after the line has landed.
+     Tight line-heights need more than you'd expect — raise it per-element
+     if a glyph still gets cut. */
+  --reveal-bleed: 0.2em;
+
+  /* element reveal (reveal-elements.js) */
+  --reveal-block-duration: 700ms;
+  --reveal-distance: 24px;
+  /* the cinematic variants travel further and take longer */
+  --reveal-cine-duration: 1400ms;
+  --reveal-cine-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* the blur clears in this share of an element's reveal, so the picture
+     is sharp before it has finished moving */
+  --reveal-blur-share: 0.6;
+}
+
+/* ============================================================
+   TEXT REVEAL — assets/js/reveal.js
+   Cuts the text at its base and slides it up into view, line by line or
+   word by word. Drive it with data-reveal-text (see that file).
+   ============================================================ */
+
+/* Hide targets until the module has masked them, so the finished text never
+   flashes first. */
+.js [data-reveal-text] { visibility: hidden; }
+.js [data-reveal-text].is-reveal-ready { visibility: visible; }
+
+/* Line mode stacks masks in a flex column: block siblings would collapse the
+   negative bleed margins into each other and shift every line up. */
+[data-reveal-text].is-reveal-ready:not([data-reveal-text="words"]) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Centred headings keep their centring once they become a flex column. */
+.text-center [data-reveal-text].is-reveal-ready:not([data-reveal-text="words"]) {
+  align-items: center;
+}
+
+.reveal__line {
+  display: block;
+  overflow: hidden;
+  /* padding opens the mask, the matching negative margin gives the space
+     back, so adding a reveal never moves the surrounding layout */
+  padding-bottom: var(--reveal-bleed);
+  margin-bottom: calc(-1 * var(--reveal-bleed));
+}
+
+/* One mask per word — reflows on its own, no re-measuring needed. */
+.reveal__line--word {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.reveal__inner {
+  display: block;
+  /* Far enough down to clear the mask AND the bleed opened below it, or the
+     top edge of every unrevealed line shows as a sliver under its mask. */
+  transform: translateY(calc(100% + var(--reveal-bleed)));
+  transition: transform var(--reveal-duration) var(--reveal-ease);
+  will-change: transform;
+}
+
+.is-revealed .reveal__inner {
+  transform: none;
+  will-change: auto;
+}
+
+/* Applied while the module re-splits an already-revealed element (a reflow, a
+   late font). Beats the inline delay/duration split() writes, so restoring the
+   landed state can't animate — or worse, sit out the delay and blink. */
+.is-reveal-instant .reveal__inner {
+  transition: none !important;
+}
+
+/* ============================================================
+   ELEMENT REVEAL — assets/js/reveal-elements.js
+   Moves whole blocks, not lines. The starting pose is a custom property, so
+   a new direction is one line here and nothing in the script.
+   ============================================================ */
+.js [data-reveal] {
+  --reveal-from: translate3d(0, var(--reveal-distance), 0);
+  --reveal-filter: none;
+  opacity: 0;
+  transform: var(--reveal-from);
+  filter: var(--reveal-filter);
+  transition:
+    opacity var(--reveal-block-duration) ease,
+    transform var(--reveal-block-duration) var(--reveal-ease),
+    filter calc(var(--reveal-block-duration) * var(--reveal-blur-share)) ease-out,
+    clip-path var(--reveal-block-duration) var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal="fade"]  { --reveal-from: none; }
+.js [data-reveal="down"]  { --reveal-from: translate3d(0, calc(-1 * var(--reveal-distance)), 0); }
+.js [data-reveal="left"]  { --reveal-from: translate3d(calc(-1.5 * var(--reveal-distance)), 0, 0); }
+.js [data-reveal="right"] { --reveal-from: translate3d(calc(1.5 * var(--reveal-distance)), 0, 0); }
+.js [data-reveal="scale"] { --reveal-from: scale(0.94); }
+
+/* ---------- Cinematic variants ----------
+   Longer, softer and further — for product shots and hero pictures rather
+   than for cards. Each layer of a separated asset can take a different one,
+   with its own data-reveal-delay / data-reveal-duration, so a composition
+   assembles itself piece by piece instead of arriving as one block.
+
+     rise    comes up from well below, out of a blur
+     sink    drops in from above, out of a blur
+     zoom    settles from slightly too close
+     tilt    swings up into place from a turn
+     from-left / from-right   travels in from the side, out of a blur
+     wipe    uncovers from the bottom edge up (no fade)
+     wipe-left  uncovers from the left edge across */
+.js [data-reveal="rise"],
+.js [data-reveal="sink"],
+.js [data-reveal="zoom"],
+.js [data-reveal="tilt"],
+.js [data-reveal="from-left"],
+.js [data-reveal="from-right"],
+.js [data-reveal^="wipe"] {
+  --reveal-block-duration: var(--reveal-cine-duration);
+  --reveal-ease: var(--reveal-cine-ease);
+}
+
+.js [data-reveal="rise"]       { --reveal-from: translate3d(0, 120px, 0); --reveal-filter: blur(12px); }
+.js [data-reveal="sink"]       { --reveal-from: translate3d(0, -120px, 0); --reveal-filter: blur(12px); }
+.js [data-reveal="zoom"]       { --reveal-from: scale(1.14); --reveal-filter: blur(8px); }
+.js [data-reveal="tilt"]       { --reveal-from: translate3d(0, 90px, 0) rotate(-14deg); --reveal-filter: blur(6px); }
+.js [data-reveal="from-left"]  { --reveal-from: translate3d(-160px, 0, 0); --reveal-filter: blur(10px); }
+.js [data-reveal="from-right"] { --reveal-from: translate3d(160px, 0, 0); --reveal-filter: blur(10px); }
+
+/* The wipe clips the element's CONTENTS, never the element itself: a target
+   that is fully clipped away reads as 0% visible to IntersectionObserver in
+   Chrome, so it would never be revealed. */
+.js [data-reveal^="wipe"] {
+  --reveal-from: scale(1.08);
+  opacity: 1;
+}
+
+.js [data-reveal^="wipe"] > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--reveal-block-duration) var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal="wipe-left"] > * { clip-path: inset(0 100% 0 0); }
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.js [data-reveal^="wipe"].is-visible > * { clip-path: inset(0 0 0 0); }
+
+/* ============================================================
+   PARALLAX — assets/js/parallax.js
+   The script writes its offset to --parallax and nothing else, so an element
+   that already carries a transform of its own keeps it by composing the two:
+
+     transform: translateY(-50%) translate3d(0, var(--parallax, 0px), 0);
+
+   An element that moves needs room to move into. .parallax-bleed gives a
+   full-bleed background that room — taller than its frame and pulled back
+   up — so its own edge never comes into view. Size the overhang to at least
+   the data-parallax-max you give it.
+   ============================================================ */
+[data-parallax] {
+  transform:
+    translate3d(var(--parallax-x, 0px), var(--parallax, 0px), 0)
+    rotate(var(--parallax-rotate, 0deg));
+  will-change: transform;
+}
+
+[data-parallax-axis="x"] {
+  transform: translate3d(var(--parallax, 0px), 0, 0);
+}
+
+.parallax-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-bleed {
+  --parallax-room: 12%;
+  position: absolute;
+  top: calc(-1 * var(--parallax-room));
+  left: 0;
+  width: 100%;
+  height: calc(100% + 2 * var(--parallax-room));
+  max-width: none;
+  object-fit: cover;
+}
+
+/* ============================================================
+   REDUCED MOTION — every module lands at rest, no movement.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal__inner {
+    transform: none;
+    transition: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .js [data-reveal^="wipe"] > * {
+    clip-path: none;
+    transition: none;
+  }
+
+  [data-parallax] { transform: none; }
+}

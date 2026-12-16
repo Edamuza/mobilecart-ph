@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+__pycache__/
+# never commit TLS keys
+*.pem
+*.key

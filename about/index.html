@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — MobileCart PH</title>
+  <meta name="description" content="The story behind MobileCart PH: a gadget store started by two people who couldn't find a phone during lockdown. Here's who we are and how we work." />
+  <link rel="icon" href="../assets/images/brand/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=2" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=2" />
+  <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page-about">
+
+  <!-- ================= HEADER (Figma 899:86) ================= -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../" aria-label="MobileCart PH home">
+        <img src="../assets/images/brand/logo-nav.webp" alt="MobileCart" width="130" height="26" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../about/" aria-current="page">About</a>
+        <a href="../products/">Shop</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="#" aria-label="Cart"><img src="../assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
+        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO (Figma 887:20) ================= -->
+    <section class="about-hero">
+      <div class="about-hero__bg" data-parallax="0.35" data-parallax-max="120" aria-hidden="true">
+        <img width="1281" height="941" src="../assets/images/about/store.webp" alt="" fetchpriority="high" />
+      </div>
+      <div class="about-hero__copy">
+        <h1 class="about-hero__title" data-reveal-text>The story behind <em>MobileCart PH</em></h1>
+        <p class="about-hero__lead" data-reveal-text="words" data-reveal-delay="300" data-reveal-stagger="20">A gadget store started by two people who couldn&rsquo;t find a phone during lockdown. Here&rsquo;s who we are and how we work.</p>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT STARTED (Figma 887:24 + abt-2-img) =================
+         Three MacBook cut-outs slide in one after another and part as you scroll. -->
+    <section class="started">
+      <div class="started__copy">
+        <h2 class="split-title" data-reveal-text>How It Started</h2>
+        <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="10">In mid-2020, as the pandemic shuttered malls and physical stores, Prince and Valeri recognized a massive demand for reliable devices to support remote work and study-from-home setups. MobileCart began humbly as an Instagram-only shop, sourcing sealed, authentic Apple products and delivering them safely around Metro Manila.</p>
+      </div>
+      <div class="macs">
+        <div class="layer mac-1" data-parallax="0.18" data-parallax-x="-0.03"><div data-reveal="from-right" data-reveal-delay="150" data-reveal-duration="1500"><img width="814" height="716" src="../assets/images/about/mac-1.webp" alt="MacBook Pro in Space Black" decoding="async" fetchpriority="high" /></div></div>
+        <div class="layer mac-2" data-parallax="0.08" data-parallax-x="0.04" data-parallax-rotate="1"><div data-reveal="from-right" data-reveal-delay="380" data-reveal-duration="1500"><img width="796" height="714" src="../assets/images/about/mac-2.webp" alt="MacBook Air in Sky Blue" decoding="async" fetchpriority="high" /></div></div>
+        <div class="layer mac-3" data-parallax="-0.03" data-parallax-rotate="-1"><div data-reveal="rise" data-reveal-delay="620" data-reveal-duration="1600"><img width="946" height="714" src="../assets/images/about/mac-3.webp" alt="MacBook Air in Yellow" decoding="async" fetchpriority="high" /></div></div>
+      </div>
+    </section>
+
+    <!-- ================= WHY "MOBILECART PH"? (Figma 887:30) ================= -->
+    <section class="why-name">
+      <div class="layer why-name__art" data-parallax="0.1" data-parallax-max="80"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="1800"><img width="1248" height="923" src="../assets/images/about/cart-podium.webp" alt="Apple devices on a glowing podium under the MobileCart logo" decoding="async" loading="lazy" /></div></div>
+      <div class="why-name__copy">
+        <h2 class="split-title" data-reveal-text>Why &ldquo;MobileCart PH&rdquo;?</h2>
+        <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="10">You might have known us as Apple Cart PH. As the shop grew beyond one brand and one product line, the name became MobileCart PH — a cart for every mobile gadget, from the Philippines. Same owners, same team, same store. If you see &ldquo;Apple Cart PH&rdquo; on an old post, that&rsquo;s still us.</p>
+      </div>
+    </section>
+
+    <!-- ================= HOW WE DO THINGS (Figma 887:36 + abt-4-img) ================= -->
+    <section class="approach">
+      <!-- TEMPORARILY REMOVED — the three iPhone cut-outs that bled in from
+           the band's top edge. Restore by uncommenting; the layout rules for
+           .approach__iphones are still in the stylesheet.
+      <div class="approach__iphones">
+        <div class="layer iphone-1" data-parallax="0.22"><div data-reveal="sink" data-reveal-duration="1500"><img width="534" height="1352" src="../assets/images/about/iphone-1.webp" alt="iPhone 17 Pro in Silver" decoding="async" loading="lazy" /></div></div>
+        <div class="layer iphone-2" data-parallax="0.1"><div data-reveal="sink" data-reveal-delay="200" data-reveal-duration="1700"><img width="602" height="1284" src="../assets/images/about/iphone-2.webp" alt="iPhone 17 Pro in Deep Blue" decoding="async" loading="lazy" /></div></div>
+        <div class="layer iphone-3" data-parallax="0.16" data-parallax-rotate="1"><div data-reveal="sink" data-reveal-delay="400" data-reveal-duration="1600"><img width="420" height="1314" src="../assets/images/about/iphone-3.webp" alt="iPhone 17 in Pink" decoding="async" loading="lazy" /></div></div>
+      </div>
+      -->
+      <div class="approach__head">
+        <h2 class="approach__title" data-reveal-text>How We Do Things</h2>
+        <p data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="16">Sealed units, fast replies, honest advice, and help setting up before you leave. That&rsquo;s the whole approach.</p>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal="from-left" data-reveal-delay="0">
+          <h3 class="step__title">1. Sealed, with warranty</h3>
+          <p class="body-copy">Every brand-new unit is sealed and comes with 1-year Apple warranty.</p>
+        </li>
+        <li class="step" data-reveal="from-left" data-reveal-delay="140">
+          <h3 class="step__title">2. Fast replies</h3>
+          <p class="body-copy">Message us on Facebook or Instagram and a real person answers, during store hours.</p>
+        </li>
+        <li class="step" data-reveal="from-left" data-reveal-delay="280">
+          <h3 class="step__title">3. Honest advice</h3>
+          <p class="body-copy">If a cheaper model does what you need, we&rsquo;ll say so.</p>
+        </li>
+        <li class="step" data-reveal="from-left" data-reveal-delay="420">
+          <h3 class="step__title">4. Set up before you leave</h3>
+          <p class="body-copy">Walk in and we&rsquo;ll help you transfer, sign in and check everything works.</p>
+        </li>
+      </ol>
+      <!-- TEMPORARILY REMOVED — the iPad lineup that sat under the cards.
+      <div class="layer approach__ipads" data-parallax="0.06" data-parallax-max="40"><div data-reveal="from-left" data-reveal-delay="300" data-reveal-duration="1700"><img width="1028" height="1108" src="../assets/images/about/ipad-lineup.webp" alt="iPad Air in four colours" decoding="async" loading="lazy" /></div></div>
+      -->
+    </section>
+
+    <!-- ================= REVIEWS (Figma 887:58) ================= -->
+    <section class="reviews">
+      <div class="reviews__head">
+        <h2 class="reviews__title" data-reveal-text>Don&rsquo;t Take Our Word For It</h2>
+        <p class="reviews__sub" data-reveal="fade" data-reveal-delay="200">Trusted by over 250+ certified local tech buyers, content creators, and local collectives.</p>
+      </div>
+      <div class="reviews__track">
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="0" style="margin:0">
+          <blockquote>&ldquo;Honest pricing and reliable warranties. Truly a breath of fresh air in the local gadget space. They even helped me transfer all my work files seamlessly.&rdquo;</blockquote>
+          <figcaption><cite>— Team Paswerte Endorsed Partner</cite></figcaption>
+        </figure>
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="130" style="margin:0">
+          <blockquote>&ldquo;Sealed, authenticated devices. Unbeatable local warranty support. They actually pick up the phone when you call!&rdquo;</blockquote>
+          <figcaption><cite>— TechReview PH</cite></figcaption>
+        </figure>
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="260" style="margin:0">
+          <blockquote>&ldquo;The absolute best dynamic trade-in experience I&rsquo;ve had. Fair assessment, transparent pricing, and they had my new device ready in 20 minutes.&rdquo;</blockquote>
+          <figcaption><cite>— Ryan C., Quezon City</cite></figcaption>
+        </figure>
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="390" style="margin:0">
+          <blockquote>&ldquo;Excellent customer service! Valeri and the Katipunan team are extremely accommodating. Highly recommended gadget source.&rdquo;</blockquote>
+          <figcaption><cite>— Anna L., Pasig</cite></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= THE STORE ON KATIPUNAN (Figma 887:77) ================= -->
+    <section class="store">
+      <div class="store__photo" data-reveal="wipe-left" data-reveal-duration="1600">
+        <div class="frame-fill" data-parallax="0.1" data-parallax-max="60">
+          <img width="1281" height="941" src="../assets/images/about/store.webp" alt="The MobileCart store on Katipunan Avenue" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="store__copy">
+        <h2 class="split-title" data-reveal-text>The store on Katipunan</h2>
+        <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="8">We&rsquo;re at 42C Katipunan Ave., White Plains, Quezon City — the southern end of Katipunan near the White Plains junction, a few minutes from Eastwood. Come in, look at the unit, ask anything, and take it home. Open Monday to Sunday, 9:30am to 8:30pm. If you&rsquo;d rather not wait, message us to reserve and we&rsquo;ll have it ready when you arrive.</p>
+        <p class="store__meta" data-reveal="fade" data-reveal-delay="400">
+          <span><img src="../assets/images/icons/clock-sm.svg" alt="" />9:30 AM - 8:30 PM DAILY</span>
+          <span><img src="../assets/images/icons/screwdriver-wrench.svg" alt="" />IN-STORE DATA MIGRATION</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FIND US ONLINE (Figma 887:94) ================= -->
+    <section class="online">
+      <div class="online__copy">
+        <h2 class="split-title" data-reveal-text>Find Us Online</h2>
+        <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="14">@mobilecart.ph on Instagram, Facebook, and Tiktok are the official places to reach us.</p>
+        <div data-reveal data-reveal-delay="300"><a class="btn" href="https://www.instagram.com/mobilecart.ph/">Follow @mobilecart.ph</a></div>
+      </div>
+      <div class="layer online__art" data-parallax="-0.08" data-parallax-max="60"><div data-reveal="rise" data-reveal-delay="150" data-reveal-duration="1800"><img width="1672" height="881" src="../assets/images/about/find-online.webp" alt="Apple devices around an Instagram logo and the MobileCart app icon" decoding="async" loading="lazy" /></div></div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER (Figma 899:374) ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="footer-brand">
+          <a href="../" aria-label="MobileCart PH home"><img class="footer-brand__logo" src="../assets/images/brand/logo-footer.webp" alt="MobileCart" width="283" height="58" loading="lazy" /></a>
+          <p class="footer-brand__note">An independent Apple gadget store in Quezon City. Walk in, reserve for pick-up, or order by message with delivery nationwide.</p>
+          <ul class="footer-contact">
+            <li><img src="../assets/images/icons/location.svg" alt="" /><span><b>Store:</b> 42C Katipunan Ave, White Plains, Quezon City, Philippines, 1110</span></li>
+            <li><img src="../assets/images/icons/email.svg" alt="" /><span><b>Service:</b> <a href="mailto:admin@mobilecartph.com">admin@mobilecartph.com</a></span></li>
+            <li><img src="../assets/images/icons/phone.svg" alt="" /><span><b>Mobile:</b> <a href="tel:+639498211481">(+63) 949 821 1481</a></span></li>
+          </ul>
+        </div>
+          <ul class="footer-col">
+            <li class="footer-col__head">Shop Apple</li>
+            <li><a href="../products/iphone/">iPhone</a></li>
+            <li><a href="../products/ipad/">iPad</a></li>
+            <li><a href="../products/mac/">Macbook &amp; Mac</a></li>
+            <li><a href="../products/accessories/">Apple Watch</a></li>
+            <li><a href="../products/accessories/">AirPods</a></li>
+            <li><a href="../products/accessories/">Apple Accessories</a></li>
+          </ul>
+          <ul class="footer-col">
+            <li class="footer-col__head">Protection Plans</li>
+            <li><a href="#">Screen Guards</a></li>
+            <li><a href="#">Rugged Shields</a></li>
+            <li><a href="#">AppleCare Protection</a></li>
+            <li><a href="#">Repair Warranty</a></li>
+            <li><a href="#">Diagnostic Support</a></li>
+          </ul>
+          <ul class="footer-col">
+            <li class="footer-col__head">Customer Support</li>
+            <li><a href="../contact/#find-us">Store Locator</a></li>
+            <li><a href="#">Authorized Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+      </div>
+
+      <div class="site-footer__mid">
+        <form class="newsletter" action="#" method="post">
+          <label class="newsletter__label" for="newsletter-email">Newsletter</label>
+          <div class="newsletter__field">
+            <input id="newsletter-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="socials">
+          <a href="#" aria-label="MobileCart PH on Facebook"><img src="../assets/images/icons/facebook.svg" alt="" /></a>
+          <a href="https://www.instagram.com/mobilecart.ph/" aria-label="MobileCart PH on Instagram"><img src="../assets/images/icons/instagram.svg" alt="" /></a>
+          <a href="#" aria-label="MobileCart PH on TikTok"><img src="../assets/images/icons/tiktok.svg" alt="" /></a>
+        </div>
+      </div>
+
+      <p class="site-footer__legal">&copy; <span data-year>2026</span> MobileCart PH. All rights reserved. Designated trademarks and brands are the property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/reveal.js?v=2"></script>
+  <script src="../assets/js/reveal-elements.js?v=2"></script>
+  <script src="../assets/js/parallax.js?v=2"></script>
+  <script src="../assets/js/main.js?v=2"></script>
+</body>
+</html>

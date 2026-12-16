@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — MobileCart PH</title>
+  <meta name="description" content="Visit MobileCart PH at 42C Katipunan Ave, White Plains, Quezon City, call (+63) 949 821 1481 or send us a message." />
+  <link rel="icon" href="../assets/images/brand/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=2" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=2" />
+  <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page-contact">
+
+  <!-- ================= HEADER (Figma 899:86) ================= -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../" aria-label="MobileCart PH home">
+        <img src="../assets/images/brand/logo-nav.webp" alt="MobileCart" width="130" height="26" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../about/">About</a>
+        <a href="../products/">Shop</a>
+        <a href="../contact/" aria-current="page">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="#" aria-label="Cart"><img src="../assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
+        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= CONTACT INFORMATION | FORM (Figma 887:185) =================
+         One band, two columns: the details on the left, the form on the right.
+         They only stack on phones and small tablets. -->
+    <section class="contact-main">
+      <div class="contact-info">
+        <div class="contact-info__head">
+          <h1 class="split-title" data-reveal-text>Contact Information</h1>
+          <p data-reveal="fade" data-reveal-delay="200">See the contact information below.</p>
+        </div>
+        <div class="info-card" data-reveal="from-left" data-reveal-delay="0">
+          <img src="../assets/images/icons/clock.svg" alt="" />
+          <div><p class="info-card__label">Store Hours</p><p class="info-card__value">Mon – Sun: 9:30 AM – 8:30 PM</p></div>
+        </div>
+        <a class="info-card" href="tel:+639498211481" data-reveal="from-left" data-reveal-delay="120">
+          <img src="../assets/images/icons/mobile.svg" alt="" />
+          <div><p class="info-card__label">Mobile</p><p class="info-card__value">(+63) 949 821 1481</p></div>
+        </a>
+        <a class="info-card" href="mailto:admin@mobilecartph.com" data-reveal="from-left" data-reveal-delay="240">
+          <img src="../assets/images/icons/email-lg.svg" alt="" />
+          <div><p class="info-card__label">Email Address</p><p class="info-card__value">admin@mobilecartph.com</p></div>
+        </a>
+        <a class="info-card" href="#find-us" data-reveal="from-left" data-reveal-delay="360">
+          <img src="../assets/images/icons/location-lg.svg" alt="" />
+          <div><p class="info-card__label">Main Store Location</p><p class="info-card__value">42C Katipunan Ave, White Plains, Quezon City</p></div>
+        </a>
+      </div>
+
+      <form class="message-card" action="mailto:admin@mobilecartph.com" method="post" enctype="text/plain" data-reveal="from-right" data-reveal-delay="200">
+        <div class="message-card__head">
+          <h2 class="split-title">Send a Message</h2>
+          <p>Please fill out the form below and our team will get back to you within 24 hours.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="first-name">First Name</label><input id="first-name" name="first_name" placeholder="Enter first name" autocomplete="given-name" required /></div>
+          <div class="field"><label for="last-name">Last Name</label><input id="last-name" name="last_name" placeholder="Enter last name" autocomplete="family-name" /></div>
+          <div class="field field--wide"><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
+          <div class="field field--wide"><label for="subject">Subject</label><input id="subject" name="subject" placeholder="How can we help you?" /></div>
+          <div class="field field--wide"><label for="message">Message</label><textarea id="message" name="message" placeholder="Type your detailed message here..." required></textarea></div>
+        </div>
+        <button class="btn btn--block" type="submit">Submit Message</button>
+      </form>
+    </section>
+
+    <!-- ================= WHERE TO FIND US (Figma 887:243) ================= -->
+    <section class="find-us" id="find-us">
+      <h2 class="split-title find-us__title" data-reveal-text>Where to Find Us</h2>
+      <!-- No reveal on the map: a third-party frame should never depend on a
+           scroll trigger to become visible. -->
+      <div class="find-us__map">
+        <iframe title="Google map of MobileCart PH, 42C Katipunan Ave, White Plains, Quezon City" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m4!2m1!1s42C+Katipunan+Ave,+White+Plains,+Quezon+City,+Philippines!5e0!6i17" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <p class="find-us__actions" data-reveal="fade" data-reveal-delay="300">
+        <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=42C+Katipunan+Ave,+White+Plains,+Quezon+City,+Philippines" target="_blank" rel="noopener">Get directions</a>
+        <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=42C+Katipunan+Ave,+White+Plains,+Quezon+City,+Philippines" target="_blank" rel="noopener">Open in Google Maps</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER (Figma 899:374) ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="footer-brand">
+          <a href="../" aria-label="MobileCart PH home"><img class="footer-brand__logo" src="../assets/images/brand/logo-footer.webp" alt="MobileCart" width="283" height="58" loading="lazy" /></a>
+          <p class="footer-brand__note">An independent Apple gadget store in Quezon City. Walk in, reserve for pick-up, or order by message with delivery nationwide.</p>
+          <ul class="footer-contact">
+            <li><img src="../assets/images/icons/location.svg" alt="" /><span><b>Store:</b> 42C Katipunan Ave, White Plains, Quezon City, Philippines, 1110</span></li>
+            <li><img src="../assets/images/icons/email.svg" alt="" /><span><b>Service:</b> <a href="mailto:admin@mobilecartph.com">admin@mobilecartph.com</a></span></li>
+            <li><img src="../assets/images/icons/phone.svg" alt="" /><span><b>Mobile:</b> <a href="tel:+639498211481">(+63) 949 821 1481</a></span></li>
+          </ul>
+        </div>
+          <ul class="footer-col">
+            <li class="footer-col__head">Shop Apple</li>
+            <li><a href="../products/iphone/">iPhone</a></li>
+            <li><a href="../products/ipad/">iPad</a></li>
+            <li><a href="../products/mac/">Macbook &amp; Mac</a></li>
+            <li><a href="../products/accessories/">Apple Watch</a></li>
+            <li><a href="../products/accessories/">AirPods</a></li>
+            <li><a href="../products/accessories/">Apple Accessories</a></li>
+          </ul>
+          <ul class="footer-col">
+            <li class="footer-col__head">Protection Plans</li>
+            <li><a href="#">Screen Guards</a></li>
+            <li><a href="#">Rugged Shields</a></li>
+            <li><a href="#">AppleCare Protection</a></li>
+            <li><a href="#">Repair Warranty</a></li>
+            <li><a href="#">Diagnostic Support</a></li>
+          </ul>
+          <ul class="footer-col">
+            <li class="footer-col__head">Customer Support</li>
+            <li><a href="../contact/#find-us">Store Locator</a></li>
+            <li><a href="#">Authorized Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+      </div>
+
+      <div class="site-footer__mid">
+        <form class="newsletter" action="#" method="post">
+          <label class="newsletter__label" for="newsletter-email">Newsletter</label>
+          <div class="newsletter__field">
+            <input id="newsletter-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="socials">
+          <a href="#" aria-label="MobileCart PH on Facebook"><img src="../assets/images/icons/facebook.svg" alt="" /></a>
+          <a href="https://www.instagram.com/mobilecart.ph/" aria-label="MobileCart PH on Instagram"><img src="../assets/images/icons/instagram.svg" alt="" /></a>
+          <a href="#" aria-label="MobileCart PH on TikTok"><img src="../assets/images/icons/tiktok.svg" alt="" /></a>
+        </div>
+      </div>
+
+      <p class="site-footer__legal">&copy; <span data-year>2026</span> MobileCart PH. All rights reserved. Designated trademarks and brands are the property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/reveal.js?v=2"></script>
+  <script src="../assets/js/reveal-elements.js?v=2"></script>
+  <script src="../assets/js/parallax.js?v=2"></script>
+  <script src="../assets/js/main.js?v=2"></script>
+</body>
+</html>

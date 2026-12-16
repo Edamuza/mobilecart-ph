@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MobileCart PH — Your next Apple device starts here</title>
+  <meta name="description" content="Brand-new, sealed iPhone, iPad, Mac, Apple Watch and AirPods with 1-year Apple warranty. Walk in at 42C Katipunan Ave., Quezon City, or message us — we deliver nationwide." />
+  <link rel="icon" href="assets/images/brand/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/motion.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page-home">
+
+  <!-- ================= HEADER (Figma 899:86) ================= -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="./" aria-label="MobileCart PH home">
+        <img src="assets/images/brand/logo-nav.webp" alt="MobileCart" width="130" height="26" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./" aria-current="page">Home</a>
+        <a href="about/">About</a>
+        <a href="products/">Shop</a>
+        <a href="contact/">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="#" aria-label="Cart"><img src="assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
+        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO (Figma 887:325 + hp-1-hero-img 899:2723) =================
+         The two phones are separate cut-outs: each rises on its own beat and
+         then drifts apart from the other as the page scrolls. -->
+    <section class="home-hero">
+      <div class="home-hero__copy">
+        <div class="home-hero__text">
+          <h1 class="home-hero__title" data-reveal-text data-reveal-stagger="140">Your next Apple<br />device starts here.</h1>
+          <p class="home-hero__lead" data-reveal-text="words" data-reveal-delay="380" data-reveal-stagger="18">Shop the latest iPhone, iPad, and Mac, with a full 1-year Apple warranty. Walk in at White Plains, Quezon City, or message us. Nationwide delivery available.</p>
+        </div>
+        <div class="cta-row" data-reveal-group="120">
+          <a class="btn" href="https://www.instagram.com/mobilecart.ph/" data-reveal data-reveal-delay="700">Message to Order</a>
+          <a class="link-arrow link-arrow--pad" href="products/" data-reveal data-reveal-delay="700">Explore Products</a>
+        </div>
+      </div>
+
+      <div class="home-hero__stage">
+        <div class="layer home-hero__glow" data-parallax="0.25" aria-hidden="true"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="2200"><img width="1395" height="959" src="assets/images/home/hero-glow.webp" alt="" decoding="async" fetchpriority="high" /></div></div>
+        <div class="home-hero__phones">
+          <div class="layer home-hero__back" data-parallax="0.14" data-parallax-x="-0.06" data-parallax-rotate="-0.2" aria-hidden="true"><div data-reveal="rise" data-reveal-delay="450" data-reveal-duration="1700"><img width="2412" height="3214" src="assets/images/home/hero-phone-back.webp" alt="" decoding="async" fetchpriority="high" /></div></div>
+          <div class="layer home-hero__front" data-parallax="-0.04" data-parallax-x="0.07" data-parallax-rotate="0.2"><div data-reveal="rise" data-reveal-delay="750" data-reveal-duration="1700"><img width="1024" height="1536" src="assets/images/home/hero-phone-front.webp" alt="iPhone 17 Pro in Cosmic Orange, front and back" decoding="async" fetchpriority="high" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MEET THE LATEST iPHONE (Figma 887:340 / 887:349) =================
+         Four cut-outs, four depths: they rise one after another and ripple
+         at different speeds as the band scrolls. -->
+    <section class="latest">
+      <div class="latest__head">
+        <p class="eyebrow latest__eyebrow" data-reveal="fade">New in store</p>
+        <h2 class="latest__title" data-reveal-text>Meet the latest iPhone.</h2>
+        <p class="latest__sub" data-reveal-text="words" data-reveal-delay="200" data-reveal-stagger="30">Bigger performance, brighter displays, and smarter cameras across the board. Pick the model that fits you best.</p>
+        <a class="link-arrow" href="products/iphone/" data-reveal data-reveal-delay="400">See all iPhones</a>
+      </div>
+
+      <!-- The phones are cut flat at their foot, which the fade hides only while
+           it sits on the stage's edge — so they may sink (clipped) but never
+           rise, and they don't tilt. -->
+      <div class="latest__stage">
+        <div class="layer latest__phone" data-parallax="0.05" data-parallax-max="0 80"><div data-reveal="rise" data-reveal-duration="1300"><img width="988" height="988" src="assets/images/home/latest-iphone-1.webp" alt="iPhone 17 Pro Max in Cosmic Orange" decoding="async" loading="lazy" /></div></div>
+        <div class="layer latest__phone" data-parallax="0.13" data-parallax-max="0 80"><div data-reveal="rise" data-reveal-delay="160" data-reveal-duration="1500"><img width="988" height="988" src="assets/images/home/latest-iphone-2.webp" alt="iPhone 17 Pro in Deep Blue" decoding="async" loading="lazy" /></div></div>
+        <div class="layer latest__phone" data-parallax="0.08" data-parallax-max="0 80"><div data-reveal="rise" data-reveal-delay="320" data-reveal-duration="1400"><img width="988" height="988" src="assets/images/home/latest-iphone-3.webp" alt="iPhone 17 in Lavender" decoding="async" loading="lazy" /></div></div>
+        <div class="layer latest__phone" data-parallax="0.17" data-parallax-max="0 80"><div data-reveal="rise" data-reveal-delay="480" data-reveal-duration="1600"><img width="988" height="988" src="assets/images/home/latest-iphone-4.webp" alt="iPhone Air in Sky Blue" decoding="async" loading="lazy" /></div></div>
+        <div class="latest__fade" aria-hidden="true"></div>
+      </div>
+
+      <div class="latest__specs" data-reveal-group="110">
+        <div class="spec" data-reveal>
+          <p class="spec__name">iPhone 17 Pro Max</p>
+          <a class="link-arrow" href="products/iphone-17-pro/">View details</a>
+        </div>
+        <div class="spec" data-reveal>
+          <p class="spec__name">iPhone 17 Pro</p>
+          <a class="link-arrow" href="products/iphone-17-pro/">View details</a>
+        </div>
+        <div class="spec" data-reveal>
+          <p class="spec__name">iPhone 17</p>
+          <a class="link-arrow" href="products/iphone-17-pro/">View details</a>
+        </div>
+        <div class="spec" data-reveal>
+          <p class="spec__name">iPhone Air</p>
+          <a class="link-arrow" href="products/iphone-17-pro/">View details</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES (Figma 887:394) =================
+         Accessories is five separate cut-outs, so it assembles piece by piece. -->
+    <section class="categories" aria-label="Shop by category" data-reveal-group="120">
+      <article class="cat-card" data-reveal="fade">
+        <div class="cat-card__copy">
+          <h2 class="cat-card__title" data-reveal-text>iPhone.</h2>
+          <p class="cat-card__note">Powerful, easy to use, and built to last. There&rsquo;s a model for everyone.</p>
+          <a class="link-arrow" href="products/iphone/">See iPhones</a>
+        </div>
+        <div class="cat-card__media">
+          <div class="layer cat-iphone" data-parallax="0.08" data-parallax-max="0 60"><div data-reveal="rise" data-reveal-delay="250"><img width="933" height="702" src="assets/images/home/cat-iphone.webp" alt="iPhone 17 Pro, iPhone Air and iPhone 17" decoding="async" loading="lazy" /></div></div>
+          <div class="cat-card__fade" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <article class="cat-card cat-card--dark" data-reveal="fade">
+        <div class="cat-card__copy">
+          <h2 class="cat-card__title" data-reveal-text>iPad.</h2>
+          <p class="cat-card__note">Light, versatile, and ready for work, notes, or your favorite shows.</p>
+          <a class="link-arrow" href="products/ipad/">See iPads</a>
+        </div>
+        <div class="cat-card__media">
+          <div class="layer cat-ipad" data-parallax="0.06"><div data-reveal="zoom" data-reveal-delay="300"><img width="1194" height="675" src="assets/images/home/cat-ipad.webp" alt="The iPad lineup" decoding="async" loading="lazy" /></div></div>
+          <div class="cat-card__fade" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <article class="cat-card cat-card--dark" data-reveal="fade">
+        <div class="cat-card__copy">
+          <h2 class="cat-card__title" data-reveal-text>Mac.</h2>
+          <p class="cat-card__note">Fast and dependable for school, work, and creative projects.</p>
+          <a class="link-arrow" href="products/mac/">See Macs</a>
+        </div>
+        <div class="cat-card__media">
+          <div class="layer cat-mac" data-parallax="0.1" data-parallax-rotate="-1"><div data-reveal="tilt" data-reveal-delay="250"><img width="610" height="543" src="assets/images/home/cat-mac.webp" alt="Two MacBook Pros, one open, one closed" decoding="async" loading="lazy" /></div></div>
+          <div class="cat-card__fade" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <article class="cat-card" data-reveal="fade">
+        <div class="cat-card__copy">
+          <h2 class="cat-card__title" data-reveal-text>Accessories &amp; wearables.</h2>
+          <p class="cat-card__note" style="max-width:330px">Smartwatches, earbuds, and essentials to complete your setup.</p>
+          <a class="link-arrow" href="products/accessories/">See accessories</a>
+        </div>
+        <!-- Anchored to the card, not the picture area: its arm is cut flat and
+             has to start on the card's top edge at every width. -->
+        <div class="layer acc-watch" data-parallax="-0.12" data-parallax-max="60 0"><div data-reveal="sink" data-reveal-delay="1000" data-reveal-duration="1900"><img width="532" height="798" src="assets/images/home/acc-watch.webp" alt="A hand holding an Apple Watch" decoding="async" loading="lazy" /></div></div>
+        <div class="cat-card__media">
+          <div class="layer acc-cases" data-parallax="0.12"><div data-reveal="from-left" data-reveal-delay="200" data-reveal-duration="1500"><img width="482" height="861" src="assets/images/home/acc-cases.webp" alt="Colourful iPhone cases" decoding="async" loading="lazy" /></div></div>
+          <div class="layer acc-earpods" data-parallax="-0.06" data-parallax-max="0 40"><div data-reveal="sink" data-reveal-delay="480" data-reveal-duration="1500"><img width="292" height="756" src="assets/images/home/acc-earpods.webp" alt="EarPods" decoding="async" loading="lazy" /></div></div>
+          <div class="layer acc-airpods" data-parallax="0.16"><div data-reveal="rise" data-reveal-delay="640" data-reveal-duration="1400"><img width="438" height="718" src="assets/images/home/acc-airpods.webp" alt="AirPods Pro and case" decoding="async" loading="lazy" /></div></div>
+          <div class="layer acc-band" data-parallax="0.07" data-parallax-rotate="2.5"><div data-reveal="tilt" data-reveal-delay="820" data-reveal-duration="1600"><img width="567" height="628" src="assets/images/home/acc-band.webp" alt="WHOOP bands" decoding="async" loading="lazy" /></div></div>
+          <div class="cat-card__fade" style="height:39%" aria-hidden="true"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= HOW WE GOT HERE (Figma 887:440) ================= -->
+    <section class="story">
+      <div class="story__inner">
+        <div class="story__head">
+          <p class="eyebrow" data-reveal="fade">Since 2020</p>
+          <h2 class="section-title" data-reveal-text>How we got here.</h2>
+        </div>
+        <div class="story__photo" data-reveal="wipe" data-reveal-duration="1600">
+          <div class="frame-fill" data-parallax="0.12" data-parallax-max="60">
+            <img width="825" height="367" src="assets/images/home/story-store.webp" alt="Inside the MobileCart store on Katipunan Avenue" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="story__foot">
+          <p class="story__line" data-reveal-text><b>What started online<br />became a store you can<br />walk into.</b></p>
+          <a class="link-arrow" href="about/" data-reveal="fade" data-reveal-delay="300">Read our story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE WAY YOU WANT TO BUY (Figma 887:515) ================= -->
+    <section class="ways">
+      <div class="ways__inner">
+        <div class="ways__intro">
+          <h2 class="ways__title" data-reveal-text>Three ways to buy</h2>
+          <p class="ways__lead" data-reveal-text="words" data-reveal-delay="200" data-reveal-stagger="14">Walk in and set up before you leave, trade in your old device, or order by message and get it delivered.</p>
+        </div>
+        <ol class="ways__list">
+          <li class="way" data-reveal="from-right" data-reveal-delay="0">
+            <img class="way__icon" src="assets/images/icons/store.svg" alt="" />
+            <div class="way__body">
+              <h3 class="way__title">Walk in or reserve</h3>
+              <p class="way__note">Visit 9:30 AM–8:30 PM daily. Reserve by message for a quick hand-over; we&rsquo;ll set the device up with you before you leave.</p>
+              <a class="link-arrow" href="https://www.instagram.com/mobilecart.ph/">Reserve for pick-up</a>
+            </div>
+          </li>
+          <li class="way" data-reveal="from-right" data-reveal-delay="120">
+            <img class="way__icon" src="assets/images/icons/exchange.svg" alt="" />
+            <div class="way__body">
+              <h3 class="way__title">Trade in</h3>
+              <p class="way__note">Bring your old iPhone, iPad or MacBook. We assess it on the spot and deduct its value from your new device.</p>
+              <a class="link-arrow" href="https://www.instagram.com/mobilecart.ph/">Message for appraisal</a>
+            </div>
+          </li>
+          <li class="way" data-reveal="from-right" data-reveal-delay="240">
+            <img class="way__icon" src="assets/images/icons/delivery.svg" alt="" />
+            <div class="way__body">
+              <h3 class="way__title">Delivery</h3>
+              <p class="way__note">Order by message and we ship nationwide. Send the model, storage and colour and we&rsquo;ll confirm stock and price within store hours.</p>
+              <a class="link-arrow" href="https://www.instagram.com/mobilecart.ph/">Message to Order</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= CUSTOMERS (Figma 887:454) =================
+         The strip slides sideways as the page scrolls past it. -->
+    <section class="customers" aria-label="Our customers">
+      <div class="customers__track">
+        <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="0" style="margin:0"><img width="1000" height="1200" src="assets/images/home/customers-1.webp" alt="Two customers with their new Apple devices at the MobileCart PH store" loading="lazy" decoding="async" /></figure>
+        <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="110" style="margin:0"><img width="1000" height="1200" src="assets/images/home/customers-2.webp" alt="A customer collecting a new MacBook at the MobileCart PH store" loading="lazy" decoding="async" /></figure>
+        <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="220" style="margin:0"><img width="1000" height="1200" src="assets/images/home/customers-3.webp" alt="Two customers with their MobileCart PH order" loading="lazy" decoding="async" /></figure>
+        <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="330" style="margin:0"><img width="1000" height="1200" src="assets/images/home/customers-4.webp" alt="Customers with new iPhones beside the MobileCart PH display case" loading="lazy" decoding="async" /></figure>
+        <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="440" style="margin:0"><img width="1000" height="1200" src="assets/images/home/customers-5.webp" alt="A group of customers with their new iPhones at the MobileCart PH counter" loading="lazy" decoding="async" /></figure>
+      </div>
+    </section>
+
+    <!-- ================= READY WHEN YOU ARE (Figma 887:459) ================= -->
+    <section class="ready">
+      <div class="ready__head">
+        <h2 class="ready__title" data-reveal-text>Ready when you are</h2>
+        <p class="ready__sub" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="24">Found the device you want? Message us on Facebook or Instagram, reserve for pick-up, or simply walk in.</p>
+        <div class="cta-row" data-reveal-group="120">
+          <a class="btn" href="https://www.instagram.com/mobilecart.ph/" data-reveal data-reveal-delay="300">Message to Order</a>
+          <a class="link-arrow link-arrow--pad" href="https://www.instagram.com/mobilecart.ph/" data-reveal data-reveal-delay="300">Reserve for pick-up</a>
+        </div>
+      </div>
+      <div class="ready__stage">
+        <div class="layer ready__phones" data-parallax="-0.1" data-parallax-max="0 80"><div data-reveal="rise" data-reveal-delay="200" data-reveal-duration="1800"><img width="620" height="408" src="assets/images/home/ready-phones.webp" alt="iPhone Air in four colours, side on" decoding="async" loading="lazy" /></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER (Figma 899:374) ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="footer-brand">
+          <a href="./" aria-label="MobileCart PH home"><img class="footer-brand__logo" src="assets/images/brand/logo-footer.webp" alt="MobileCart" width="283" height="58" loading="lazy" /></a>
+          <p class="footer-brand__note">An independent Apple gadget store in Quezon City. Walk in, reserve for pick-up, or order by message with delivery nationwide.</p>
+          <ul class="footer-contact">
+            <li><img src="assets/images/icons/location.svg" alt="" /><span><b>Store:</b> 42C Katipunan Ave, White Plains, Quezon City, Philippines, 1110</span></li>
+            <li><img src="assets/images/icons/email.svg" alt="" /><span><b>Service:</b> <a href="mailto:admin@mobilecartph.com">admin@mobilecartph.com</a></span></li>
+            <li><img src="assets/images/icons/phone.svg" alt="" /><span><b>Mobile:</b> <a href="tel:+639498211481">(+63) 949 821 1481</a></span></li>
+          </ul>
+        </div>
+          <ul class="footer-col">
+            <li class="footer-col__head">Shop Apple</li>
+            <li><a href="products/iphone/">iPhone</a></li>
+            <li><a href="products/ipad/">iPad</a></li>
+            <li><a href="products/mac/">Macbook &amp; Mac</a></li>
+            <li><a href="products/accessories/">Apple Watch</a></li>
+            <li><a href="products/accessories/">AirPods</a></li>
+            <li><a href="products/accessories/">Apple Accessories</a></li>
+          </ul>
+          <ul class="footer-col">
+            <li class="footer-col__head">Protection Plans</li>
+            <li><a href="#">Screen Guards</a></li>
+            <li><a href="#">Rugged Shields</a></li>
+            <li><a href="#">AppleCare Protection</a></li>
+            <li><a href="#">Repair Warranty</a></li>
+            <li><a href="#">Diagnostic Support</a></li>
+          </ul>
+          <ul class="footer-col">
+            <li class="footer-col__head">Customer Support</li>
+            <li><a href="contact/#find-us">Store Locator</a></li>
+            <li><a href="#">Authorized Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+      </div>
+
+      <div class="site-footer__mid">
+        <form class="newsletter" action="#" method="post">
+          <label class="newsletter__label" for="newsletter-email">Newsletter</label>
+          <div class="newsletter__field">
+            <input id="newsletter-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+        <div class="socials">
+          <a href="#" aria-label="MobileCart PH on Facebook"><img src="assets/images/icons/facebook.svg" alt="" /></a>
+          <a href="https://www.instagram.com/mobilecart.ph/" aria-label="MobileCart PH on Instagram"><img src="assets/images/icons/instagram.svg" alt="" /></a>
+          <a href="#" aria-label="MobileCart PH on TikTok"><img src="assets/images/icons/tiktok.svg" alt="" /></a>
+        </div>
+      </div>
+
+      <p class="site-footer__legal">&copy; <span data-year>2026</span> MobileCart PH. All rights reserved. Designated trademarks and brands are the property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/reveal.js?v=2"></script>
+  <script src="assets/js/reveal-elements.js?v=2"></script>
+  <script src="assets/js/parallax.js?v=2"></script>
+  <script src="assets/js/main.js?v=2"></script>
+</body>
+</html>
