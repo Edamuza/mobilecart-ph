@@ -1,0 +1,12 @@
+[Unit]
+Description=Check for a new production deploy of mobilecart.ph every minute
+
+[Timer]
+OnActiveSec=10s
+OnBootSec=2min
+OnUnitInactiveSec=60s
+AccuracySec=5s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

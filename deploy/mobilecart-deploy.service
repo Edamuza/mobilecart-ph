@@ -1,0 +1,13 @@
+[Unit]
+Description=Deploy the production branch of mobilecart.ph
+Documentation=file:///var/www/mobilecart-preview/deploy/README.md
+Wants=network-online.target
+After=network-online.target nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mobilecart-deploy
+TimeoutStartSec=5min
+Nice=10
+# Logs: journalctl -u mobilecart-deploy
+SyslogIdentifier=mobilecart-deploy

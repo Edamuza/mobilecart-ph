@@ -1,0 +1,115 @@
+# CI/CD for mobilecart.ph (same design as nfc.viteseo.ph)
+#
+#   test     every push to main and every pull request: links, assets and
+#            script syntax.
+#   promote  main only, and only after test passed: fast-forwards the
+#            `production` branch to the exact commit that was tested.
+#   verify   waits until the live site reports that commit, so a deploy that
+#            failed on the server turns this run red.
+#
+# The server pulls `production` itself (deploy/mobilecart-deploy.sh, run by a
+# systemd timer): GitHub holds no key or access to the server.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Site checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: test-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check links and assets
+        run: python3 .github/scripts/check_site.py
+
+      - name: Check JavaScript syntax
+        run: find assets/js -name '*.js' -print0 | xargs -0 -r -n1 node --check
+
+      - name: Check deploy script syntax
+        run: bash -n deploy/mobilecart-deploy.sh
+
+  promote:
+    name: Promote to production
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    # One promotion at a time, in push order; never cancelled half-way.
+    concurrency:
+      group: promote-production
+      cancel-in-progress: false
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Fast-forward production to the tested commit
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin production || true
+          if git rev-parse --verify --quiet origin/production >/dev/null; then
+            if git merge-base --is-ancestor "$SHA" origin/production; then
+              echo "production already contains $SHA (a newer commit was promoted first)."
+              exit 0
+            fi
+            if ! git merge-base --is-ancestor origin/production "$SHA"; then
+              echo "::error::production has commits that main does not; refusing to overwrite it."
+              exit 1
+            fi
+          fi
+          # A plain push: GitHub rejects anything that is not a fast-forward.
+          git push origin "$SHA:refs/heads/production"
+          echo "Promoted $SHA to production." >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    name: Verify live deploy
+    needs: promote
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Wait for mobilecart.ph to run this commit
+        env:
+          SHA: ${{ github.sha }}
+          URL: https://mobilecart.ph/deploy/version
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          for attempt in $(seq 1 60); do
+            live="$(curl -fsS --max-time 10 -H 'Cache-Control: no-cache' "$URL?t=$attempt" || true)"
+            if [ "$live" = "$SHA" ]; then
+              echo "Live on mobilecart.ph: $SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            # A newer push can be promoted and deployed before this one is
+            # checked; it contains this commit, so this run still succeeded.
+            if [ -n "$live" ] && [ "$live" != "unknown" ]; then
+              status="$(curl -fsS --max-time 10 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/compare/${SHA}...${live}" | jq -r .status || true)"
+              if [ "$status" = "ahead" ]; then
+                echo "Live is $live, which already includes $SHA." | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            echo "Attempt $attempt: live is '${live:-unreachable}', waiting for $SHA"
+            sleep 15
+          done
+          echo "::error::$SHA did not go live within 15 minutes. Check the server: journalctl -u mobilecart-deploy"
+          exit 1
