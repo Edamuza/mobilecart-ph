@@ -13,6 +13,7 @@
    reads as a slide rather than as depth.
 
    OPTIONS (all optional, all data attributes)
+     data-parallax-from="top"    measure from the top of the page instead of centre
      data-parallax-axis="x"      drift sideways instead of down
      data-parallax-max="120"     clamp the travel, in px
      data-parallax-max="90 20"   clamp each direction separately — back
@@ -48,8 +49,8 @@
 
    NOTES
      - Everything is measured in one rAF per scroll — reads first, then
-       writes, so there is no layout thrash — and anything well clear of the
-       screen is skipped. Deliberately no IntersectionObserver: its callbacks
+       writes, so there is no layout thrash — and centre-based layers well clear of the
+       screen are skipped. Deliberately no IntersectionObserver: its callbacks
        are throttled in a backgrounded tab, which would leave an asset frozen
        at whatever offset it last had.
      - An element that is moved needs room to move into, or it will pull its
@@ -78,6 +79,7 @@
       });
     return {
       el: el,
+      fromTop: el.getAttribute("data-parallax-from") === "top",
       speed: isNaN(raw) ? DEFAULT_SPEED : raw,
       axis: el.getAttribute("data-parallax-axis") === "x" ? "x" : "y",
       back: caps.length ? Math.abs(caps[0]) : Infinity,
@@ -93,35 +95,35 @@
      bleed and a short one drift about the same amount as they cross. */
   function update() {
     ticking = false;
-    if (!items.length) return;
+    if (reduce.matches || !items.length) return;
 
     var vh = window.innerHeight;
     var vw = window.innerWidth;
+    var scroll = Math.max(0, window.scrollY);
     var offsets = [];
 
     // read every position first, then write — never interleaved
     for (var i = 0; i < items.length; i++) {
       var item = items[i];
-      var r = item.el.getBoundingClientRect();
+      // Top-based layers never read their own transform, even on a jump back up.
+      var distance = scroll;
+      var vertical = scroll;
+      if (!item.fromTop) {
+        var r = item.el.getBoundingClientRect();
+        if (r.bottom < -vh * 0.25 || r.top > vh * 1.25) {
+          offsets.push(null);
+          continue;
+        }
 
-      /* Anything well clear of the screen is left where it is. A generous
-         margin means each one is already in the right place by the time it
-         comes into view. */
-      if (r.bottom < -vh * 0.25 || r.top > vh * 1.25) {
-        offsets.push(null);
-        continue;
+        // Drift and turn follow the vertical scroll even on a sideways layer.
+        vertical = vh / 2 - (r.top + r.bottom) / 2;
+        distance = item.axis === "x" ? vw / 2 - (r.left + r.right) / 2 : vertical;
       }
-
-      var mid = item.axis === "x" ? (r.left + r.right) / 2 : (r.top + r.bottom) / 2;
-      var centre = item.axis === "x" ? vw / 2 : vh / 2;
-      var d = (centre - mid) * item.speed;
-      /* the drift and the turn always follow the vertical scroll, whatever
-         the main axis, so a pinned element can still slide across */
-      var fromMiddle = vh / 2 - (r.top + r.bottom) / 2;
+      var d = distance * item.speed;
       offsets.push({
         y: Math.max(-item.back, Math.min(item.forward, d)),
-        x: isNaN(item.drift) ? null : Math.max(-item.back, Math.min(item.forward, fromMiddle * item.drift)),
-        turn: isNaN(item.turn) ? null : Math.max(-30, Math.min(30, (fromMiddle / 100) * item.turn)),
+        x: isNaN(item.drift) ? null : Math.max(-item.back, Math.min(item.forward, vertical * item.drift)),
+        turn: isNaN(item.turn) ? null : Math.max(-30, Math.min(30, (vertical / 100) * item.turn)),
       });
     }
 

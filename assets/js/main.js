@@ -79,6 +79,79 @@
      Each one starts by looking for its own hook and bails when the page
      doesn't have it, so every page can load this single file. */
 
+  /* ---------- Home hero — unfold once, then rest on the open frame ---------- */
+  document.querySelectorAll("[data-play-once]").forEach(function (video) {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var delay = Number(video.getAttribute("data-play-delay")) || 0;
+    var visible = false;
+    var finished = false;
+    var timer;
+    var observer;
+
+    function finish() {
+      finished = true;
+      clearTimeout(timer);
+      if (observer) observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      if (reduce.removeEventListener) reduce.removeEventListener("change", sync);
+      else if (reduce.removeListener) reduce.removeListener(sync);
+    }
+
+    function showStill() {
+      if (finished) return;
+      finish();
+      video.pause();
+      video.poster = video.getAttribute("data-still");
+      // Reset any frame already on screen so the new poster can show.
+      video.preload = "none";
+      video.load();
+    }
+
+    function play() {
+      if (finished || !visible || document.hidden || reduce.matches) return;
+      delay = 0;
+      /* Asked here, not at load: every video reports NO_SOURCE for a moment
+         while the browser is still choosing between its <source>s. */
+      if (video.networkState === video.NETWORK_NO_SOURCE) return showStill();
+      var attempt = video.play();
+      if (attempt) attempt.catch(function (error) {
+        if (error.name !== "AbortError") showStill();
+      });
+    }
+
+    function sync() {
+      clearTimeout(timer);
+      if (finished || video.ended) return finish();
+      if (reduce.matches) return showStill();
+      if (!visible || document.hidden) video.pause();
+      else if (delay) timer = setTimeout(play, delay);
+      else play();
+    }
+
+    if (reduce.matches || video.error || !window.IntersectionObserver) return showStill();
+
+    video.addEventListener("ended", finish);
+    /* A <source> skipped by its media query also reports an error, and the
+       browser moves on to the next. Only the last one failing is the end. */
+    video.addEventListener("error", function (event) {
+      if (event.target === video || event.target === video.lastElementChild) showStill();
+    }, true);
+    document.addEventListener("visibilitychange", sync);
+    if (reduce.addEventListener) reduce.addEventListener("change", sync);
+    else if (reduce.addListener) reduce.addListener(sync);
+
+    observer = new IntersectionObserver(function (entries) {
+      /* Judged by height alone: on a phone the clip's white margins hang off
+         both sides, so its visible AREA never gets near the whole. */
+      var entry = entries[entries.length - 1];
+      var shown = entry.intersectionRect.height >= entry.boundingClientRect.height * 0.55;
+      if (shown === visible) return;
+      visible = shown;
+      sync();
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    observer.observe(video);
+  });
+
   /* ---------- Shelf carousels (All Products) ----------
      Each rail scrolls natively (touch, trackpad, snap); the round buttons
      move it by one tile and grey out at either end. */

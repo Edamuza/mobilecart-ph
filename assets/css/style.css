@@ -643,6 +643,7 @@ main { overflow-x: clip; }
   position: relative;
   overflow: hidden;
   padding-top: clamp(40px, 2.865vw, 55px);
+  padding-bottom: clamp(14px, 1.4vw, 24px);
   background: var(--white);
   text-align: center;
 }
@@ -678,39 +679,56 @@ main { overflow-x: clip; }
   gap: 20px;
 }
 
-/* The stage the separated hero layers sit on. Its box is the asset frame
-   (hp-1-hero-img, 1450 x 1745) scaled down, so each layer can be placed by
-   the percentages it has in that frame. */
+/* The 1920x1200 iPhone Duo canvas. The open phone spans 70% of the canvas
+   width (x 288-1633) and the floor shadow runs to y 1180, so the stage is
+   sized by the phone and reserves the full 16:10 canvas height to avoid any
+   layout shift or cropping at rest. */
 .home-hero__stage {
+  --duo-w: min(
+    calc((100vw - 36px) / 0.701),
+    calc(96vw + 160px),
+    max(380px, calc(115svh - 210px)),
+    1140px
+  );
+  --duo-h: calc(var(--duo-w) * 1200 / 1920);
   position: relative;
   width: 100%;
-  height: clamp(400px, 31.458vw, 604px);
-  /* dropped clear of the call to action rather than tucked up under it */
-  margin-top: clamp(18px, 1.667vw, 32px);
+  height: var(--duo-h);
+  /* the video frame already has ~6% white above the top bezel, so a small
+     margin keeps the visual gap below the buttons balanced */
+  margin-top: clamp(4px, 0.5vw, 10px);
 }
 
-/* Group 2024 in the file: the glow sits 37 above the phones' frame and a
-   little left of centre, 1395 x 959 */
+/* Soft rose glow behind the Duo. Centred via left/calc rather than transform
+   so [data-parallax] in motion.css keeps sole ownership of transform; kept
+   faint so multiplying the opaque-white video over it does not tint the
+   phone's display. */
 .home-hero__glow {
+  --glow-w: calc(var(--duo-w) * 1.35);
   position: absolute;
-  left: calc(50% - clamp(22px, 2.292vw, 44px));
-  top: clamp(-37px, -1.927vw, -18px);
-  width: clamp(700px, 72.656vw, 1395px);
-  transform: translateX(-50%);
+  left: calc(50% - var(--glow-w) / 2);
+  top: 0;
+  width: var(--glow-w);
   pointer-events: none;
 }
 
-.home-hero__glow img { width: 100%; }
+.home-hero__glow img {
+  width: 100%;
+  opacity: 0.16;
+}
 
-.home-hero__phones {
-  position: absolute;
-  left: 50%;
+/* Multiply sits on the outer parallax layer itself (its transform isolates
+   descendants) so the pure-white video ground disappears into the glow. */
+.home-hero__duo {
+  left: calc(50% - var(--duo-w) / 2);
   top: 0;
-  /* the phones span 811 of the frame's 1450 and land 533 wide in the file */
-  width: clamp(520px, 49.635vw, 953px);
-  aspect-ratio: 1450 / 1745;
-  margin-left: calc(-1 * clamp(18px, 1.771vw, 34px));
-  transform: translateX(-50%);
+  width: var(--duo-w);
+  mix-blend-mode: multiply;
+}
+
+.home-hero__video {
+  width: 100%;
+  height: auto;
 }
 
 .layer {
@@ -719,9 +737,6 @@ main { overflow-x: clip; }
 }
 
 .layer img { width: 100%; height: auto; }
-
-.home-hero__back  { left: 0;        top: 0;       width: 83.172%; }
-.home-hero__front { left: 29.379%;  top: 11.977%; width: 70.621%; }
 
 /* ---------- Meet the latest iPhone ---------- */
 .latest {
@@ -2337,10 +2352,9 @@ main { overflow-x: clip; }
 
 /* ---------- Home ---------- */
 @media (max-width: 640px) {
-  .home-hero__stage { height: 380px; margin-top: 44px; }
-  /* the pair is centred instead of carrying the desktop's 34px nudge, and
-     no wider than the screen can show both phones */
-  .home-hero__phones { width: 470px; margin-left: 0; }
+  /* Hero: .home-hero__stage sizes itself by the open Duo width with >= 16px
+     side clearance at every viewport, so no small-screen height override is
+     needed. */
 
   /* Accessories: the copy wraps taller on a phone, so the pieces that
      reached up into it on desktop are kept in the picture area, and the

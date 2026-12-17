@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/images/home/iphone-duo-closed.webp" fetchpriority="high" />
   <link rel="stylesheet" href="assets/css/motion.css?v=2" />
-  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
   <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -40,11 +41,11 @@
   </header>
 
   <main>
-    <!-- ================= HERO (Figma 887:325 + hp-1-hero-img 899:2723) =================
-         The two phones are separate cut-outs: each rises on its own beat and
-         then drifts apart from the other as the page scrolls. -->
+    <!-- ================= HERO (Figma 887:325) =================
+         Copy, iPhone Duo video and glow each lag the scroll slightly more
+         than the one before, so the black band below rises over the phone. -->
     <section class="home-hero">
-      <div class="home-hero__copy">
+      <div class="home-hero__copy" data-parallax="0.12" data-parallax-from="top">
         <div class="home-hero__text">
           <h1 class="home-hero__title" data-reveal-text data-reveal-stagger="140">Your next Apple<br />device starts here.</h1>
           <p class="home-hero__lead" data-reveal-text="words" data-reveal-delay="380" data-reveal-stagger="18">Shop the latest iPhone, iPad, and Mac, with a full 1-year Apple warranty. Walk in at White Plains, Quezon City, or message us. Nationwide delivery available.</p>
@@ -56,10 +57,18 @@
       </div>
 
       <div class="home-hero__stage">
-        <div class="layer home-hero__glow" data-parallax="0.25" aria-hidden="true"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="2200"><img width="1395" height="959" src="assets/images/home/hero-glow.webp" alt="" decoding="async" fetchpriority="high" /></div></div>
-        <div class="home-hero__phones">
-          <div class="layer home-hero__back" data-parallax="0.14" data-parallax-x="-0.06" data-parallax-rotate="-0.2" aria-hidden="true"><div data-reveal="rise" data-reveal-delay="450" data-reveal-duration="1700"><img width="2412" height="3214" src="assets/images/home/hero-phone-back.webp" alt="" decoding="async" fetchpriority="high" /></div></div>
-          <div class="layer home-hero__front" data-parallax="-0.04" data-parallax-x="0.07" data-parallax-rotate="0.2"><div data-reveal="rise" data-reveal-delay="750" data-reveal-duration="1700"><img width="1024" height="1536" src="assets/images/home/hero-phone-front.webp" alt="iPhone 17 Pro in Cosmic Orange, front and back" decoding="async" fetchpriority="high" /></div></div>
+        <div class="layer home-hero__glow" data-parallax="0.4" data-parallax-from="top" aria-hidden="true"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="2200"><img width="1395" height="959" src="assets/images/home/hero-glow.webp" alt="" decoding="async" fetchpriority="high" /></div></div>
+        <div class="layer home-hero__duo" data-parallax="0.26" data-parallax-from="top">
+          <div data-reveal="fade" data-reveal-delay="350" data-reveal-duration="1200">
+            <video class="home-hero__video" data-play-once data-play-delay="900"
+              data-still="assets/images/home/iphone-duo-open.webp"
+              poster="assets/images/home/iphone-duo-closed.webp"
+              width="1920" height="1200" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+              role="img" aria-label="iPhone Duo in Night Sky unfolding to its full inner display">
+              <source src="assets/videos/iphone-duo-hero-sm.mp4" type="video/mp4" media="(max-width: 640px), (max-height: 500px)" />
+              <source src="assets/videos/iphone-duo-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
       </div>
     </section>
@@ -308,7 +317,7 @@
 
   <script src="assets/js/reveal.js?v=2"></script>
   <script src="assets/js/reveal-elements.js?v=2"></script>
-  <script src="assets/js/parallax.js?v=2"></script>
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/parallax.js?v=3"></script>
+  <script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
