@@ -679,8 +679,9 @@ main { overflow-x: clip; }
   gap: 20px;
 }
 
-/* The 1920x1200 iPhone Duo canvas. The open phone spans 70% of the canvas
-   width (x 288-1633) and the floor shadow runs to y 1180, so the stage is
+/* The 16:10 iPhone Duo canvas (1600x1000). The open phone spans 70% of the
+   canvas width (15%-85%) and the floor shadow runs to 98.5% of its height,
+   so the stage is
    sized by the phone and reserves the full 16:10 canvas height to avoid any
    layout shift or cropping at rest. */
 .home-hero__stage {
