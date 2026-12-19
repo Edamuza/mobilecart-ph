@@ -10,11 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/motion.css?v=2" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=8" />
   <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page-contact">
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ================= HEADER (Figma 899:86) ================= -->
   <header class="site-header">
@@ -23,7 +24,7 @@
         <img src="../assets/images/brand/logo-nav.webp" alt="MobileCart" width="130" height="26" />
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
         <a href="../">Home</a>
         <a href="../about/">About</a>
         <a href="../products/">Shop</a>
@@ -32,14 +33,14 @@
 
       <div class="header-actions">
         <a class="icon-btn" href="#" aria-label="Cart"><img src="../assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
-        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav-toggle" aria-controls="primary-nav" type="button" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ================= CONTACT INFORMATION | FORM (Figma 887:185) =================
          One band, two columns: the details on the left, the form on the right.
          They only stack on phones and small tablets. -->
@@ -111,6 +112,7 @@
             <li><img src="../assets/images/icons/phone.svg" alt="" /><span><b>Mobile:</b> <a href="tel:+639498211481">(+63) 949 821 1481</a></span></li>
           </ul>
         </div>
+          <nav class="footer-nav" aria-label="Shop Apple">
           <ul class="footer-col">
             <li class="footer-col__head">Shop Apple</li>
             <li><a href="../products/iphone/">iPhone</a></li>
@@ -120,6 +122,8 @@
             <li><a href="../products/accessories/">AirPods</a></li>
             <li><a href="../products/accessories/">Apple Accessories</a></li>
           </ul>
+          </nav>
+          <nav class="footer-nav" aria-label="Protection Plans">
           <ul class="footer-col">
             <li class="footer-col__head">Protection Plans</li>
             <li><a href="#">Screen Guards</a></li>
@@ -128,6 +132,8 @@
             <li><a href="#">Repair Warranty</a></li>
             <li><a href="#">Diagnostic Support</a></li>
           </ul>
+          </nav>
+          <nav class="footer-nav" aria-label="Customer Support">
           <ul class="footer-col">
             <li class="footer-col__head">Customer Support</li>
             <li><a href="../contact/#find-us">Store Locator</a></li>
@@ -136,6 +142,7 @@
             <li><a href="#">Terms of Use</a></li>
             <li><a href="#">FAQ</a></li>
           </ul>
+          </nav>
       </div>
 
       <div class="site-footer__mid">
@@ -160,6 +167,6 @@
   <script src="../assets/js/reveal.js?v=2"></script>
   <script src="../assets/js/reveal-elements.js?v=2"></script>
   <script src="../assets/js/parallax.js?v=2"></script>
-  <script src="../assets/js/main.js?v=2"></script>
+  <script src="../assets/js/main.js?v=4"></script>
 </body>
 </html>

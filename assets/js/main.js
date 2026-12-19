@@ -396,43 +396,89 @@
   })();
 
   /* ---------- Product gallery ----------
-     Thumbs carry the picture they stand for on data-full. Clicking one — or
-     stepping with the arrows — preloads it, fades the main picture out, then
-     swaps and fades back, so the slot never blinks empty. */
+     Thumbs carry the picture they stand for on data-full; a colour swatch
+     can carry one on data-image. Picking either preloads the picture, fades
+     the main one out, then swaps and fades back, so the slot never blinks
+     empty. Only the latest pick may land: a slow picture asked for earlier
+     never overwrites a newer one. */
   (function () {
     var thumbs = Array.prototype.slice.call(document.querySelectorAll(".pdp-thumbs .pdp-thumb"));
     var main = document.querySelector("[data-gallery-main]");
     var hero = document.querySelector(".pdp-hero__art");
     if (!thumbs.length || !main || !hero) return;
 
-    /* the main slot opens on the designed hero shot, which has no thumb of
-       its own; the arrows then step through the thumbs */
-    var current = -1;
+    var swatchBox = document.querySelector("[data-swatches]");
+    var colourName = document.querySelector("[data-colour-name]");
+    var wanted = hero.getAttribute("src"); /* the picture showing, or on its way */
+    var ticket = 0;
 
-    var show = function (index) {
-      index = (index + thumbs.length) % thumbs.length;
-      if (index === current) return;
-      var thumb = thumbs[index];
-      var src = thumb.getAttribute("data-full");
-      if (!src) return;
+    var thumbFor = function (src) {
+      for (var i = 0; i < thumbs.length; i++) {
+        if (thumbs[i].getAttribute("data-full") === src) return i;
+      }
+      return -1;
+    };
+
+    /* the thumb standing for the opening picture, or -1 when the page opens
+       on a designed shot that has no thumb of its own */
+    var current = thumbFor(wanted);
+
+    var mark = function (index) {
       current = index;
-
-      thumbs.forEach(function (other) {
-        other.classList.remove("is-selected");
-        other.removeAttribute("aria-current");
+      thumbs.forEach(function (thumb, i) {
+        thumb.classList.toggle("is-selected", i === index);
+        if (i === index) thumb.setAttribute("aria-current", "true");
+        else thumb.removeAttribute("aria-current");
       });
-      thumb.classList.add("is-selected");
-      thumb.setAttribute("aria-current", "true");
+    };
+    mark(current);
 
+    var swap = function (src) {
+      if (src === wanted) return;
+      wanted = src;
+      var mine = ++ticket;
       var next = new Image();
       next.onload = function () {
+        if (mine !== ticket) return;
         main.classList.add("is-swapping");
         setTimeout(function () {
+          if (mine !== ticket) return;
           hero.src = src;
           main.classList.remove("is-swapping");
         }, 260);
       };
+      next.onerror = function () {
+        if (mine !== ticket) return;
+        /* keep the picture that is there rather than a broken one */
+        wanted = hero.getAttribute("src");
+        main.classList.remove("is-swapping");
+      };
       next.src = src;
+    };
+
+    /* a thumb that is one colour's own picture presses that colour too, so
+       the name, the pressed swatch and the picture never disagree */
+    var pressColourOf = function (src) {
+      if (!swatchBox) return;
+      var buttons = swatchBox.querySelectorAll("button");
+      var match = null;
+      for (var i = 0; i < buttons.length; i++) {
+        if (buttons[i].getAttribute("data-image") === src) match = buttons[i];
+      }
+      if (!match) return;
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].setAttribute("aria-pressed", buttons[j] === match ? "true" : "false");
+      }
+      if (colourName) colourName.textContent = match.getAttribute("data-colour");
+    };
+
+    var show = function (index) {
+      index = (index + thumbs.length) % thumbs.length;
+      var src = thumbs[index].getAttribute("data-full");
+      if (!src) return;
+      mark(index);
+      pressColourOf(src);
+      swap(src);
     };
 
     thumbs.forEach(function (thumb, i) {
@@ -441,8 +487,23 @@
 
     var prev = main.querySelector("[data-gallery-prev]");
     var nextBtn = main.querySelector("[data-gallery-next]");
-    if (prev) prev.addEventListener("click", function () { show(current - 1); });
+    /* from a picture with no thumb, Prev starts at the last thumb, Next at the first */
+    if (prev) prev.addEventListener("click", function () { show(current < 0 ? thumbs.length - 1 : current - 1); });
     if (nextBtn) nextBtn.addEventListener("click", function () { show(current + 1); });
+
+    /* A colour swatch that names a picture shows that finish: through its
+       thumb when the gallery has one, so the arrows carry on from there, or
+       straight into the main slot when it is a colour-only shot. Pressing
+       the swatch and renaming the legend is the options block's job. */
+    if (swatchBox) {
+      swatchBox.querySelectorAll("[data-image]").forEach(function (swatch) {
+        swatch.addEventListener("click", function () {
+          var src = swatch.getAttribute("data-image");
+          mark(thumbFor(src));
+          swap(src);
+        });
+      });
+    }
   })();
 
   /* ---------- Product options ----------
