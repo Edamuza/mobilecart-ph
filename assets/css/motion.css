@@ -10,7 +10,7 @@
 
 :root {
   /* text reveal (reveal.js) */
-  --reveal-duration: 900ms;
+  --reveal-duration: 600ms;
   --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Room for descenders inside the mask. The cut sits on the baseline, so
      without this a 'g' or 'y' stays clipped after the line has landed.
@@ -19,14 +19,11 @@
   --reveal-bleed: 0.2em;
 
   /* element reveal (reveal-elements.js) */
-  --reveal-block-duration: 700ms;
+  --reveal-block-duration: 450ms;
   --reveal-distance: 24px;
   /* the cinematic variants travel further and take longer */
-  --reveal-cine-duration: 1400ms;
+  --reveal-cine-duration: 650ms;
   --reveal-cine-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  /* the blur clears in this share of an element's reveal, so the picture
-     is sharp before it has finished moving */
-  --reveal-blur-share: 0.6;
 }
 
 /* ============================================================
@@ -47,11 +44,6 @@
   flex-direction: column;
 }
 
-/* Centred headings keep their centring once they become a flex column. */
-.text-center [data-reveal-text].is-reveal-ready:not([data-reveal-text="words"]) {
-  align-items: center;
-}
-
 .reveal__line {
   display: block;
   overflow: hidden;
@@ -65,6 +57,7 @@
 .reveal__line--word {
   display: inline-block;
   vertical-align: top;
+  max-width: 100%;
 }
 
 .reveal__inner {
@@ -73,12 +66,10 @@
      top edge of every unrevealed line shows as a sliver under its mask. */
   transform: translateY(calc(100% + var(--reveal-bleed)));
   transition: transform var(--reveal-duration) var(--reveal-ease);
-  will-change: transform;
 }
 
 .is-revealed .reveal__inner {
   transform: none;
-  will-change: auto;
 }
 
 /* Applied while the module re-splits an already-revealed element (a reflow, a
@@ -95,16 +86,14 @@
    ============================================================ */
 .js [data-reveal] {
   --reveal-from: translate3d(0, var(--reveal-distance), 0);
-  --reveal-filter: none;
+  --reveal-time: min(650ms, var(--reveal-block-duration));
   opacity: 0;
   transform: var(--reveal-from);
-  filter: var(--reveal-filter);
   transition:
-    opacity var(--reveal-block-duration) ease,
-    transform var(--reveal-block-duration) var(--reveal-ease),
-    filter calc(var(--reveal-block-duration) * var(--reveal-blur-share)) ease-out,
-    clip-path var(--reveal-block-duration) var(--reveal-ease);
-  transition-delay: var(--reveal-delay, 0ms);
+    opacity var(--reveal-time) ease,
+    transform var(--reveal-time) var(--reveal-ease),
+    clip-path var(--reveal-time) var(--reveal-ease);
+  transition-delay: min(200ms, var(--reveal-delay, 0ms));
 }
 
 .js [data-reveal="fade"]  { --reveal-from: none; }
@@ -119,11 +108,11 @@
    with its own data-reveal-delay / data-reveal-duration, so a composition
    assembles itself piece by piece instead of arriving as one block.
 
-     rise    comes up from well below, out of a blur
-     sink    drops in from above, out of a blur
+     rise    comes up from well below
+     sink    drops in from above
      zoom    settles from slightly too close
      tilt    swings up into place from a turn
-     from-left / from-right   travels in from the side, out of a blur
+     from-left / from-right   travels in from the side
      wipe    uncovers from the bottom edge up (no fade)
      wipe-left  uncovers from the left edge across */
 .js [data-reveal="rise"],
@@ -137,12 +126,12 @@
   --reveal-ease: var(--reveal-cine-ease);
 }
 
-.js [data-reveal="rise"]       { --reveal-from: translate3d(0, 120px, 0); --reveal-filter: blur(12px); }
-.js [data-reveal="sink"]       { --reveal-from: translate3d(0, -120px, 0); --reveal-filter: blur(12px); }
-.js [data-reveal="zoom"]       { --reveal-from: scale(1.14); --reveal-filter: blur(8px); }
-.js [data-reveal="tilt"]       { --reveal-from: translate3d(0, 90px, 0) rotate(-14deg); --reveal-filter: blur(6px); }
-.js [data-reveal="from-left"]  { --reveal-from: translate3d(-160px, 0, 0); --reveal-filter: blur(10px); }
-.js [data-reveal="from-right"] { --reveal-from: translate3d(160px, 0, 0); --reveal-filter: blur(10px); }
+.js [data-reveal="rise"]       { --reveal-from: translate3d(0, 120px, 0); }
+.js [data-reveal="sink"]       { --reveal-from: translate3d(0, -120px, 0); }
+.js [data-reveal="zoom"]       { --reveal-from: scale(1.14); }
+.js [data-reveal="tilt"]       { --reveal-from: translate3d(0, 90px, 0) rotate(-14deg); }
+.js [data-reveal="from-left"]  { --reveal-from: translate3d(-160px, 0, 0); }
+.js [data-reveal="from-right"] { --reveal-from: translate3d(160px, 0, 0); }
 
 /* The wipe clips the element's CONTENTS, never the element itself: a target
    that is fully clipped away reads as 0% visible to IntersectionObserver in
@@ -154,18 +143,21 @@
 
 .js [data-reveal^="wipe"] > * {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path var(--reveal-block-duration) var(--reveal-ease);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: clip-path var(--reveal-time) var(--reveal-ease);
+  transition-delay: min(200ms, var(--reveal-delay, 0ms));
 }
 
 .js [data-reveal="wipe-left"] > * { clip-path: inset(0 100% 0 0); }
 
+.js [data-reveal]:focus-within,
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
+/* Keyboard focus can arrive before the viewport observer. */
+.js [data-reveal]:focus-within { transition: none; }
+.js [data-reveal^="wipe"]:focus-within > *,
 .js [data-reveal^="wipe"].is-visible > * { clip-path: inset(0 0 0 0); }
 
 /* ============================================================
@@ -184,7 +176,10 @@
   transform:
     translate3d(var(--parallax-x, 0px), var(--parallax, 0px), 0)
     rotate(var(--parallax-rotate, 0deg));
-  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-parallax].is-near { will-change: transform; }
 }
 
 [data-parallax-axis="x"] {
@@ -219,7 +214,6 @@
   .js [data-reveal] {
     opacity: 1;
     transform: none;
-    filter: none;
     clip-path: none;
     transition: none;
   }

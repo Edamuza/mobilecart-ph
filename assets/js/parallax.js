@@ -50,9 +50,9 @@
    NOTES
      - Everything is measured in one rAF per scroll — reads first, then
        writes, so there is no layout thrash — and centre-based layers well clear of the
-       screen are skipped. Deliberately no IntersectionObserver: its callbacks
-       are throttled in a backgrounded tab, which would leave an asset frozen
-       at whatever offset it last had.
+       screen are skipped. IntersectionObserver only controls the .is-near
+       hint for will-change. Its callbacks can be throttled in a background
+       tab, so offsets never depend on observer timing.
      - An element that is moved needs room to move into, or it will pull its
        own edge into frame. That is the stylesheet's job, not this file's:
        give it a little more height than its box and pull it back up.
@@ -65,6 +65,7 @@
   var DEFAULT_SPEED = 0.18;
 
   var items = [];
+  var proximity = null;
   var ticking = false;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -148,7 +149,9 @@
   }
 
   function clear() {
+    if (proximity) proximity.disconnect();
     items.forEach(function (item) {
+      item.el.classList.remove("is-near");
       item.el.style.setProperty("--parallax", "0px");
       item.el.style.removeProperty("--parallax-x");
       item.el.style.removeProperty("--parallax-rotate");
@@ -166,6 +169,18 @@
     if (reduce.matches) {
       clear();
       return;
+    }
+
+    if (window.IntersectionObserver) {
+      if (!proximity) {
+        proximity = new IntersectionObserver(function (entries) {
+          if (reduce.matches) return;
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle("is-near", entry.isIntersecting);
+          });
+        }, { rootMargin: "50% 0px" });
+      }
+      items.forEach(function (item) { proximity.observe(item.el); });
     }
 
     if (!listening) {

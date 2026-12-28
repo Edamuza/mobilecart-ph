@@ -10,19 +10,58 @@
 (function () {
   "use strict";
 
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var desktopQuery = "(min-width: 1001px)";
+
   /* ---------- Mobile nav toggle ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var headerInner = document.querySelector(".site-header__inner");
   if (toggle && headerInner) {
-    toggle.addEventListener("click", function () {
-      var open = headerInner.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    var links = Array.prototype.slice.call(headerInner.querySelectorAll(".nav-links a[href]"));
+    var menuStops = links.concat(toggle);
+    var scrim = document.createElement("div");
+    scrim.className = "nav-scrim";
+    scrim.hidden = true;
+    document.body.appendChild(scrim);
+
+    var setMenu = function (open, event) {
+      headerInner.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("nav-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      scrim.hidden = !open;
+      (open ? menuStops[0] : toggle).focus({ preventScroll: true });
+      // Keep keyboard focus on dismissal, but let the header hide after a tap.
+      if (!open && event && (event.pointerType || event.detail > 0)) toggle.blur();
+    };
+
+    toggle.addEventListener("click", function (event) {
+      setMenu(scrim.hidden, event);
+    });
+    scrim.addEventListener("click", function (event) { setMenu(false, event); });
+    document.addEventListener("keydown", function (event) {
+      if (scrim.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenu(false);
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        var index = menuStops.indexOf(document.activeElement);
+        var step = event.shiftKey ? -1 : 1;
+        menuStops[(index + step + menuStops.length) % menuStops.length].focus();
+      }
+    });
+    document.addEventListener("focusin", function (event) {
+      if (!scrim.hidden && !headerInner.contains(event.target)) setMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      // The stylesheet decides when the desktop navigation replaces the toggle.
+      if (!scrim.hidden && !toggle.getClientRects().length) setMenu(false);
     });
     // close menu when a link is tapped
-    headerInner.querySelectorAll(".nav-links a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        headerInner.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+    links.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (!scrim.hidden) setMenu(false, event);
       });
     });
   }
@@ -42,16 +81,32 @@
     var NAV_TOP = 40; /* the first stretch still counts as "at the top" */
     var NAV_STEP = 4; /* ignore jitter smaller than this */
     var navLastY = window.scrollY;
+    var navY = navLastY;
     var navFrame = 0;
+
+    navBar.addEventListener("focusin", function () {
+      if (!navBar.classList.contains("is-hidden")) return;
+      // Focusing a translated sticky link can start a scroll before focusin.
+      // Restore the last rendered position, cancelling even a smooth scroll.
+      navBar.classList.remove("is-hidden");
+      window.scrollTo({ top: navY, behavior: "instant" });
+    });
+
+    // :focus-visible throws in Safari before 15.4, which would stop the rest of this file.
+    var keyboardFocusInNav = function () {
+      try { return !!navBar.querySelector(":focus-visible"); }
+      catch (e) { return navBar.contains(document.activeElement); }
+    };
 
     var syncNav = function () {
       var y = window.scrollY;
+      navY = y;
 
       if (y <= NAV_TOP) {
         navBar.classList.remove("is-solid", "is-hidden");
       } else {
         navBar.classList.add("is-solid");
-        if (y < navLastY - NAV_STEP) navBar.classList.remove("is-hidden");
+        if (keyboardFocusInNav() || y < navLastY - NAV_STEP) navBar.classList.remove("is-hidden");
         else if (y > navLastY + NAV_STEP) navBar.classList.add("is-hidden");
       }
 
@@ -152,6 +207,32 @@
     observer.observe(video);
   });
 
+  /* ---------- Alternate product photos ---------- */
+  document.querySelectorAll(".tile__alt[data-src]").forEach(function (image) {
+    var tile = image.closest(".tile");
+    if (!tile) return;
+    function load(event) {
+      if (!finePointer.matches || event.pointerType === "touch") return;
+      // A touchscreen laptop can also focus the tile as part of a tap.
+      if (event.sourceCapabilities && event.sourceCapabilities.firesTouchEvents) return;
+      image.addEventListener("load", function () {
+        image.classList.add("is-loaded");
+      }, { once: true });
+      image.addEventListener("error", function () {
+        // Without a usable alternate, keep the primary image visible.
+        image.classList.remove("is-loaded");
+        image.removeAttribute("srcset");
+        image.removeAttribute("src");
+      }, { once: true });
+      if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+      image.src = image.dataset.src;
+      tile.removeEventListener("pointerenter", load);
+      tile.removeEventListener("focusin", load);
+    }
+    tile.addEventListener("pointerenter", load);
+    tile.addEventListener("focusin", load);
+  });
+
   /* ---------- Shelf carousels (All Products) ----------
      Each rail scrolls natively (touch, trackpad, snap); the round buttons
      move it by one tile and grey out at either end. */
@@ -173,8 +254,11 @@
       next.disabled = rail.scrollLeft >= max;
     };
 
-    prev.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: "smooth" }); });
-    next.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: "smooth" }); });
+    function move(direction) {
+      rail.scrollBy({ left: direction * step(), behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+    prev.addEventListener("click", function () { move(-1); });
+    next.addEventListener("click", function () { move(1); });
     rail.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     sync();
@@ -197,7 +281,7 @@
 
     /* must match the stylesheet's query exactly, or the band would be
        classed as pinned while none of the pinned rules applied */
-    var desktop = window.matchMedia("(min-width: 1001px) and (min-height: 700px)");
+    var desktop = window.matchMedia(desktopQuery + " and (min-height: 700px)");
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var pinned = false;
     var frame = 0;
@@ -218,7 +302,7 @@
         /* the first row is already there when the band arrives, so the
            column is never sat empty beside the heading; the other two land
            across the run, both in with a third of it left to read them */
-        way.classList.toggle("is-step", p >= i * 0.3);
+        way.classList.toggle("is-step", p >= i * 0.3 || way.contains(document.activeElement));
       });
     }
 
@@ -250,6 +334,8 @@
         if (kind !== null) {
           way.setAttribute("data-reveal", kind);
           way.removeAttribute("data-reveal-pinned");
+          // Rows pinned at startup were never registered with the reveal observer.
+          way.classList.add("is-visible");
         }
         way.classList.remove("is-step");
       });
@@ -263,6 +349,8 @@
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    section.addEventListener("focusin", onScroll);
+    section.addEventListener("focusout", onScroll);
     window.addEventListener("resize", function () { apply(); onScroll(); });
     if (desktop.addEventListener) {
       desktop.addEventListener("change", apply);
@@ -288,20 +376,23 @@
     if (!strips.length) return;
 
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    /* desktop view, by the same 900px line the stylesheet splits on */
-    var desktop = window.matchMedia("(min-width: 901px)");
+    var desktop = window.matchMedia(desktopQuery);
     var SPEED = 26; // px a second
 
     strips.forEach(function (strip) {
+      // Product reviews stay still so customers can read at their own pace.
+      if (strip.closest(".pdp-reviews")) return;
       var frame = null;
       var last = 0;
       var pos = 0;
       var span = 0; // width of one full set of cards
       var held = false;
       var firstCopy = null;
+      var finished = false;
+      var visible = !window.IntersectionObserver;
 
       function wanted() {
-        return desktop.matches && !reduce.matches;
+        return desktop.matches && finePointer.matches && !reduce.matches && !finished;
       }
 
       function addCopies() {
@@ -338,13 +429,19 @@
         var dt = last ? Math.min(now - last, 100) : 0; // a woken tab must not lurch
         last = now;
         pos += (SPEED * dt) / 1000;
-        if (span > 0 && pos >= span) pos -= span;
+        // Stop after one pass and leave the original cards for manual scrolling.
+        if (span > 0 && pos >= span) {
+          strip.scrollLeft = pos - span;
+          finished = true;
+          apply();
+          return;
+        }
         strip.scrollLeft = pos;
         frame = window.requestAnimationFrame(tick);
       }
 
       function play() {
-        if (frame || held || document.hidden || !wanted()) return;
+        if (frame || !visible || held || document.hidden || !wanted()) return;
         if (strip.scrollWidth <= strip.clientWidth + 1) return;
         pos = strip.scrollLeft; // pick up wherever a hand left it
         last = 0;
@@ -372,7 +469,18 @@
       }
 
       function hold() { held = true; stop(); }
-      function release() { held = false; play(); }
+      function release() {
+        held = strip.matches(":hover, :focus-within");
+        play();
+      }
+
+      if (window.IntersectionObserver) {
+        var observer = new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          if (visible) play(); else stop();
+        });
+        observer.observe(strip);
+      }
 
       strip.addEventListener("pointerenter", hold);
       strip.addEventListener("pointerleave", release);
@@ -388,6 +496,7 @@
       window.addEventListener("resize", measure);
       if (desktop.addEventListener) {
         desktop.addEventListener("change", apply);
+        finePointer.addEventListener("change", apply);
         reduce.addEventListener("change", apply);
       }
 
@@ -405,7 +514,17 @@
     var thumbs = Array.prototype.slice.call(document.querySelectorAll(".pdp-thumbs .pdp-thumb"));
     var main = document.querySelector("[data-gallery-main]");
     var hero = document.querySelector(".pdp-hero__art");
-    if (!thumbs.length || !main || !hero) return;
+    if (!main || !hero) return;
+
+    var prev = main.querySelector("[data-gallery-prev]");
+    var nextBtn = main.querySelector("[data-gallery-next]");
+    if (thumbs.length <= 1) {
+      var strip = document.querySelector(".pdp-thumbs");
+      // The grid and button display rules can override the hidden attribute.
+      [prev, nextBtn, strip].forEach(function (control) {
+        if (control) control.style.display = "none";
+      });
+    }
 
     var swatchBox = document.querySelector("[data-swatches]");
     var colourName = document.querySelector("[data-colour-name]");
@@ -433,19 +552,24 @@
     };
     mark(current);
 
-    var swap = function (src) {
-      if (src === wanted) return;
+    var swap = function (src, source) {
+      if (!src || src === wanted) return;
       wanted = src;
       var mine = ++ticket;
+      var srcset = source.getAttribute("data-srcset");
       var next = new Image();
+      function commit() {
+        if (mine !== ticket) return;
+        if (srcset) hero.srcset = srcset;
+        else hero.removeAttribute("srcset");
+        hero.src = src;
+        main.classList.remove("is-swapping");
+      }
       next.onload = function () {
         if (mine !== ticket) return;
+        if (reducedMotion.matches) return commit();
         main.classList.add("is-swapping");
-        setTimeout(function () {
-          if (mine !== ticket) return;
-          hero.src = src;
-          main.classList.remove("is-swapping");
-        }, 260);
+        setTimeout(commit, 260);
       };
       next.onerror = function () {
         if (mine !== ticket) return;
@@ -453,6 +577,11 @@
         wanted = hero.getAttribute("src");
         main.classList.remove("is-swapping");
       };
+      // Preload the same candidate the visible image will use.
+      if (srcset) {
+        next.sizes = hero.sizes;
+        next.srcset = srcset;
+      }
       next.src = src;
     };
 
@@ -478,18 +607,61 @@
       if (!src) return;
       mark(index);
       pressColourOf(src);
-      swap(src);
+      swap(src, thumbs[index]);
     };
 
     thumbs.forEach(function (thumb, i) {
       thumb.addEventListener("click", function () { show(i); });
     });
 
-    var prev = main.querySelector("[data-gallery-prev]");
-    var nextBtn = main.querySelector("[data-gallery-next]");
     /* from a picture with no thumb, Prev starts at the last thumb, Next at the first */
-    if (prev) prev.addEventListener("click", function () { show(current < 0 ? thumbs.length - 1 : current - 1); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { show(current + 1); });
+    function move(direction) {
+      show(current < 0 && direction < 0 ? thumbs.length - 1 : current + direction);
+    }
+
+    if (thumbs.length > 1) {
+      if (prev) prev.addEventListener("click", function () { move(-1); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { move(1); });
+
+      var start = null;
+      var swiped = false;
+      function zoomed() {
+        return window.visualViewport && window.visualViewport.scale > 1;
+      }
+      hero.draggable = false;
+      main.addEventListener("pointerdown", function (event) {
+        swiped = false;
+        if (!event.isPrimary || event.button !== 0 || zoomed()) {
+          start = null;
+          return;
+        }
+        start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        // Preserve taps on an arrow even when the drag starts on its icon.
+        var target = event.target.closest("button") || main;
+        if (event.isTrusted && target.setPointerCapture) target.setPointerCapture(event.pointerId);
+      });
+      function cancel(event) {
+        if (start && event.pointerId === start.id) start = null;
+      }
+      main.addEventListener("pointercancel", cancel);
+      main.addEventListener("lostpointercapture", cancel);
+      main.addEventListener("pointerup", function (event) {
+        if (!start || event.pointerId !== start.id) return;
+        var dx = event.clientX - start.x;
+        var dy = event.clientY - start.y;
+        start = null;
+        if (zoomed() || Math.abs(dx) <= 40 || Math.abs(dx) <= Math.abs(dy)) return;
+        swiped = true;
+        move(dx < 0 ? 1 : -1);
+      });
+      // A swipe over a button must not also activate its synthesized click.
+      main.addEventListener("click", function (event) {
+        if (swiped && event.detail) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+    }
 
     /* A colour swatch that names a picture shows that finish: through its
        thumb when the gallery has one, so the arrows carry on from there, or
@@ -500,7 +672,7 @@
         swatch.addEventListener("click", function () {
           var src = swatch.getAttribute("data-image");
           mark(thumbFor(src));
-          swap(src);
+          swap(src, swatch);
         });
       });
     }

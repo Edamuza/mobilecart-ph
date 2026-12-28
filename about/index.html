@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/motion.css?v=2" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=9" />
+  <link rel="stylesheet" href="../assets/css/motion.css?v=4" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=11" />
   <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="../" aria-label="MobileCart PH home">
-        <img src="../assets/images/brand/logo-nav.webp" alt="MobileCart" width="130" height="26" />
+        <img src="../assets/images/brand/logo-nav.webp" alt="MobileCart" width="520" height="102" />
       </a>
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary">
@@ -32,7 +32,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="icon-btn" href="#" aria-label="Cart"><img src="../assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
+        <a class="icon-btn" href="https://ig.me/m/mobilecart.ph" aria-label="Message us on Instagram to order"><img src="../assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
         <button class="nav-toggle" aria-controls="primary-nav" type="button" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -44,7 +44,7 @@
     <!-- ================= HERO (Figma 887:20) ================= -->
     <section class="about-hero">
       <div class="about-hero__bg" data-parallax="0.35" data-parallax-max="120" aria-hidden="true">
-        <img width="1281" height="941" src="../assets/images/about/store.webp" alt="" fetchpriority="high" />
+        <img width="1281" height="941" src="../assets/images/about/store.webp" alt="" fetchpriority="low" />
       </div>
       <div class="about-hero__copy">
         <h1 class="about-hero__title" data-reveal-text>The story behind <em>MobileCart PH</em></h1>
@@ -60,9 +60,9 @@
         <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="10">In mid-2020, as the pandemic shuttered malls and physical stores, Prince and Valeri recognized a massive demand for reliable devices to support remote work and study-from-home setups. MobileCart began humbly as an Instagram-only shop, sourcing sealed, authentic Apple products and delivering them safely around Metro Manila.</p>
       </div>
       <div class="macs">
-        <div class="layer mac-1" data-parallax="0.18" data-parallax-x="-0.03"><div data-reveal="from-right" data-reveal-delay="150" data-reveal-duration="1500"><img width="814" height="716" src="../assets/images/about/mac-1.webp" alt="MacBook Pro in Space Black" decoding="async" fetchpriority="high" /></div></div>
-        <div class="layer mac-2" data-parallax="0.08" data-parallax-x="0.04" data-parallax-rotate="1"><div data-reveal="from-right" data-reveal-delay="380" data-reveal-duration="1500"><img width="796" height="714" src="../assets/images/about/mac-2.webp" alt="MacBook Air in Sky Blue" decoding="async" fetchpriority="high" /></div></div>
-        <div class="layer mac-3" data-parallax="-0.03" data-parallax-rotate="-1"><div data-reveal="rise" data-reveal-delay="620" data-reveal-duration="1600"><img width="946" height="714" src="../assets/images/about/mac-3.webp" alt="MacBook Air in Yellow" decoding="async" fetchpriority="high" /></div></div>
+        <div class="layer mac-1" data-parallax="0.18" data-parallax-x="-0.03"><div data-reveal="from-right" data-reveal-delay="150" data-reveal-duration="1500"><img width="814" height="716" src="../assets/images/about/mac-1.webp" alt="MacBook Pro in Space Black" decoding="async" loading="lazy" /></div></div>
+        <div class="layer mac-2" data-parallax="0.08" data-parallax-x="0.04" data-parallax-rotate="1"><div data-reveal="from-right" data-reveal-delay="380" data-reveal-duration="1500"><img width="796" height="714" src="../assets/images/about/mac-2.webp" alt="MacBook Air in Sky Blue" decoding="async" loading="lazy" /></div></div>
+        <div class="layer mac-3" data-parallax="-0.03" data-parallax-rotate="-1"><div data-reveal="rise" data-reveal-delay="620" data-reveal-duration="1600"><img width="946" height="714" src="../assets/images/about/mac-3.webp" alt="MacBook Air in Yellow" decoding="async" loading="lazy" /></div></div>
       </div>
     </section>
 
@@ -117,24 +117,37 @@
     <section class="reviews">
       <div class="reviews__head">
         <h2 class="reviews__title" data-reveal-text>Don&rsquo;t Take Our Word For It</h2>
-        <p class="reviews__sub" data-reveal="fade" data-reveal-delay="200">Trusted by over 250+ certified local tech buyers, content creators, and local collectives.</p>
+        <p class="reviews__sub" data-reveal="fade" data-reveal-delay="200">Rated 5.0 on Google from 253 reviews, as of December 2026. <a href="https://search.google.com/local/reviews?placeid=ChIJKRPqCsvJlzMR75Beab261f8" target="_blank" rel="noopener">Read them all on Google</a></p>
       </div>
-      <div class="reviews__track">
-        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="0" style="margin:0">
-          <blockquote>&ldquo;Honest pricing and reliable warranties. Truly a breath of fresh air in the local gadget space. They even helped me transfer all my work files seamlessly.&rdquo;</blockquote>
-          <figcaption><cite>— Team Paswerte Endorsed Partner</cite></figcaption>
+      <div class="reviews__track" role="group" aria-label="Google reviews of MobileCart PH" tabindex="0">
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="0">
+          <figcaption><cite>gnocchi b33</cite> · <time datetime="2025-11">November 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>First of all, I’d like to thank the staff who has the calmest personality and very accommodating ! I forgot her name pero thank you for being patient since I was quite nervous and shaky  ☹️Also, they gave me a free ipad pouch  ^^
+
+Superb customer service. I wasn’t informed you can do reservations for quick transactions but they welcome walk ins. Definitely will be a regular customer here when I have the money to purchase other apple products.</blockquote>
         </figure>
-        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="130" style="margin:0">
-          <blockquote>&ldquo;Sealed, authenticated devices. Unbeatable local warranty support. They actually pick up the phone when you call!&rdquo;</blockquote>
-          <figcaption><cite>— TechReview PH</cite></figcaption>
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="130">
+          <figcaption><cite>Chuck Palomares</cite> · <time datetime="2025-10">October 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>Highly recommend MobiteCartPH! The staff were super accommodating and helped me find exactly what I needed. The prices are very reasonable, and the quality of their products is excellent and legit. Fast transaction and smooth communication. I’ll definitely order here again! They also gave me a free case!</blockquote>
         </figure>
-        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="260" style="margin:0">
-          <blockquote>&ldquo;The absolute best dynamic trade-in experience I&rsquo;ve had. Fair assessment, transparent pricing, and they had my new device ready in 20 minutes.&rdquo;</blockquote>
-          <figcaption><cite>— Ryan C., Quezon City</cite></figcaption>
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="260">
+          <figcaption><cite>Angelica Puno</cite> · <time datetime="2025-09">September 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>I had a really smooth transaction when I bought my iPad in-store. The staff were accommodating, explained the features clearly, and assisted me with the setup. The process was quick and hassle-free, and they made sure everything was working before I left. Overall, I’m very satisfied with the service and my purchase—highly recommend buying here! 🫶🏼</blockquote>
         </figure>
-        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="390" style="margin:0">
-          <blockquote>&ldquo;Excellent customer service! Valeri and the Katipunan team are extremely accommodating. Highly recommended gadget source.&rdquo;</blockquote>
-          <figcaption><cite>— Anna L., Pasig</cite></figcaption>
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="390">
+          <figcaption><cite>Angelica Boongaling</cite> · <time datetime="2025-08">August 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>I'm impressed with Mobile Cart PH! The seller is very responsive, and the transaction was seamless. The product quality exceeded my expectations. Legit Apple products even their pre-loved items. I ordered from Calapan City, Oriental Mindoro and I received the product after 2 days.
+
+I'd give it a perfect score of 100/10 and would definitely order again.</blockquote>
+        </figure>
+        <figure class="review" data-reveal="rise" data-reveal-watch=".reviews" data-reveal-delay="520">
+          <figcaption><cite>Jamila Feliciano</cite> · <time datetime="2025-08">August 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>I ordered a pair of wired Apple earphones and I'm super satisfied! The product is 100% original, the sound quality is crisp and clear, and the mic works perfectly for calls. It was well-packaged and arrived earlier than expected. Definitely a great deal for the price. Will order again in the future!</blockquote>
         </figure>
       </div>
     </section>
@@ -185,46 +198,25 @@
             <li class="footer-col__head">Shop Apple</li>
             <li><a href="../products/iphone/">iPhone</a></li>
             <li><a href="../products/ipad/">iPad</a></li>
-            <li><a href="../products/mac/">Macbook &amp; Mac</a></li>
+            <li><a href="../products/mac/">MacBook &amp; Mac</a></li>
             <li><a href="../products/accessories/">Apple Watch</a></li>
             <li><a href="../products/accessories/">AirPods</a></li>
             <li><a href="../products/accessories/">Apple Accessories</a></li>
-          </ul>
-          </nav>
-          <nav class="footer-nav" aria-label="Protection Plans">
-          <ul class="footer-col">
-            <li class="footer-col__head">Protection Plans</li>
-            <li><a href="#">Screen Guards</a></li>
-            <li><a href="#">Rugged Shields</a></li>
-            <li><a href="#">AppleCare Protection</a></li>
-            <li><a href="#">Repair Warranty</a></li>
-            <li><a href="#">Diagnostic Support</a></li>
           </ul>
           </nav>
           <nav class="footer-nav" aria-label="Customer Support">
           <ul class="footer-col">
             <li class="footer-col__head">Customer Support</li>
             <li><a href="../contact/#find-us">Store Locator</a></li>
-            <li><a href="#">Authorized Service</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Use</a></li>
-            <li><a href="#">FAQ</a></li>
           </ul>
           </nav>
       </div>
 
       <div class="site-footer__mid">
-        <form class="newsletter" action="#" method="post">
-          <label class="newsletter__label" for="newsletter-email">Newsletter</label>
-          <div class="newsletter__field">
-            <input id="newsletter-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
-            <button type="submit">Subscribe</button>
-          </div>
-        </form>
         <div class="socials">
-          <a href="#" aria-label="MobileCart PH on Facebook"><img src="../assets/images/icons/facebook.svg" alt="" /></a>
+          <a href="https://www.facebook.com/mobilecartph" target="_blank" rel="noopener" aria-label="MobileCart PH on Facebook"><img src="../assets/images/icons/facebook.svg" alt="" /></a>
           <a href="https://www.instagram.com/mobilecart.ph/" aria-label="MobileCart PH on Instagram"><img src="../assets/images/icons/instagram.svg" alt="" /></a>
-          <a href="#" aria-label="MobileCart PH on TikTok"><img src="../assets/images/icons/tiktok.svg" alt="" /></a>
+          <a href="https://www.tiktok.com/@mobilecartph" target="_blank" rel="noopener" aria-label="MobileCart PH on TikTok"><img src="../assets/images/icons/tiktok.svg" alt="" /></a>
         </div>
       </div>
 
@@ -232,9 +224,9 @@
     </div>
   </footer>
 
-  <script src="../assets/js/reveal.js?v=2"></script>
-  <script src="../assets/js/reveal-elements.js?v=2"></script>
-  <script src="../assets/js/parallax.js?v=2"></script>
-  <script src="../assets/js/main.js?v=4"></script>
+  <script src="../assets/js/reveal.js?v=3"></script>
+  <script src="../assets/js/reveal-elements.js?v=3"></script>
+  <script src="../assets/js/parallax.js?v=5"></script>
+  <script src="../assets/js/main.js?v=6"></script>
 </body>
 </html>

@@ -6,13 +6,14 @@
    USAGE
      <h2 data-reveal-text>One<br>Two</h2>     split on authored <br>
      <h2 data-reveal-text>a long heading</h2>  split on rendered lines
-     <p data-reveal-text="words">…</p>         one mask per word
+     <h2 data-reveal-text="words">…</h2>       one mask per word
 
    OPTIONS (all optional, all data attributes)
      data-reveal-stagger="110"   ms between lines            (default 110)
      data-reveal-delay="200"     ms before the first line    (default 0)
-     data-reveal-duration="900"  ms per line, overrides CSS  (default: CSS)
+     data-reveal-duration="600"  ms per line, overrides CSS  (default: CSS)
      data-reveal-repeat          re-animate on every re-entry, not just once
+     Total staggered delay is capped at 200ms and explicit duration at 650ms.
 
    NOTES
      - `lines` mode splits on <br> when present, otherwise measures where
@@ -20,7 +21,7 @@
      - Elements containing markup other than <br> are revealed as a single
        mask, so their markup survives.
      - `words` mode needs no re-measuring: each word carries its own mask,
-       so it reflows freely. Best for body copy.
+       so it reflows freely. Leave body paragraphs in natural flow.
      - Honours prefers-reduced-motion by revealing with no movement.
    ============================================================ */
 (function () {
@@ -167,8 +168,8 @@
     var duration = parseFloat(el.getAttribute("data-reveal-duration"));
     for (i = 0; i < lines.length; i++) {
       var inner = lines[i].firstChild;
-      inner.style.transitionDelay = delay + i * stagger + "ms";
-      if (!isNaN(duration)) inner.style.transitionDuration = duration + "ms";
+      inner.style.transitionDelay = Math.min(delay + i * stagger, 200) + "ms";
+      if (!isNaN(duration)) inner.style.transitionDuration = Math.min(duration, 650) + "ms";
     }
 
     item.needsRemeasure =
@@ -192,6 +193,10 @@
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       var mode = el.getAttribute("data-reveal-text") === "words" ? "words" : "lines";
+      if (mode === "words" && el.matches("p")) {
+        el.classList.add(READY, REVEALED);
+        continue;
+      }
       var item = { el: el, mode: mode, revealed: false, needsRemeasure: false };
       split(item);
       items.push(item);

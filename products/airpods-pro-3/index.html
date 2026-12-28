@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/css/motion.css?v=2" />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=9" />
+  <link rel="stylesheet" href="../../assets/css/motion.css?v=4" />
+  <link rel="stylesheet" href="../../assets/css/style.css?v=11" />
   <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="../../" aria-label="MobileCart PH home">
-        <img src="../../assets/images/brand/logo-nav.webp" alt="MobileCart" width="130" height="26" />
+        <img src="../../assets/images/brand/logo-nav.webp" alt="MobileCart" width="520" height="102" />
       </a>
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary">
@@ -32,7 +32,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="icon-btn" href="#" aria-label="Cart"><img src="../../assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
+        <a class="icon-btn" href="https://ig.me/m/mobilecart.ph" aria-label="Message us on Instagram to order"><img src="../../assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
         <button class="nav-toggle" aria-controls="primary-nav" type="button" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -47,13 +47,12 @@
     </div>
 
     <!-- ================= BUY BOX (Figma 887:635) ================= -->
-    <section class="buy">
+    <section class="buy" aria-labelledby="product-name">
       <div class="buy__info" data-reveal-group="80">
         <div class="buy__title-row" data-reveal>
-          <h1 class="buy__title">AirPods Pro 3</h1>
+          <h1 class="buy__title" id="product-name">AirPods Pro 3</h1>
           <div class="buy__badges">
             <span class="chip">NEW RELEASE</span>
-            <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           </div>
         </div>
 
@@ -71,29 +70,28 @@
             <span class="option__divider" aria-hidden="true"></span>
             <div class="qty" data-qty>
               <button type="button" data-qty-step="-1" aria-label="Decrease quantity">-</button>
-              <output aria-live="polite">1</output>
+              <output aria-label="Quantity" aria-live="polite">1</output>
               <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
             </div>
           </div>
         </fieldset>
 
         <div class="buy__actions" data-reveal>
-          <a class="btn" href="https://www.instagram.com/mobilecart.ph/">Add to cart</a>
+          <a class="btn" href="https://ig.me/m/mobilecart.ph">Message to order</a>
           <a class="btn btn--outline" href="https://www.instagram.com/mobilecart.ph/">Send a message</a>
         </div>
       </div>
 
       <div class="gallery" data-reveal="zoom" data-reveal-delay="150">
         <div class="gallery__main" data-gallery-main>
-          <img width="680" height="680" class="pdp-hero__art" src="../../assets/images/products/airpods-pro-3.webp" alt="AirPods Pro 3" fetchpriority="high" />
-          <img class="gallery__zoom" src="../../assets/images/icons/zoom-in.svg" alt="" />
+          <img width="1360" height="1360" class="pdp-hero__art" src="../../assets/images/products/airpods-pro-3.webp" srcset="../../assets/images/products/airpods-pro-3-680.webp 680w, ../../assets/images/products/airpods-pro-3.webp 1360w" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1024px) calc(50vw - 64px), min(calc(35vw - 52px), 612px)" alt="AirPods Pro 3" loading="eager" fetchpriority="high" />
           <button class="round-btn gallery__prev" type="button" data-gallery-prev aria-label="Previous image"><img src="../../assets/images/icons/arrow-left.svg" alt="" /></button>
           <button class="round-btn gallery__next" type="button" data-gallery-next aria-label="Next image"><img src="../../assets/images/icons/arrow-right.svg" alt="" /></button>
         </div>
         <ul class="pdp-thumbs">
-          <li><button class="pdp-thumb" type="button" data-full="../../assets/images/products/airpods-pro-3.webp" aria-label="View image 1"><img width="240" height="240" src="../../assets/images/products/airpods-pro-3.webp" alt="" loading="lazy" /></button></li>
-          <li><button class="pdp-thumb" type="button" data-full="../../assets/images/products/airpods-pro-3-2.webp" aria-label="View image 2"><img width="240" height="240" src="../../assets/images/products/airpods-pro-3-2.webp" alt="" loading="lazy" /></button></li>
-          <li><button class="pdp-thumb" type="button" data-full="../../assets/images/products/airpods-pro-3-3.webp" aria-label="View image 3"><img width="240" height="240" src="../../assets/images/products/airpods-pro-3-3.webp" alt="" loading="lazy" /></button></li>
+          <li><button class="pdp-thumb" type="button" data-full="../../assets/images/products/airpods-pro-3.webp" data-srcset="../../assets/images/products/airpods-pro-3-680.webp 680w, ../../assets/images/products/airpods-pro-3.webp 1360w" aria-label="View image 1"><img width="1360" height="1360" src="../../assets/images/products/airpods-pro-3.webp" srcset="../../assets/images/products/airpods-pro-3-680.webp 680w, ../../assets/images/products/airpods-pro-3.webp 1360w" sizes="auto, (max-width: 767px) calc(20vw - 14px), min(7vw, 116px)" alt="" loading="lazy" /></button></li>
+          <li><button class="pdp-thumb" type="button" data-full="../../assets/images/products/airpods-pro-3-2.webp" data-srcset="../../assets/images/products/airpods-pro-3-2-680.webp 680w, ../../assets/images/products/airpods-pro-3-2.webp 1360w" aria-label="View image 2"><img width="1360" height="1360" src="../../assets/images/products/airpods-pro-3-2.webp" srcset="../../assets/images/products/airpods-pro-3-2-680.webp 680w, ../../assets/images/products/airpods-pro-3-2.webp 1360w" sizes="auto, (max-width: 767px) calc(20vw - 14px), min(7vw, 116px)" alt="" loading="lazy" /></button></li>
+          <li><button class="pdp-thumb" type="button" data-full="../../assets/images/products/airpods-pro-3-3.webp" data-srcset="../../assets/images/products/airpods-pro-3-3-680.webp 680w, ../../assets/images/products/airpods-pro-3-3.webp 1360w" aria-label="View image 3"><img width="1360" height="1360" src="../../assets/images/products/airpods-pro-3-3.webp" srcset="../../assets/images/products/airpods-pro-3-3-680.webp 680w, ../../assets/images/products/airpods-pro-3-3.webp 1360w" sizes="auto, (max-width: 767px) calc(20vw - 14px), min(7vw, 116px)" alt="" loading="lazy" /></button></li>
         </ul>
       </div>
     </section>
@@ -112,7 +110,7 @@
           <h2 class="feature-dark__title" data-reveal-text>AirPods Pro<br />3</h2>
           <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="10">Quieter, longer, healthier listening: AirPods Pro 3 remove up to 2x more noise than AirPods Pro 2, add heart rate sensing during workouts, carry an IP57 rating, and give up to 8 hours of listening with ANC, or 24 hours with the MagSafe Charging Case.</p>
         </div>
-        <div class="layer combined__art" data-parallax="-0.1" data-parallax-max="70"><div data-reveal="rise" data-reveal-delay="250" data-reveal-duration="1900"><img width="560" height="676" src="../../assets/images/pdp/box/airpods-pro-3.webp" alt="AirPods Pro 3" decoding="async" loading="lazy" /></div></div>
+        <div class="layer combined__art" data-parallax="-0.1" data-parallax-max="70"><div data-reveal="rise" data-reveal-delay="250" data-reveal-duration="1900"><img width="1120" height="1352" src="../../assets/images/pdp/box/airpods-pro-3.webp" srcset="../../assets/images/pdp/box/airpods-pro-3-560.webp 560w, ../../assets/images/pdp/box/airpods-pro-3.webp 1120w" sizes="auto, clamp(240px, 26vw, 500px)" alt="AirPods Pro 3" decoding="async" loading="lazy" /></div></div>
         <div class="combined__box" data-reveal-group="90">
           <h2 data-reveal-text>What&rsquo;s in the box</h2>
           <ul>
@@ -169,22 +167,44 @@
     </section>
 
     <!-- ================= REVIEWS (Figma 887:760) ================= -->
-    <section class="pdp-reviews">
+    <section class="pdp-reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="pdp-reviews__summary">
-        <h2 data-reveal-text>Patient &amp; Buyer Feedback</h2>
-        <p data-reveal="fade">Based on 0 reviews</p>
-        <ul class="bars" data-reveal-group="60">
-          <li data-reveal="from-left"><span>5 star</span><i></i><span>0%</span></li>
-          <li data-reveal="from-left"><span>4 star</span><i></i><span>0%</span></li>
-          <li data-reveal="from-left"><span>3 star</span><i></i><span>0%</span></li>
-          <li data-reveal="from-left"><span>2 star</span><i></i><span>0%</span></li>
-          <li data-reveal="from-left"><span>1 star</span><i></i><span>0%</span></li>
-        </ul>
+        <h2 id="reviews-title" data-reveal-text>Customer reviews</h2>
+        <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <p>Rated 5.0 on Google · 253 reviews<br /><small>as of December 2026</small></p>
+        <a class="link-arrow" href="https://search.google.com/local/reviews?placeid=ChIJKRPqCsvJlzMR75Beab261f8" target="_blank" rel="noopener">Read all reviews on Google</a>
+        <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJKRPqCsvJlzMR75Beab261f8" target="_blank" rel="noopener">Write a review</a>
       </div>
-      <div class="write-review" data-reveal="rise" data-reveal-delay="150">
-        <h3>Be the first to write a review</h3>
-        <p>Share your experience with MobileCart PH and your new AirPods Pro 3.</p>
-        <a class="btn" href="https://www.instagram.com/mobilecart.ph/">Write a review</a>
+      <div class="reviews__track" role="group" aria-label="Google reviews of MobileCart PH" tabindex="0">
+        <figure class="review">
+          <figcaption><cite>gnocchi b33</cite> · <time datetime="2025-11">November 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>First of all, I’d like to thank the staff who has the calmest personality and very accommodating ! I forgot her name pero thank you for being patient since I was quite nervous and shaky  ☹️Also, they gave me a free ipad pouch  ^^
+
+Superb customer service. I wasn’t informed you can do reservations for quick transactions but they welcome walk ins. Definitely will be a regular customer here when I have the money to purchase other apple products.</blockquote>
+        </figure>
+        <figure class="review">
+          <figcaption><cite>Chuck P.</cite> · <time datetime="2025-10">October 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>Highly recommend MobiteCartPH! The staff were super accommodating and helped me find exactly what I needed. The prices are very reasonable, and the quality of their products is excellent and legit. Fast transaction and smooth communication. I’ll definitely order here again! They also gave me a free case!</blockquote>
+        </figure>
+        <figure class="review">
+          <figcaption><cite>Angelica P.</cite> · <time datetime="2025-09">September 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>I had a really smooth transaction when I bought my iPad in-store. The staff were accommodating, explained the features clearly, and assisted me with the setup. The process was quick and hassle-free, and they made sure everything was working before I left. Overall, I’m very satisfied with the service and my purchase—highly recommend buying here! 🫶🏼</blockquote>
+        </figure>
+        <figure class="review">
+          <figcaption><cite>Angelica B.</cite> · <time datetime="2025-08">August 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>I'm impressed with Mobile Cart PH! The seller is very responsive, and the transaction was seamless. The product quality exceeded my expectations. Legit Apple products even their pre-loved items. I ordered from Calapan City, Oriental Mindoro and I received the product after 2 days.
+
+I'd give it a perfect score of 100/10 and would definitely order again.</blockquote>
+        </figure>
+        <figure class="review">
+          <figcaption><cite>Jamila F.</cite> · <time datetime="2025-08">August 2025</time></figcaption>
+          <span class="stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>I ordered a pair of wired Apple earphones and I'm super satisfied! The product is 100% original, the sound quality is crisp and clear, and the mic works perfectly for calls. It was well-packaged and arrived earlier than expected. Definitely a great deal for the price. Will order again in the future!</blockquote>
+        </figure>
       </div>
     </section>
 
@@ -241,46 +261,25 @@
             <li class="footer-col__head">Shop Apple</li>
             <li><a href="../../products/iphone/">iPhone</a></li>
             <li><a href="../../products/ipad/">iPad</a></li>
-            <li><a href="../../products/mac/">Macbook &amp; Mac</a></li>
+            <li><a href="../../products/mac/">MacBook &amp; Mac</a></li>
             <li><a href="../../products/accessories/">Apple Watch</a></li>
             <li><a href="../../products/accessories/">AirPods</a></li>
             <li><a href="../../products/accessories/">Apple Accessories</a></li>
-          </ul>
-          </nav>
-          <nav class="footer-nav" aria-label="Protection Plans">
-          <ul class="footer-col">
-            <li class="footer-col__head">Protection Plans</li>
-            <li><a href="#">Screen Guards</a></li>
-            <li><a href="#">Rugged Shields</a></li>
-            <li><a href="#">AppleCare Protection</a></li>
-            <li><a href="#">Repair Warranty</a></li>
-            <li><a href="#">Diagnostic Support</a></li>
           </ul>
           </nav>
           <nav class="footer-nav" aria-label="Customer Support">
           <ul class="footer-col">
             <li class="footer-col__head">Customer Support</li>
             <li><a href="../../contact/#find-us">Store Locator</a></li>
-            <li><a href="#">Authorized Service</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Use</a></li>
-            <li><a href="#">FAQ</a></li>
           </ul>
           </nav>
       </div>
 
       <div class="site-footer__mid">
-        <form class="newsletter" action="#" method="post">
-          <label class="newsletter__label" for="newsletter-email">Newsletter</label>
-          <div class="newsletter__field">
-            <input id="newsletter-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required />
-            <button type="submit">Subscribe</button>
-          </div>
-        </form>
         <div class="socials">
-          <a href="#" aria-label="MobileCart PH on Facebook"><img src="../../assets/images/icons/facebook.svg" alt="" /></a>
+          <a href="https://www.facebook.com/mobilecartph" target="_blank" rel="noopener" aria-label="MobileCart PH on Facebook"><img src="../../assets/images/icons/facebook.svg" alt="" /></a>
           <a href="https://www.instagram.com/mobilecart.ph/" aria-label="MobileCart PH on Instagram"><img src="../../assets/images/icons/instagram.svg" alt="" /></a>
-          <a href="#" aria-label="MobileCart PH on TikTok"><img src="../../assets/images/icons/tiktok.svg" alt="" /></a>
+          <a href="https://www.tiktok.com/@mobilecartph" target="_blank" rel="noopener" aria-label="MobileCart PH on TikTok"><img src="../../assets/images/icons/tiktok.svg" alt="" /></a>
         </div>
       </div>
 
@@ -288,9 +287,9 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/reveal.js?v=2"></script>
-  <script src="../../assets/js/reveal-elements.js?v=2"></script>
-  <script src="../../assets/js/parallax.js?v=2"></script>
-  <script src="../../assets/js/main.js?v=4"></script>
+  <script src="../../assets/js/reveal.js?v=3"></script>
+  <script src="../../assets/js/reveal-elements.js?v=3"></script>
+  <script src="../../assets/js/parallax.js?v=5"></script>
+  <script src="../../assets/js/main.js?v=6"></script>
 </body>
 </html>

@@ -13,44 +13,60 @@
 :root {
   --black: #000000;
   --white: #ffffff;
-  --accent: #eb1d49;       /* every CTA, link and price */
+  --accent: #eb1d49;       /* on black bands */
+  --accent-strong: #d8143f; /* light surfaces and fills under white text */
+  --accent-hover: #c9133a;
+  --accent-shadow: rgba(216, 20, 63, 0.6);
+  --ink: #1d1d1f;
+  --dark-card: #0a0a0a;
+  --dark-media: #141414;
+  --on-dark-muted: rgba(255, 255, 255, 0.8);
   --accent-soft: #fff5f5;  /* selected pill, NEW RELEASE chip */
   --navy: #0c2744;         /* form labels, spec copy */
   --navy-80: rgba(12, 39, 68, 0.8);
-  --navy-60: rgba(12, 39, 68, 0.6);
-  --navy-40: rgba(12, 39, 68, 0.4);
+  --navy-60: rgba(12, 39, 68, 0.72);
+  --navy-40: rgba(12, 39, 68, 0.68);
   --soft: #f5f5f7;         /* grey bands, footer */
   --card: #fbfbfd;         /* light category cards */
   --line: #e5e7eb;         /* borders, carousel buttons */
-  --success: #10b981;
+  --success: #047857;
 
   --measure: 1420px;
   /* the reading measure for About's body copy, taken from what the
      "Why MobileCart PH?" paragraph actually runs to on screen */
   --copy-measure: 470px;
-  --gutter: clamp(20px, min(13.021vw, calc(21.164vw - 62.54px)), 250px);
+  /* Phones through 640px. The gallery and category grid pair at 768px.
+     Desktop navigation and pinned ways start above 1000px (see main.js).
+     Ease from 48px at 1024 to the design gutters at 1280. */
+  --gutter: clamp(clamp(20px, 5vw, 48px), 48px + (100vw - 1024px) * 0.464, min(13.021vw, 250px));
+  --inset: max(var(--gutter), (100% - var(--measure)) / 2);
   --band-y: clamp(64px, 6.25vw, 120px);
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-funnel: "Funnel Sans", "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 
-  /* Type ramp — the file's px at 1920, floored for phones */
-  --t-hero: clamp(36px, max(calc(35.65px + 0.602vw), 4.167vw), 80px);
-  --t-display: clamp(32px, 3.333vw, 64px);
-  --t-pdp: clamp(32px, max(min(calc(29.44px + 0.656vw), 36px), 3.385vw), 65px);
-  --t-section: clamp(28px, 2.604vw, 50px);
-  --t-title: clamp(28px, 2.5vw, 48px);
-  --t-review: clamp(28px, 2.188vw, 42px);
-  --t-card: clamp(24px, max(min(calc(22.72px + 0.328vw), 26px), 2.083vw), 40px);
-  --t-price: clamp(24px, max(min(calc(21.44px + 0.656vw), 28px), 1.875vw), 36px);
-  --t-row: clamp(22px, max(min(calc(20.72px + 0.328vw), 24px), 1.667vw), 32px);
-  --t-lead: clamp(17px, 1.042vw, 20px);
+  /* Keep the design curve at a 16px root. Scale the viewport term too,
+     so larger default text still grows between the rem bounds. */
+  --type-vw: calc(1vw + 0.5rem - 8px);
+  --t-hero: clamp(2.25rem, max(calc(2.228125rem + 0.602 * var(--type-vw)), 4.167 * var(--type-vw)), 5rem);
+  --t-display: clamp(2rem, 3.333 * var(--type-vw), 4rem);
+  --t-pdp: clamp(2rem, max(min(calc(1.84rem + 0.656 * var(--type-vw)), 2.25rem), 3.385 * var(--type-vw)), 4.0625rem);
+  --t-section: clamp(1.75rem, 2.604 * var(--type-vw), 3.125rem);
+  --t-title: clamp(1.75rem, 2.5 * var(--type-vw), 3rem);
+  --t-review: clamp(1.75rem, 2.188 * var(--type-vw), 2.625rem);
+  --t-card: clamp(1.5rem, max(min(calc(1.42rem + 0.328 * var(--type-vw)), 1.625rem), 2.083 * var(--type-vw)), 2.5rem);
+  --t-row: clamp(1.375rem, max(min(calc(1.295rem + 0.328 * var(--type-vw)), 1.5rem), 1.667 * var(--type-vw)), 2rem);
+  --t-lead: clamp(1.0625rem, 1.042 * var(--type-vw), 1.25rem);
 
   --radius: 8px;
   --header-h: 66px;
   --shadow-card: 0 4px 7.5px rgba(0, 0, 0, 0.25);
   --shadow-soft: 0 0 50px -20px rgba(0, 0, 0, 0.25);
+}
+
+/* Typed division lets one viewport unit scale exactly with the root. */
+@supports (width: calc(1vw / 16px * 1rem)) {
+  :root { --type-vw: calc(1vw / 16px * 1rem); }
 }
 
 /* ============================================================
@@ -74,10 +90,11 @@ body {
   background: var(--white);
   color: var(--black);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
 }
 
 img,
@@ -90,9 +107,10 @@ h1, h2, h3, h4 {
   font-weight: 700;
   line-height: 1.029;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
 
 button,
 input,
@@ -102,18 +120,21 @@ select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
+  scroll-margin-block-start: calc(var(--header-h) + 8px);
 }
 
-.skip-link { position: fixed; left: -9999px; }
-.skip-link:focus {
-  left: 16px;
+.skip-link {
+  position: fixed;
+  left: -9999px;
   top: 16px;
   z-index: 100;
   padding: 10px 16px;
   background: var(--white);
 }
+
+.skip-link:focus { left: 16px; }
 
 /* The product shots and overhangs cross band seams on purpose; clip only the
    sideways overflow so nothing can be dragged onto. */
@@ -135,62 +156,68 @@ main { overflow-x: clip; }
   padding-inline: var(--gutter);
 }
 
-.center { text-align: center; }
-
 /* ============================================================
    BUTTONS & LINKS
    ============================================================ */
 .btn {
+  min-height: 44px;
+  text-align: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-strong);
   border-radius: var(--radius);
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--white);
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.2;
-  white-space: nowrap;
+  max-width: 100%;
   transition: background 200ms ease, color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
 .btn:hover,
 .btn:focus-visible {
-  background: #c9133a;
-  border-color: #c9133a;
-  box-shadow: 0 10px 24px -10px rgba(235, 29, 73, 0.6);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 10px 24px -10px var(--accent-shadow);
 }
 
 .btn:active { transform: translateY(1px); }
 
-.btn--bold { padding: 12px 24px; font-size: 16px; font-weight: 700; }
-.btn--block { width: 100%; padding: 18px; font-size: 16px; font-weight: 700; }
+.btn--bold { padding: 12px 24px; font-size: 1rem; font-weight: 700; }
+.btn--block { width: 100%; padding: 18px; font-size: 1rem; font-weight: 700; }
 
 .btn--outline {
   background: var(--white);
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .btn--outline:hover,
-.btn--outline:focus-visible { background: var(--accent-soft); border-color: var(--accent); box-shadow: none; }
+.btn--outline:focus-visible { background: var(--accent-soft); border-color: var(--accent-strong); box-shadow: none; }
 
 /* "Explore Products ›" — the file's text link with a chevron */
 .link-arrow {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 10px 10px 0;
-  color: var(--accent);
-  font-size: 17px;
+  min-height: 44px;
+  padding: 12px 10px 12px 0;
+  color: var(--accent-strong);
+  font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.2;
-  white-space: nowrap;
+  max-width: 100%;
 }
 
+.latest .link-arrow,
+.ways .link-arrow,
+.cat-card--dark .link-arrow { color: var(--accent); }
+
 .link-arrow::after {
+  flex-shrink: 0;
   content: "";
   width: 7px;
   height: 7px;
@@ -217,7 +244,7 @@ main { overflow-x: clip; }
   position: sticky;
   inset-block-start: 0;
   z-index: 50;
-  color: #1d1d1f;
+  color: var(--ink);
   /* the strips beside the capsule are see-through, so let clicks reach the page */
   pointer-events: none;
   transition: transform 350ms ease;
@@ -229,7 +256,11 @@ main { overflow-x: clip; }
   --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
 }
 
-/* an open mobile menu keeps the bar on screen instead of vanishing mid-scroll */
+/* Sticky links already sit above the page content. A header-sized scroll
+   margin here moves the document on every Tab through the navigation. */
+.site-header :focus-visible { scroll-margin-block-start: 0; }
+
+.site-header.is-hidden:has(:focus-visible),
 .site-header.is-hidden:has(.site-header__inner.is-open) { transform: none; }
 
 .site-header.is-hidden {
@@ -242,7 +273,7 @@ main { overflow-x: clip; }
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  height: var(--header-h);
+  min-height: var(--header-h);
   /* Keep the logo aligned with the page until the rim needs phone gutters. */
   width: calc(100% - 2 * max(12px, var(--gutter) - var(--glass-padding)));
   max-width: calc(var(--measure) + 2 * var(--glass-padding));
@@ -277,19 +308,21 @@ main { overflow-x: clip; }
   inset-block: 6px;
 }
 
-.site-header__logo { position: relative; justify-self: start; }
+.site-header__logo { display: grid; align-items: center; min-height: 44px; justify-self: start; }
 .site-header__logo img { width: 130px; height: auto; }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 50px;
-  font-size: 16px;
+  gap: clamp(16px, 4vw, 50px);
+  font-size: 1rem;
 }
 
 .nav-links a {
   position: relative;
-  padding-block: 8px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 .nav-links a::after {
@@ -298,7 +331,7 @@ main { overflow-x: clip; }
   inset-inline: 0;
   inset-block-end: 2px;
   height: 1.5px;
-  background: var(--accent);
+  background: var(--accent-strong);
   transform: scaleX(0);
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -311,16 +344,17 @@ main { overflow-x: clip; }
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px;
+  gap: 8px;
+  margin-right: -10px;
 }
 
 .icon-btn {
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
   border: 0;
   background: none;
   transition: transform 200ms ease;
@@ -329,14 +363,6 @@ main { overflow-x: clip; }
 .icon-btn:hover { transform: translateY(-1px); }
 .icon-btn img { width: 100%; height: 100%; }
 
-/* 44px hit areas without moving anything */
-.icon-btn::after,
-.nav-toggle::after {
-  content: "";
-  position: absolute;
-  inset: -10px;
-}
-
 .header-actions .icon-btn,
 .nav-toggle { border-radius: 12px; }
 
@@ -344,8 +370,10 @@ main { overflow-x: clip; }
   position: relative;
   display: none;
   gap: 5px;
-  width: 24px;
-  padding: 0;
+  align-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
   border: 0;
   background: none;
 }
@@ -362,12 +390,25 @@ main { overflow-x: clip; }
 .site-header__inner.is-open .nav-toggle span:nth-child(2) { opacity: 0; }
 .site-header__inner.is-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-@media (max-width: 900px) {
-  .site-header__inner { grid-template-columns: 1fr auto; gap: 16px; }
+html.nav-open { overflow: hidden; }
+
+.nav-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 1000px) {
+  .site-header__inner { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
   .nav-toggle { display: inline-grid; }
-  .header-actions { gap: 22px; }
 
   .site-header .nav-links {
+    background: rgba(255, 255, 255, 0.94);
+    --glass-fill: transparent;
+    max-height: calc(100dvh - var(--header-h) - 12px);
+    overflow-y: auto;
+    border-radius: var(--glass-radius);
     position: absolute;
     z-index: 0;
     inset-block-start: var(--header-h);
@@ -381,7 +422,7 @@ main { overflow-x: clip; }
 
   .site-header .nav-links::before { content: ""; }
   .site-header__inner.is-open .nav-links { display: flex; }
-  .site-header .nav-links a { width: 100%; padding: 14px 0; font-size: 20px; }
+  .site-header .nav-links a { scroll-margin-block-end: 10px; flex-shrink: 0; width: 100%; padding: 14px 0; font-size: 1.25rem; }
   .site-header .nav-links a::after { inset-block-end: 8px; width: 40px; }
 }
 
@@ -426,7 +467,7 @@ main { overflow-x: clip; }
    was overriding it on screen — "the latest iPhone, iPad" came out as
    "The Latest IPhone, IPad", which misspells the products. */
 .eyebrow {
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .section-title { font-size: var(--t-display); }
@@ -460,17 +501,19 @@ main { overflow-x: clip; }
 
 .breadcrumbs {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
 }
 
+.breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
 .breadcrumbs a:hover { text-decoration: underline; }
 .breadcrumbs [aria-current] { color: var(--accent); font-weight: 700; }
 
 .breadcrumbs-bar {
-  padding: 24px var(--gutter);
+  padding: 14px var(--gutter);
   background: var(--black);
   color: var(--white);
 }
@@ -498,7 +541,7 @@ main { overflow-x: clip; }
 
 .prefooter__title { font-size: var(--t-title); line-height: 1.2; }
 
-/* Product tile — 340 image on white, name (and price) under it */
+/* Product tile — 340 image on white, name under it */
 .tile {
   display: flex;
   flex-direction: column;
@@ -524,20 +567,15 @@ main { overflow-x: clip; }
 
 /* the file's "2 …" frames are the second angle, shown on hover */
 .tile__media .tile__alt { opacity: 0; transform: scale(1.04); }
-.tile:hover .tile__media img:first-child { transform: scale(1.06); }
-.tile:hover .tile__alt { opacity: 1; transform: scale(1); }
-.tile:hover .tile__media img:first-child:not(:only-child) { opacity: 0; }
+.tile__alt:not([src]) { display: none; }
 
-.tile__name { font-size: var(--t-lead); line-height: 1.2; }
-
-.tile__price {
-  color: var(--accent);
-  font-size: var(--t-lead);
-  font-weight: 700;
-  line-height: 1.2;
+@media (hover: hover) and (pointer: fine) {
+  .tile:is(:hover, :focus-visible) .tile__media img:first-child { transform: scale(1.06); }
+  .tile:is(:hover, :focus-visible) .tile__alt.is-loaded { opacity: 1; transform: scale(1); }
+  .tile:is(:hover, :focus-visible) .tile__media:has(.tile__alt.is-loaded) img:first-child { opacity: 0; }
 }
 
-.tile__price s { text-decoration-thickness: 1.5px; }
+.tile__name { font-size: var(--t-lead); line-height: 1.32; }
 
 /* Round carousel button with a frosted fill */
 .round-btn {
@@ -552,6 +590,9 @@ main { overflow-x: clip; }
   backdrop-filter: blur(6px);
   transition: background 200ms ease, transform 200ms ease, opacity 200ms ease;
 }
+
+.round-btn[hidden],
+.pdp-thumbs[hidden] { display: none; }
 
 .round-btn:hover { background: var(--white); transform: scale(1.06); }
 .round-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
@@ -568,18 +609,26 @@ main { overflow-x: clip; }
 }
 
 .site-footer__inner {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(40px, 3.333vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 32px;
   max-width: var(--measure);
   margin-inline: auto;
+  container-type: inline-size;
 }
 
+/* The brand and each navigation group share a row when space permits. */
 .site-footer__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 48px;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2.5cqi, 36px);
+  padding-bottom: clamp(32px, 4cqi, 56px);
+  border-bottom: 1px solid var(--black);
 }
 
 .footer-brand {
@@ -587,11 +636,10 @@ main { overflow-x: clip; }
   flex-direction: column;
   gap: 16px;
   max-width: 520px;
-  margin-right: auto;
 }
 
 .footer-brand__logo { width: 283px; max-width: 100%; height: auto; }
-.footer-brand__note { max-width: 426px; opacity: 0.8; line-height: 1.25; }
+.footer-brand__note { max-width: 426px; opacity: 0.8; line-height: 1.45; }
 
 .footer-contact {
   display: flex;
@@ -600,31 +648,35 @@ main { overflow-x: clip; }
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-funnel);
-  line-height: 1.25;
+  line-height: 1.45;
 }
 
 .footer-contact li { display: flex; align-items: flex-start; gap: 4px; }
+.footer-contact li:has(a) { align-items: center; }
 .footer-contact img { flex-shrink: 0; width: 17px; height: 17px; margin-top: 1px; }
 .footer-contact b { font-weight: 700; }
 .footer-contact a { text-decoration: underline; }
-
-.footer-nav { display: contents; }
+.footer-contact a,
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+}
 
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  flex: 0 1 180px;
-  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .footer-col__head {
+  margin-bottom: 6px;
   font-family: var(--font-inter);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -634,97 +686,47 @@ main { overflow-x: clip; }
 }
 
 .footer-col a:hover,
-.footer-col a:focus-visible { opacity: 1; color: var(--accent); }
+.footer-col a:focus-visible { opacity: 1; color: var(--accent-strong); }
 
-.site-footer__mid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 32px;
-  border-top: 1px solid var(--black);
-}
+.site-footer__mid { grid-column: 2; grid-row: 2; }
 
-.newsletter {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 560px;
-  max-width: 100%;
-}
-
-.newsletter__label {
-  font-family: var(--font-inter);
-  font-size: 14px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.newsletter__field {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 8px 8px 8px 16px;
-  border-radius: 4px;
-  background: var(--white);
-}
-
-.newsletter__field input {
-  flex: 1;
-  /* an input's intrinsic width (its size="20") would otherwise set the
-     field's minimum and push it past a phone's edge */
-  width: 0;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-}
-
-.newsletter__field input::placeholder { color: rgba(0, 0, 0, 0.5); }
-.newsletter__field:focus-within { box-shadow: 0 0 0 2px var(--accent); }
-
-.newsletter__field button {
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.socials { display: flex; align-items: center; gap: 16px; }
-.socials a { display: block; width: 24px; height: 24px; transition: transform 200ms ease; }
+.socials { display: flex; align-items: center; gap: 8px; }
+.socials a { display: block; width: 44px; height: 44px; padding: 10px; transition: transform 200ms ease; }
 .socials a:hover { transform: translateY(-2px); }
 .socials img { width: 100%; height: 100%; }
 
 .site-footer__legal {
+  grid-column: 1;
+  grid-row: 2;
   font-family: var(--font-inter);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   opacity: 0.6;
 }
 
-/* Brand 520 + three 180s + the 48px gaps needs ~1630px of viewport. Below
-   that the row cannot hold all four, and a flex line wraps before it
-   shrinks — so Customer Support alone dropped to a second row. The brand
-   takes a row of its own instead, and the three lists share the next one,
-   which keeps them level with each other at every width. */
-@media (max-width: 1630px) {
-  .footer-brand { flex: 0 0 100%; max-width: none; }
-  .footer-brand__note,
-  .footer-contact { max-width: 520px; }
-  .footer-col { flex: 1 1 0; }
-  /* just above the phone layout the 48px gaps leave columns too narrow to
-     hold "Customer Support" on one line, which unlevelled the lists again */
-  .site-footer__top { gap: 48px clamp(20px, 3vw, 48px); }
+/* On tablets, pair the link groups alongside the contact details. */
+@container (width < 56rem) {
+  .site-footer__top {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+  .footer-brand { grid-row: span 2; }
 }
 
-@media (max-width: 640px) {
-  .newsletter { flex-wrap: wrap; }
+@media (max-width: 1000px) {
+  .site-footer__legal { font-size: 0.8125rem; }
+}
+
+@container (width < 40rem) {
+  .site-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; grid-row: auto; }
+  .site-footer__mid { grid-column: 1 / -1; justify-self: center; }
+  .site-footer__legal { grid-column: 1 / -1; grid-row: 3; text-align: center; }
+}
+
+@container (width < 17rem) {
+  .site-footer__top { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ============================================================
@@ -759,9 +761,9 @@ main { overflow-x: clip; }
 .home-hero__title { width: 100%; font-size: var(--t-hero); }
 
 .home-hero__lead {
-  max-width: 760px;
-  font-size: 16px;
-  line-height: 1.25;
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 .cta-row {
@@ -852,7 +854,7 @@ main { overflow-x: clip; }
 
 .latest__eyebrow { opacity: 0.5; }
 .latest__title { font-size: var(--t-display); }
-.latest__sub { opacity: 0.7; }
+.latest__sub { max-width: 58ch; opacity: 0.7; }
 .latest__head .link-arrow { margin-top: 15px; padding-left: 10px; }
 
 .latest__stage {
@@ -879,7 +881,7 @@ main { overflow-x: clip; }
   clip-path: inset(-100vh -100vw 0 -100vw);
 }
 
-@media not all and (max-width: 900px) {
+@media not all and (max-width: 1000px) {
   .latest__phone { top: 0; width: 25%; }
   .latest__item:nth-child(1) .latest__phone { left: 0; }
   .latest__item:nth-child(2) .latest__phone { left: 25%; }
@@ -896,7 +898,7 @@ main { overflow-x: clip; }
   height: 18%;
   clip-path: inset(0 0 2px);
   margin-inline: calc(-1 * var(--gutter));
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000 92%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--black) 92%);
   pointer-events: none;
 }
 
@@ -920,14 +922,14 @@ main { overflow-x: clip; }
 
 .latest__item:first-child .spec { padding-left: 0; border-left: 0; }
 .spec__name {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.2;
   opacity: 0.7;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .latest__stage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .latest__stage::before,
   .latest__fade { display: none; }
@@ -939,7 +941,7 @@ main { overflow-x: clip; }
     position: relative;
     overflow: hidden;
     padding: 12px;
-    background: #0a0a0a;
+    background: var(--dark-card);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 16px;
   }
@@ -949,10 +951,10 @@ main { overflow-x: clip; }
     aspect-ratio: 1;
     clip-path: none;
     border-radius: 8px;
-    background: #141414;
+    background: var(--dark-media);
   }
 
-  .latest__item .latest__phone { inset: 0; transform: none; will-change: auto; }
+  .latest__item .latest__phone { inset: 0; transform: none; }
   .latest__item .latest__phone > div { height: 100%; }
   .latest__item .latest__phone img { height: 100%; object-fit: contain; }
 
@@ -972,9 +974,9 @@ main { overflow-x: clip; }
   }
 
   .latest__item .spec__name {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.45;
     min-height: 0;
     opacity: 1;
   }
@@ -991,18 +993,19 @@ main { overflow-x: clip; }
   .latest__item:has(a:focus-visible) a { outline: none; }
 }
 
-@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
   .latest__item { transition: opacity 300ms ease, border-color 150ms ease, transform 150ms ease-out; }
   /* Use the first visible child as the trigger. Without :has(), cards stay visible. */
   .js .latest__item:not(:has([data-reveal].is-visible)):not(:focus-within) { opacity: 0; }
+  .latest__item:focus-within { transition: none; }
   .latest__item:active { transform: scale(.98); }
 }
 
-@media (hover: hover) and (max-width: 900px) {
+@media (hover: hover) and (max-width: 1000px) {
   .latest__item:hover { border-color: rgba(255, 255, 255, 0.22); }
 }
 
-@media (min-width: 600px) and (max-width: 900px) {
+@media (min-width: 600px) and (max-width: 1000px) {
   .latest__stage { gap: 16px; }
   .latest__item { padding: 16px; }
 }
@@ -1017,10 +1020,13 @@ main { overflow-x: clip; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 13px;
+  max-width: calc(var(--measure) + 28px);
+  margin-inline: auto;
   padding: 10px 14px clamp(60px, 5.208vw, 100px);
 }
 
 .cat-card {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1046,7 +1052,7 @@ main { overflow-x: clip; }
 }
 
 .cat-card__title { font-size: var(--t-card); font-weight: 600; }
-.cat-card__note { max-width: 451px; line-height: 1.25; }
+.cat-card__note { max-width: 451px; line-height: 1.45; }
 .cat-card--dark .cat-card__note { opacity: 0.7; }
 .cat-card .link-arrow { padding-inline: 10px; }
 
@@ -1064,24 +1070,37 @@ main { overflow-x: clip; }
   inset: auto 0 0;
   z-index: 3;
   height: 54%;
-  background: linear-gradient(to bottom, rgba(251, 251, 253, 0), #fff);
+  background: linear-gradient(to bottom, rgba(251, 251, 253, 0), var(--white));
   pointer-events: none;
 }
 
-.cat-card--dark .cat-card__fade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000); height: 60%; }
+.cat-card--dark .cat-card__fade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--black)); height: 60%; }
 
 .cat-iphone { left: 16.277%; top: 1.646%; width: 67.553%; }
 .cat-ipad   { left: 4.468%;  top: 0;      width: 91.489%; }
 .cat-mac    { left: 18.617%; top: 1.646%; width: 56.596%; }
 
 /* Accessories: five separate cut-outs */
-.acc-cases   { left: 0;       top: -28.6%;  width: 37.234%; z-index: 2 !important; }
+.cat-card__media .acc-cases {
+  left: 0;
+  top: -20%;
+  width: 34%;
+  z-index: 2;
+  transform: translateY(max(-5%, var(--parallax, 0px)));
+}
 .acc-earpods { left: 31.489%; top: 23.457%; width: 15.532%; }
-.acc-airpods { left: 47.128%; top: 4.733%;  width: 23.298%; }
+/* Bound the upward drift even when a tall viewport exposes the card early. */
+.acc-airpods {
+  left: 47.128%;
+  top: 14%;
+  width: 23.298%;
+  transform: translateY(max(-12%, var(--parallax, 0px)));
+}
 .acc-band    { left: 69.894%; top: 32.1%;   width: 32.787%; }
 /* a child of the card itself (top edge = card top); the card and its picture
-   area share one width, so the file's left and width carry over unchanged */
-.acc-watch   { left: 71.702%; top: 0; width: 28.298%; z-index: 2; }
+   area share one width, so reserve the outer quarters for the cut-outs. */
+.acc-watch { right: 0; top: 0; width: 24%; z-index: 2; }
+.cat-card:has(.acc-watch) .cat-card__copy { padding-inline: 25%; }
 
 /* The file mirrors this photo (image 74 is drawn -scale-y-100 rotate-180,
    i.e. flipped left to right); the exported asset is unflipped. The flip goes
@@ -1089,7 +1108,20 @@ main { overflow-x: clip; }
    reveal transforms. */
 .acc-watch img { transform: scaleX(-1); }
 
-@media (max-width: 900px) {
+@container (width < 36rem) {
+  /* Accessories: the copy wraps taller on a phone, so the pieces that
+     reached up into it on desktop are kept in the picture area, and the
+     watch hand gets its own strip above the heading */
+  .cat-card:has(.acc-watch) .cat-card__copy { padding: max(88px, 26cqi) 24px 0; }
+  .acc-watch { right: 0; width: 18%; transform: none; }
+  .cat-card__media .acc-cases { top: 0; width: 32%; transform: translateY(max(0px, var(--parallax, 0px))); }
+
+  /* the authored break lands mid-clause once the note wraps on its own,
+     leaving "mini," alone on a line */
+  .cat-card__note br { display: none; }
+}
+
+@media (max-width: 767px) {
   .categories { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1154,7 +1186,7 @@ main { overflow-x: clip; }
 }
 
 .ways__title { font-size: var(--t-display); }
-.ways__lead { font-size: var(--t-lead); opacity: 0.7; line-height: 1.25; }
+.ways__lead { font-size: var(--t-lead); opacity: 0.7; line-height: 1.45; }
 
 .ways__list {
   width: 755px;
@@ -1188,9 +1220,10 @@ main { overflow-x: clip; }
 .way__icon { flex-shrink: 0; width: 30px; height: 30px; }
 .way__body { display: flex; flex-direction: column; gap: 15px; }
 .way__title { font-size: var(--t-row); margin-bottom: 10px; }
-.way__note { opacity: 0.7; line-height: 1.25; }
+.way__note { opacity: 0.7; line-height: 1.45; }
 
 @media (max-width: 1000px) {
+  .ways { padding-block: var(--band-y); }
   .ways__inner { flex-direction: column; }
   .ways__intro { position: static; width: auto; }
   .ways__list { width: auto; }
@@ -1216,7 +1249,7 @@ main { overflow-x: clip; }
   .ways--pinned .ways__inner {
     position: sticky;
     top: 0;
-    height: 100vh;
+    min-height: 100vh;
     align-items: center;
   }
 
@@ -1235,6 +1268,8 @@ main { overflow-x: clip; }
       transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .js .ways--pinned .way:focus-within { transition: none; }
+  .js .ways--pinned .way:focus-within,
   .js .ways--pinned .way.is-step { opacity: 1; transform: none; }
 
   /* the rule draws itself across with its own row, not with the observer */
@@ -1262,8 +1297,8 @@ main { overflow-x: clip; }
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  padding-inline: var(--gutter);
-  scroll-padding-inline: var(--gutter);
+  padding-inline: var(--inset);
+  scroll-padding-inline: var(--inset);
   scrollbar-width: none;
 }
 
@@ -1313,6 +1348,21 @@ main { overflow-x: clip; }
 
 .ready__stage .layer { inset: 0; }
 
+@media (max-width: 1000px) {
+  .story { padding-bottom: var(--band-y); }
+  .customers { padding-block: var(--band-y); }
+  .customers__card { width: 78%; }
+  .ready { padding-top: var(--band-y); }
+}
+
+@media (max-width: 640px) {
+  /* How we got here: the 1420/632 crop is 128px tall once it is inside the
+     gutters, so the picture reads as a letterbox strip. It gets the full
+     width of the band and a squarer crop. */
+  .story__inner { gap: 32px; }
+  .story__photo { aspect-ratio: 3 / 2; }
+}
+
 /* ============================================================
    ABOUT — Figma 887:3
    ============================================================ */
@@ -1326,7 +1376,7 @@ main { overflow-x: clip; }
   justify-content: center;
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
-  padding: clamp(72px, 6.25vw, 120px) var(--gutter);
+  padding: clamp(72px, 6.25vw, 120px) var(--inset);
   background: var(--black);
   color: var(--white);
   text-align: center;
@@ -1350,7 +1400,7 @@ main { overflow-x: clip; }
 
 .about-hero__title { font-size: var(--t-display); font-weight: 800; line-height: 1.1; }
 .about-hero__title em { font-style: normal; color: var(--accent); }
-.about-hero__lead { color: rgba(255, 255, 255, 0.8); line-height: 1.6; }
+.about-hero__lead { color: var(--on-dark-muted); line-height: 1.6; }
 
 .split-title { font-size: var(--t-title); line-height: 1.2; }
 /* no colour of its own: About's bands are white and light grey, so it takes
@@ -1369,6 +1419,7 @@ main { overflow-x: clip; }
    column of copy sitting short of the column it is in just reads as a
    ragged right edge — there the paragraph takes the full width again. */
 @media (min-width: 1001px) {
+  .started__copy { max-width: 52%; }
   .page-about .body-copy,
   .page-about .approach__head p { max-width: var(--copy-measure); }
 }
@@ -1381,21 +1432,20 @@ main { overflow-x: clip; }
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: var(--band-y) var(--gutter);
+  padding: var(--band-y) var(--inset);
 }
 
 .started__copy {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 817px;
 }
 
 .macs {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  left: 60.26%;
+  left: min(60.26%, 50% + var(--measure) / 2 - 607px);
   width: clamp(360px, 31.604vw, 607px);
   aspect-ratio: 607 / 667;
 }
@@ -1411,7 +1461,7 @@ main { overflow-x: clip; }
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: var(--band-y) var(--gutter);
+  padding: var(--band-y) var(--inset);
   background: var(--soft);
 }
 
@@ -1427,7 +1477,7 @@ main { overflow-x: clip; }
 
 .why-name__art {
   --art-w: clamp(560px, 62.76vw, 1205px);
-  left: -5.52%;
+  left: max(-5.52%, (100% - 1920px) / 2 - 106px);
   /* centred on the band: the podium is 1205 x 891. Its own transform is
      the parallax's, so the centring is done with top instead. */
   top: calc(50% - var(--art-w) * 891 / 1205 / 2);
@@ -1447,7 +1497,7 @@ main { overflow-x: clip; }
   justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: var(--band-y) var(--gutter);
+  padding: var(--band-y) var(--inset);
 }
 
 .approach__head { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 12px; }
@@ -1463,7 +1513,7 @@ main { overflow-x: clip; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 13px;
-  max-width: 1445px;
+  max-width: var(--measure);
   margin: 48px 0 0;
   padding: 0;
   list-style: none;
@@ -1478,27 +1528,7 @@ main { overflow-x: clip; }
   background: var(--soft);
 }
 
-.step__title { margin-bottom: 16px; color: var(--accent); font-size: 24px; }
-
-.approach__iphones {
-  position: absolute;
-  top: -313px;
-  left: 60.36%;
-  z-index: 2;
-  width: clamp(320px, 35.99vw, 691px);
-  aspect-ratio: 691 / 739;
-}
-
-.iphone-1 { left: 0;       top: 8.525%; width: 38.64%; }
-.iphone-2 { left: 27.496%; top: 0;      width: 43.56%; }
-.iphone-3 { left: 69.61%;  top: 9.743%; width: 30.39%; }
-
-.approach__ipads {
-  left: -2.92%;
-  bottom: clamp(-505px, -26.302vw, -160px);
-  z-index: 1;
-  width: clamp(360px, 42.917vw, 824px);
-}
+.step__title { margin-bottom: 16px; color: var(--accent-strong); font-size: 1.5rem; }
 
 /* Reviews — cards run off the right edge */
 .reviews {
@@ -1517,13 +1547,14 @@ main { overflow-x: clip; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-inline: var(--gutter);
+  padding-inline: var(--inset);
 }
 
 .reviews__title { font-size: var(--t-review); }
 .reviews__sub { opacity: 0.8; }
+.reviews__sub a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
 
-/* hand-scrolled, and creeping on a pointer device, as .customers__track */
+/* Both the About and product review strips support native scrolling. */
 .reviews__track {
   display: flex;
   gap: clamp(24px, 3.333vw, 64px);
@@ -1532,8 +1563,8 @@ main { overflow-x: clip; }
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  padding-inline: var(--gutter);
-  scroll-padding-inline: var(--gutter);
+  padding-inline: var(--inset);
+  scroll-padding-inline: var(--inset);
   scrollbar-width: none;
 }
 
@@ -1542,6 +1573,7 @@ main { overflow-x: clip; }
   flex-direction: column;
   gap: 16px;
   flex-shrink: 0;
+  margin: 0;
   scroll-snap-align: start;
   width: clamp(280px, 20.365vw, 391px);
   padding: 24px;
@@ -1550,18 +1582,20 @@ main { overflow-x: clip; }
   color: var(--black);
 }
 
-/* no bar on either strip: it is swiped on a phone and creeps along on its
-   own on a desktop, so the bar was only clutter across the picture */
+/* Only the photo strip and About testimonials advance automatically. */
 .customers__track::-webkit-scrollbar,
-.reviews__track::-webkit-scrollbar { display: none; }
+.reviews .reviews__track::-webkit-scrollbar { display: none; }
+
+.customers__track:focus-visible,
+.reviews__track:focus-visible { outline-offset: -3px; }
 
 .review blockquote { margin: 0; line-height: 1.5; }
-.review cite { color: var(--accent); font-size: 14px; font-style: normal; font-weight: 700; }
+.review cite { color: var(--accent-strong); font-size: 0.875rem; font-style: normal; font-weight: 700; }
 
 /* The store on Katipunan */
 .store {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: 100vh;
   min-height: 100svh;
 }
@@ -1585,8 +1619,8 @@ main { overflow-x: clip; }
   display: flex;
   flex-wrap: wrap;
   gap: 16px 32px;
-  color: var(--accent);
-  font-size: 14px;
+  color: var(--accent-strong);
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -1598,7 +1632,7 @@ main { overflow-x: clip; }
   /* the band's inset, the copy's measure and the gap between the two are
      named here because the collage is placed off them: it starts where the
      copy ends, so the two can never be tuned apart into an overlap */
-  --online-pad: clamp(20px, 12.5vw, 240px);
+  --online-pad: max(var(--gutter), (100vw - var(--measure)) / 2);
   --online-copy: 483px;
   --online-gap: 40px;
   position: relative;
@@ -1622,7 +1656,11 @@ main { overflow-x: clip; }
 }
 
 .online__art {
-  --art-w: clamp(520px, 61.563vw, 1182px);
+  --art-w: min(
+    61.563vw,
+    var(--measure) - var(--online-copy) - var(--online-gap),
+    100vw - var(--online-pad) - var(--online-copy) - var(--online-gap)
+  );
   /* clear of the copy rather than at a fixed 39.01% of the band: that share
      sat inside the text from about 1500px down, and the copy ran under it */
   left: calc(var(--online-pad) + var(--online-copy) + var(--online-gap));
@@ -1634,8 +1672,6 @@ main { overflow-x: clip; }
 @media (max-width: 1000px) {
   .macs,
   .why-name__art,
-  .approach__iphones,
-  .approach__ipads,
   .online__art {
     position: relative;
     left: auto;
@@ -1647,10 +1683,8 @@ main { overflow-x: clip; }
   }
   .started,
   .online { flex-direction: column; align-items: stretch; justify-content: center; }
-  .online { --online-pad: var(--gutter); }
   .why-name__copy { margin-left: 0; }
   .why-name { flex-direction: column-reverse; align-items: stretch; justify-content: center; }
-  .why-name__art { margin: 32px auto 0; }
   .store { grid-template-columns: 1fr; }
   .store__photo { aspect-ratio: 4 / 3; }
   /* Stacked, the copy is a band like any other, so it takes the page gutter
@@ -1658,6 +1692,42 @@ main { overflow-x: clip; }
      padding is the inset of a half-width column and only suits the row
      orientation, where the photo fills the other half — that is untouched. */
   .store__copy { padding-inline: var(--gutter); }
+
+  /* one screen per band suits a desktop; on a phone it only adds gaps */
+  .started,
+  .why-name,
+  .approach,
+  .reviews,
+  .store,
+  .online { min-height: 0; }
+  .about-hero { min-height: 70svh; }
+  .online { padding-block: var(--band-y); }
+  .reviews .review { width: 82%; }
+
+  /* stacked art holds still: drifting, it runs into the copy above/below */
+  .macs .layer,
+  .why-name__art,
+  .online__art { --parallax: 0px !important; --parallax-rotate: 0deg !important; --parallax-x: 0px !important; }
+
+  .why-name__art,
+  .online__art { width: 100%; max-width: 480px; }
+
+  /* one card per row once two would be too narrow to read */
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
+  .step { padding: 22px 24px; }
+  .step__title { margin-bottom: 8px; font-size: 1.3125rem; }
+}
+
+/* Tablet only — the two bands either side of each other were unbalanced
+   once they stacked: the MacBooks kept the 560px they take across the whole
+   band, while the podium was capped at 480. Placed after the rules above so
+   these win inside the range. Phones are left alone; there the widths are
+   the screen, not these caps. */
+@media (min-width: 641px) and (max-width: 1000px) {
+  /* How it started — the largest thing on the page, brought down */
+  .macs { width: min(100%, 460px); }
+  /* Why "MobileCart PH"? — the smallest, brought up */
+  .why-name__art { width: 100%; max-width: 560px; }
 }
 
 /* ============================================================
@@ -1669,14 +1739,14 @@ main { overflow-x: clip; }
    larger of the two reproduces that edge without wrapping the markup. */
 .contact-main {
   display: grid;
-  background: black;
+  background: var(--black);
   /* the file's 760 and 864, kept in proportion at every width */
   grid-template-columns: minmax(0, 760fr) minmax(0, 864fr);
   align-items: center;
   gap: clamp(32px, 6.25vw, 120px);
   /* the same side padding as "Where to Find Us" below, so the two bands
      share one left edge — and both sit on the nav's edge */
-  padding: clamp(48px, 5.208vw, 100px) max(var(--gutter), calc((100% - var(--measure)) / 2));
+  padding: clamp(48px, 5.208vw, 100px) var(--inset);
 }
 
 .contact-info {
@@ -1708,14 +1778,13 @@ main { overflow-x: clip; }
 .info-card img { flex-shrink: 0; width: 48px; height: 48px; }
 
 .info-card__label {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  font-stretch: condensed;
 }
 
-.info-card__value { font-size: 14px;  }
+.info-card__value { font-size: 0.875rem; }
 
 .message-card {
   display: flex;
@@ -1729,11 +1798,19 @@ main { overflow-x: clip; }
   color: var(--white);
 }
 
+.contact-fallback { line-height: 1.5; }
+.contact-fallback a[href^="tel:"] { white-space: nowrap; }
+.contact-fallback a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .message-card__head { display: flex; flex-direction: column; gap: 8px; }
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -1749,23 +1826,22 @@ main { overflow-x: clip; }
   border-radius: var(--radius);
   background: var(--white);
   color: var(--navy);
-  outline: 0;
-  transition: box-shadow 200ms ease;
 }
 
 .field textarea { min-height: 120px; padding: 16px; resize: vertical; }
 .field input::placeholder,
 .field textarea::placeholder { color: var(--navy-40); }
 .field input:focus,
-.field textarea:focus { box-shadow: 0 0 0 3px rgba(235, 29, 73, 0.45); }
+.field textarea:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* One background, not two: the band used to paint a 306px black strip across
    its own foot, so the section read as half white and half black. It is white
    throughout now, and it opens with the same top inset the band above uses
    instead of butting straight up against it. */
 .find-us {
+  scroll-margin-top: calc(var(--header-h) + 20px);
   position: relative;
-  padding: clamp(48px, 5.208vw, 100px) max(var(--gutter), calc((100% - var(--measure)) / 2)) 100px;
+  padding: clamp(48px, 5.208vw, 100px) var(--inset) 100px;
 }
 .find-us__title { margin-bottom: 24px; }
 
@@ -1792,11 +1868,13 @@ main { overflow-x: clip; }
 @media (max-width: 1000px) {
   .contact-main { grid-template-columns: minmax(0, 1fr); }
   .contact-info { padding-block: 0; }
+  .find-us { padding-bottom: var(--band-y); }
 }
 
 @media (max-width: 640px) {
-  .form-grid { grid-template-columns: 1fr; }
-  .message-card { padding: 24px; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .message-card { padding: 24px 0; }
+  .info-card { gap: 12px; padding: 16px; }
 }
 
 /* ============================================================
@@ -1842,15 +1920,15 @@ main { overflow-x: clip; }
   line-height: 1.2;
 }
 
-.shelf__title small { font-size: 16px; font-weight: 400; opacity: 0.7; }
+.shelf__title small { font-size: 1rem; font-weight: 400; opacity: 0.7; }
 
 .explore {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 10px 0 10px 10px;
-  color: var(--accent);
-  font-size: 20px;
+  color: var(--accent-strong);
+  font-size: 1.25rem;
   font-weight: 500;
 }
 
@@ -1881,11 +1959,16 @@ main { overflow-x: clip; }
 .shelf__nav { display: flex; justify-content: flex-end; gap: 10px; }
 
 @media (max-width: 1000px) {
+  .catalogue { padding-bottom: var(--band-y); }
   .shelf__rail { grid-auto-columns: calc((100% - 20px) / 2); }
 }
 
 @media (max-width: 640px) {
   .shelf__rail { grid-auto-columns: 78%; }
+  /* title, tagline and Explore shared one flex row and were squeezed into
+     each other; each shelf now leads with its name on its own line */
+  .shelf__head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .shelf__title { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 
 /* ============================================================
@@ -1900,8 +1983,6 @@ main { overflow-x: clip; }
   width: clamp(360px, 37.396vw, 718px);
 }
 
-.page-intro--art { overflow: hidden; }
-
 .page-intro__fade {
   position: absolute;
   right: max(calc((100% - var(--measure)) / 2 - 12px), 0px);
@@ -1909,7 +1990,7 @@ main { overflow-x: clip; }
   z-index: 1;
   width: clamp(360px, 36.979vw, 710px);
   height: 100%;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.07) 54.8%, #000 75%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.07) 54.8%, var(--black) 75%);
   pointer-events: none;
 }
 
@@ -1929,6 +2010,7 @@ main { overflow-x: clip; }
 }
 
 @media (max-width: 1000px) {
+  .product-grid { padding-bottom: var(--band-y); }
   .product-grid__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1959,6 +2041,37 @@ main { overflow-x: clip; }
 
 .feature-dark__title { max-width: 353px; font-size: var(--t-title); line-height: 1.2; }
 
+/* ---------- Mac category ----------
+   The slot was cut for the iPhone hero: a tall phone, sitting low and small.
+   A laptop is wide and short, so it needs more width and a higher seat to
+   read at all, and it does not tilt — a turning laptop looks like a mistake
+   where a turning phone looks deliberate. */
+.page-category--mac .page-intro__art {
+  /* The shot is a square canvas and the laptop fills only the middle 46% of
+     it, so a fixed top framed the empty part above the machine. Width is set
+     so that 46% lands just inside the band's height, and the square is then
+     seated dead centre: the whole laptop shows, uncropped, and it sits lower
+     than the lift I had on it before. */
+  --mac-art: clamp(400px, 39.5vw, 760px);
+  top: calc(50% - var(--mac-art) / 2);
+  width: var(--mac-art);
+}
+
+.page-category--mac .feature-dark__art {
+  width: min(100%, clamp(300px, 27vw, 520px));
+  background: radial-gradient(ellipse closest-side, rgba(255, 255, 255, 0.24), transparent);
+}
+
+/* ---------- Category ---------- */
+@media (max-width: 640px) {
+  /* the phones sat under the breadcrumb: pin them to the top of a taller band
+     and let the fade carry the title */
+  .page-intro--art { min-height: 330px; }
+  .page-intro__art { right: 0; left: 0; top: 0; width: 100%; }
+  .page-intro__fade { right: 0; left: 0; top: 70px; width: 100%; height: auto; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 45%, var(--black) 70%); }
+}
+
 /* ============================================================
    PRODUCT DETAIL — Figma 887:612
    ============================================================ */
@@ -1980,16 +2093,17 @@ main { overflow-x: clip; }
   display: flex;
   flex-direction: column;
   gap: 24px;
-  flex: 1 1 360px;
+  flex: 1 1 320px;
   min-width: 0;
   max-width: 700px;
 }
 
 .buy__title-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
 }
 
 .buy__title { font-size: var(--t-pdp); line-height: 1.2; }
@@ -1999,32 +2113,21 @@ main { overflow-x: clip; }
   flex-direction: column;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  min-height: 80px;
+  gap: 12px;
+  max-width: 100%;
 }
 
 .chip {
   padding: 4px 10px;
   border-radius: 4px;
   background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12px;
+  color: var(--accent-strong);
+  font-size: 0.75rem;
   font-weight: 700;
-  white-space: nowrap;
+  max-width: 100%;
 }
 
-.stars { color: var(--accent); font-weight: 700; letter-spacing: 1px; }
-
-.buy__price-block { display: flex; flex-direction: column; gap: 6px; }
-.buy__price { color: var(--accent); font-size: var(--t-price); font-weight: 700; line-height: 1.2; }
-
-.notice {
-  padding: 12px;
-  border-radius: 6px;
-  background: var(--soft);
-  color: var(--navy-80);
-  line-height: 1.4;
-}
+.stars { color: var(--accent-strong); font-weight: 700; letter-spacing: 1px; }
 
 .stock { display: flex; flex-direction: column; gap: 8px; }
 
@@ -2042,13 +2145,17 @@ main { overflow-x: clip; }
   height: 8px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 50%, transparent);
   animation: pulse 2s ease-out infinite;
 }
 
 @keyframes pulse {
-  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock__state::before { animation: none; }
 }
 
 .stock__note { color: var(--navy-60); }
@@ -2066,14 +2173,16 @@ main { overflow-x: clip; }
 
 .option__label span { font-weight: 300; }
 
-.swatches { display: flex; gap: 12px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
 
 .swatch {
   position: relative;
-  width: 36px;
-  height: 36px;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  /* dark enough to outline a white or silver finish on a white page */
+  border: 1px solid rgba(0, 0, 0, 0.3);
   border-radius: 50%;
   background: var(--swatch);
   transition: transform 200ms ease;
@@ -2083,13 +2192,14 @@ main { overflow-x: clip; }
   content: "";
   position: absolute;
   inset: -5px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--accent-strong);
   border-radius: 50%;
   opacity: 0;
   transform: scale(0.8);
   transition: opacity 200ms ease, transform 250ms ease;
 }
 
+.swatch:focus-visible { outline-color: var(--navy); outline-offset: 6px; }
 .swatch:hover { transform: scale(1.06); }
 .swatch[aria-pressed="true"]::after { opacity: 1; transform: none; }
 
@@ -2097,66 +2207,81 @@ main { overflow-x: clip; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 40px;
+  gap: 16px 40px;
+  padding-top: 6px;
+  container-type: inline-size;
 }
 
 .capacities {
-  display: flex;
-  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  flex: 1 1 100%;
   gap: 10px;
-  min-width: min(100%, 420px);
+  min-width: 0;
+}
+
+/* The buy column can be as narrow on tablet as on a phone. Keep four
+   choices in equal pairs whenever the labels would have less than 5rem. */
+@container (width < 22rem) {
+  .capacities:has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (width < 16rem) {
+  .capacities { grid-auto-flow: row; }
 }
 
 .capacity {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 14px clamp(6px, 2cqi, 16px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--white);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
   transition: border-color 200ms ease, background 200ms ease;
 }
 
 .capacity span { color: var(--navy); }
-.capacity small { color: var(--navy-80); font-size: 16px; }
-.capacity:hover { border-color: rgba(235, 29, 73, 0.5); }
-.capacity[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.capacity[aria-pressed="true"] small { color: var(--accent); }
+.capacity small { color: var(--navy-80); font-size: 1rem; }
+.capacity:hover { border-color: var(--accent-shadow); }
+.capacity[aria-pressed="true"] { border-color: var(--accent-strong); background: var(--accent-soft); }
+.capacity[aria-pressed="true"] small { color: var(--accent-strong); }
 
 .qty {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  padding: 8px 16px;
-  border-left: 0;
+  padding: 0 6px;
   border-radius: var(--radius);
   background: var(--soft);
   font-weight: 700;
 }
 
-.option__divider { align-self: stretch; width: 1px; background: rgba(0, 0, 0, 0.15); }
-
-.qty button { padding: 0 4px; border: 0; background: none; color: var(--accent); font-size: 18px; font-weight: 700; }
+.qty button { min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--accent-strong); font-size: 1.125rem; font-weight: 700; }
 .qty output { min-width: 1ch; color: var(--navy); text-align: center; }
 
-.buy__actions { display: flex; gap: 16px; }
-.buy__actions .btn { flex: 1; padding: 18px; font-size: 16px; font-weight: 700; }
+.buy__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.buy__actions .btn { flex: 1 1 9rem; padding: 14px 10px; font-size: 1rem; font-weight: 700; }
 
 .gallery {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1 1 320px;
+  flex: 1 1 300px;
   min-width: 0;
   max-width: 644px;
   padding: 16px;
 }
 
 .gallery__main {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   aspect-ratio: 612 / 598;
   overflow: hidden;
@@ -2174,7 +2299,9 @@ main { overflow-x: clip; }
 }
 
 .gallery__main.is-swapping > .pdp-hero__art { opacity: 0; transform: scale(1.03); }
-.gallery__main:hover > .pdp-hero__art { transform: scale(1.04); }
+@media (hover: hover) and (pointer: fine) {
+  .gallery__main:hover > .pdp-hero__art { transform: scale(1.04); }
+}
 
 .gallery__main .round-btn {
   position: absolute;
@@ -2186,15 +2313,6 @@ main { overflow-x: clip; }
 .gallery__main .round-btn:hover { transform: translateY(-50%) scale(1.06); }
 .gallery__prev { left: 16px; }
 .gallery__next { right: 16px; }
-
-.gallery__zoom {
-  position: absolute;
-  left: 18px;
-  top: 21px;
-  z-index: 2;
-  width: 30px;
-  height: 30px;
-}
 
 .pdp-thumbs {
   display: grid;
@@ -2219,8 +2337,9 @@ main { overflow-x: clip; }
 
 .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .pdp-thumb:not(.is-selected) { opacity: 0.75; }
-.pdp-thumb:hover { opacity: 1; }
-.pdp-thumb.is-selected { border-color: var(--accent); }
+.pdp-thumb:hover,
+.pdp-thumb:focus-visible { opacity: 1; }
+.pdp-thumb.is-selected { border-color: var(--accent-strong); }
 
 /* Feature bar */
 .features {
@@ -2229,17 +2348,16 @@ main { overflow-x: clip; }
   justify-content: center;
   gap: 32px;
   margin: 0;
-  padding: 40px clamp(20px, 14.583vw, 280px);
+  padding: 40px var(--inset);
   background: var(--soft);
   list-style: none;
 }
 
 .feature {
   display: flex;
-  flex: 1 1 380px;
+  flex: 1 1 280px;
   align-items: center;
   gap: 16px;
-  max-width: 463px;
   min-height: 83px;
   padding: 16px;
   border-radius: var(--radius);
@@ -2248,7 +2366,7 @@ main { overflow-x: clip; }
 
 .feature img { flex-shrink: 0; width: 24px; height: 24px; }
 .feature b { display: block; margin-bottom: 4px; }
-.feature small { display: block; font-size: 12px; line-height: 1.2; }
+.feature small { display: block; font-size: 0.75rem; line-height: 1.45; }
 
 /* Combined black section */
 .combined {
@@ -2280,6 +2398,7 @@ main { overflow-x: clip; }
 .combined__desc { display: flex; flex-direction: column; gap: 20px; flex: 1 1 280px; min-width: 0; max-width: 440px; }
 .combined__box { display: flex; flex-direction: column; gap: 20px; flex: 1 1 250px; min-width: 0; max-width: 390px; }
 .combined__box h2 { font-size: var(--t-card); }
+.combined h2 { text-wrap: balance; }
 .combined__box ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-weight: 700; }
 .combined__box ul li::before { content: "• "; }
 .combined__box p { max-width: 216px; }
@@ -2290,8 +2409,6 @@ main { overflow-x: clip; }
    In the flow it can be half again as large and still never touch them. */
 .combined__art {
   position: relative;
-  left: auto;
-  top: auto;
   flex: 0 0 auto;
   width: clamp(240px, 26vw, 500px);
   /* a height as well as a width, because the pictures are cropped tight to
@@ -2299,7 +2416,6 @@ main { overflow-x: clip; }
      narrow and tall, a laptop wide and short. Sized by the box and fitted
      inside it, each one comes out as large as its shape allows. */
   height: clamp(340px, 42vw, 680px);
-  transform: none;
 }
 
 .combined__art img { width: 100%; height: 100%; object-fit: contain; }
@@ -2307,6 +2423,7 @@ main { overflow-x: clip; }
 .combined__art > div { width: 100%; height: 100%; }
 
 .see-more {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -2366,14 +2483,15 @@ main { overflow-x: clip; }
 .accordion__body dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 32px; margin: 0; }
 .accordion__body dt { color: var(--navy); font-weight: 700; }
 .accordion__body dd { margin: 0; }
-.accordion__body h3 { color: var(--navy); font-size: 18px; }
+.accordion__body h3 { color: var(--navy); font-size: 1.125rem; }
 
 /* Reviews side by side */
 .pdp-reviews {
+  scroll-margin-top: calc(var(--header-h) + 20px);
   display: flex;
   flex-wrap: wrap;
-  gap: 64px;
-  padding: 60px clamp(20px, 14.583vw, 280px);
+  gap: 32px 64px;
+  padding: 60px var(--inset);
   background: var(--soft);
 }
 
@@ -2381,29 +2499,32 @@ main { overflow-x: clip; }
 .pdp-reviews__summary h2 { font-size: var(--t-title); line-height: 1.2; }
 .pdp-reviews__summary > p { color: var(--navy-60); }
 
-.bars { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px 0 0; list-style: none; font-size: 12px; }
-.bars li { display: flex; align-items: center; gap: 12px; }
-.bars span:last-child { color: var(--navy-60); }
-.bars i { display: block; width: 160px; height: 8px; border-radius: 4px; background: var(--line); }
-
-.write-review {
-  display: flex;
+/* Keep the first and last snap positions clear of the faded edges.
+   This narrower rail needs its own gutter even on wide screens. */
+.pdp-reviews .reviews__track {
+  --gutter: clamp(20px, 3vw, 32px);
   flex: 1 1 400px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  min-width: 0;
+  align-items: start;
   gap: 20px;
-  min-height: 295px;
-  padding: 40px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--white);
-  text-align: center;
+  margin: 0 calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  padding-bottom: 12px;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  mask-image: linear-gradient(to right, transparent, var(--black) var(--gutter),
+    var(--black) calc(100% - var(--gutter)), transparent);
 }
 
-.write-review h3 { font-size: 22px; }
-.write-review p { max-width: 320px; color: var(--navy-60); }
-.write-review .btn { padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: 600; }
+.pdp-reviews .reviews__track:focus-visible { mask-image: none; }
+
+.pdp-reviews .review {
+  flex: 0 0 min(85vw, 22rem);
+  margin: 0;
+  padding: clamp(16px, 4vw, 24px);
+}
+
+.review blockquote { white-space: pre-wrap; }
 
 /* Why shop at MobileCart PH? */
 .why-shop {
@@ -2459,10 +2580,51 @@ main { overflow-x: clip; }
 .shop-card p { color: var(--line); }
 .shop-card .see-more img { width: 12px; height: 12px; }
 
-@media (max-width: 900px) {
-  .shop-cards { grid-template-columns: 1fr; }
-  .buy__title-row { flex-wrap: wrap; }
-  .buy__badges { flex-direction: row; min-height: 0; align-items: center; }
+@media (max-width: 1000px) {
+  .shop-cards { grid-template-columns: minmax(0, 1fr); }
+  .chip, .feature small { font-size: 0.8125rem; }
+  .buy__badges { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .accordion summary { font-size: var(--t-row); }
+}
+
+/* The stepper has its own row, so there is no inline divider. */
+.option__divider { display: none; }
+
+/* Keep the order actions in reach on landscape tablets, including
+   configurations with multi-line CPU and storage descriptions. */
+@media (min-width: 768px) and (max-height: 900px), (min-width: 768px) and (max-width: 1000px) {
+  .buy { padding-top: 16px; }
+  .buy__info { gap: 12px; }
+  .capacity { padding-block: 10px; }
+}
+
+@media (min-width: 768px) and (max-width: 1000px) {
+  .gallery { padding-inline: 0; }
+}
+
+@media (max-width: 767px) {
+  /* no room for two columns: the two stack, and the picture leads — stacked,
+     the details run long enough to push it off the screen entirely */
+  .buy__info,
+  .gallery { flex-basis: 100%; max-width: 100%; }
+  .gallery { order: -1; padding-inline: 0; }
+}
+
+/* The specification list is a term column beside a value column, and the term
+   column is max-content — "macOS + Apple Intelligence" alone is 245px. On a
+   phone that left about 100px for the value, and every row ran off the side
+   of the screen, clipped by the page overflow. Narrow, each spec reads as a
+   label with its value underneath. */
+@media (max-width: 1000px) {
+  .accordion__body dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .accordion__body dt { margin-top: 14px; }
+  .accordion__body dt:first-of-type { margin-top: 0; }
+  .accordion__body dd { margin-top: 2px; }
+}
+
+@media (max-width: 640px) {
+  /* The two calls to action take a line each rather than squeezing */
+  .buy__actions .btn { flex: 1 1 100%; }
 }
 
 /* ============================================================
@@ -2505,203 +2667,9 @@ main { overflow-x: clip; }
   margin-inline: auto;
 }
 
-
-/* ============================================================
-   SMALL SCREENS — mobile audit
-   One place for the phone-only corrections, grouped by page. Desktop is
-   untouched: every rule sits under a max-width query.
-   ============================================================ */
-
-/* ---------- Shared ---------- */
-@media (max-width: 900px) {
-  /* the strips scroll by hand at every width now (see .customers__track);
-     a phone only needs its cards sized to the screen */
-  .customers__card { width: 78%; }
-  .review { width: 82%; }
-
-  .features, .pdp-reviews { padding-inline: var(--gutter); }
-  .accordion summary { font-size: var(--t-row); }
-
-  .story { padding-bottom: var(--band-y); }
-  .ways, .customers { padding-block: var(--band-y); }
-  .ready { padding-top: var(--band-y); }
-  .online { padding-block: var(--band-y); }
-  .find-us { padding-bottom: var(--band-y); }
-  .catalogue, .product-grid { padding-bottom: var(--band-y); }
-
-  .nav-toggle::after { inset-block: -15px; }
-  .btn { min-height: 44px; }
-  .link-arrow, .find-us__actions .link-arrow { padding-block: 12px; }
-  .socials a { position: relative; }
-  .socials a::after { content: ""; position: absolute; inset: -10px -8px; }
-
-  .newsletter__field button { padding: 8px 14px; font-size: 13px; }
-  .site-footer__legal { font-size: 13px; }
-
-  .chip { font-size: 13px; }
-  .feature small { font-size: 13px; }
-  .bars { font-size: 13px; }
-
-  /* 44px touch targets on the stepper */
-  .qty { padding: 0 6px; }
-  .qty button { min-width: 44px; min-height: 44px; }
-}
-
-@media (max-width: 640px) {
-  /* footer: a phone has no room for the three lists side by side — every
-     label wrapped — so they stack, each one full width and level with the
-     brand above it. They sit on one row again from 641px up. */
-  .site-footer__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .footer-col { gap: 12px; }
-  .site-footer__mid { flex-direction: column; align-items: stretch; }
-  .newsletter { flex-direction: column; align-items: stretch; gap: 10px; width: 100%; min-width: 0; }
-}
-
-/* ---------- Home ---------- */
-@media (max-width: 640px) {
-  /* Hero: .home-hero__stage sizes itself by the open Duo width with >= 16px
-     side clearance at every viewport, so no small-screen height override is
-     needed. */
-
-  /* Accessories: the copy wraps taller on a phone, so the pieces that
-     reached up into it on desktop are kept in the picture area, and the
-     watch hand gets its own strip above the heading */
-  .cat-card:has(.acc-watch) .cat-card__copy { padding-top: 104px; }
-  .acc-watch { left: 76%; width: 20%; }
-  .acc-cases { top: 0; width: 32%; }
-
-  /* the authored break lands mid-clause once the note wraps on its own,
-     leaving "mini," alone on a line */
-  .cat-card__note br { display: none; }
-
-  /* How we got here: the 1420/632 crop is 128px tall once it is inside the
-     gutters, so the picture reads as a letterbox strip. It gets the full
-     width of the band and a squarer crop. */
-  .story__inner { gap: 32px; }
-  .story__photo { aspect-ratio: 3 / 2; }
-
-}
-
-/* ---------- About ---------- */
-@media (max-width: 1000px) {
-  /* one screen per band suits a desktop; on a phone it only adds gaps */
-  .started,
-  .why-name,
-  .approach,
-  .reviews,
-  .store,
-  .online { min-height: 0; }
-  .about-hero { min-height: 70svh; }
-
-  /* stacked art holds still: drifting, it runs into the copy above/below */
-  .macs .layer,
-  .why-name__art,
-  .approach__iphones .layer,
-  .approach__ipads,
-  .online__art { --parallax: 0px !important; --parallax-rotate: 0deg !important; --parallax-x: 0px !important; }
-
-  .why-name__art,
-  .online__art { width: 100%; max-width: 480px; }
-
-  /* How we do things: iPhones as a compact header row, cards full width with
-     room for their text, iPads closing the band */
-  .approach { gap: 0; padding-block: var(--band-y); }
-  .approach__iphones { width: min(100%, 360px); margin: 0 auto 28px; }
-  /* one card per row once two would be too narrow to read */
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
-  .step { padding: 22px 24px; }
-  .step__title { margin-bottom: 8px; font-size: 21px; }
-  .approach__ipads { width: min(100%, 420px); margin: 32px auto -40px; }
-}
-
-/* Tablet only — the two bands either side of each other were unbalanced
-   once they stacked: the MacBooks kept the 560px they take across the whole
-   band, while the podium was capped at 480. Placed after the rules above so
-   these win inside the range. Phones are left alone; there the widths are
-   the screen, not these caps. */
-@media (min-width: 641px) and (max-width: 1000px) {
-  /* How it started — the largest thing on the page, brought down */
-  .macs { width: min(100%, 460px); }
-  /* Why "MobileCart PH"? — the smallest, brought up */
-  .why-name__art { width: 100%; max-width: 560px; }
-}
-
-/* ---------- Mac category ----------
-   The slot was cut for the iPhone hero: a tall phone, sitting low and small.
-   A laptop is wide and short, so it needs more width and a higher seat to
-   read at all, and it does not tilt — a turning laptop looks like a mistake
-   where a turning phone looks deliberate. */
-.page-category--mac .page-intro__art {
-  /* The shot is a square canvas and the laptop fills only the middle 46% of
-     it, so a fixed top framed the empty part above the machine. Width is set
-     so that 46% lands just inside the band's height, and the square is then
-     seated dead centre: the whole laptop shows, uncropped, and it sits lower
-     than the lift I had on it before. */
-  --mac-art: clamp(400px, 39.5vw, 760px);
-  top: calc(50% - var(--mac-art) / 2);
-  width: var(--mac-art);
-}
-
-.page-category--mac .feature-dark__art { width: clamp(300px, 27vw, 520px); }
-
-/* ---------- Product page ---------- */
-/* .capacities carries flex: 1, so it grows to fill the options row and the
-   stepper drops to the next line on every product at every width — measured,
-   not assumed. The rule between them therefore never had two things to stand
-   between, and only dangled off the end of the pills. */
-.option__divider { display: none; }
-
-@media (max-width: 1000px) {
-  /* no room for two columns: the two stack, and the picture leads — stacked,
-     the details run long enough to push it off the screen entirely */
-  .buy__info,
-  .gallery { flex-basis: 100%; max-width: 100%; }
-  .gallery { order: -1; padding-inline: 0; }
-}
-
-/* The specification list is a term column beside a value column, and the term
-   column is max-content — "macOS + Apple Intelligence" alone is 245px. On a
-   phone that left about 100px for the value, and every row ran off the side
-   of the screen, clipped by the page overflow. Narrow, each spec reads as a
-   label with its value underneath. */
-@media (max-width: 900px) {
-  .accordion__body dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .accordion__body dt { margin-top: 14px; }
-  .accordion__body dt:first-of-type { margin-top: 0; }
-  .accordion__body dd { margin-top: 2px; }
-}
-
-@media (max-width: 640px) {
-  /* The pill row asks for 420px. In a phone's 273px column that put the last
-     two capacities off the side of the screen, clipped by the page's
-     overflow and unreachable. They wrap according to label width. */
-  .capacities { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; }
-  .capacity { flex: 1 1 auto; min-width: 0; padding: 14px 10px; }
-  .capacity span { text-align: center; }
-
-  /* and the two calls to action take a line each rather than squeezing */
-  .buy__actions { flex-wrap: wrap; }
-  .buy__actions .btn { flex: 1 1 100%; }
-}
-
-/* ---------- Category ---------- */
-@media (max-width: 640px) {
-  /* the phones sat under the breadcrumb: pin them to the top of a taller band
-     and let the fade carry the title */
-  .page-intro--art { min-height: 330px; }
-  .page-intro__art { right: 0; left: 0; top: 0; width: 100%; }
-  .page-intro__fade { right: 0; left: 0; top: 70px; width: 100%; height: auto; bottom: 0;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 45%, #000 70%); }
-
-  /* a two-column grid of tiles cannot hold "₱85,890 From ₱69,000" on one
-     line: it broke after "From". The old price takes its own line instead. */
-  .tile__price s { display: block; }
-}
-
-/* ---------- Shop ---------- */
-@media (max-width: 640px) {
-  /* title, tagline and Explore shared one flex row and were squeezed into
-     each other; each shelf now leads with its name on its own line */
-  .shelf__head { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .shelf__title { flex-direction: column; align-items: flex-start; gap: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .shelf__rail { scroll-behavior: auto; }
+  .tile__media img,
+  .gallery__main > .pdp-hero__art,
+  .way::before { transition: none; }
 }
