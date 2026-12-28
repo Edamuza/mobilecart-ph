@@ -2072,6 +2072,29 @@ html.nav-open { overflow: hidden; }
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 45%, var(--black) 70%); }
 }
 
+/* ---------- Written copy on the listing and privacy pages ----------
+   52ch, not 65: a ch is the width of a zero, which is wider than the average
+   letter here, so 52ch sets lines of about 65 to 70 characters. */
+.intro-passage p,
+.page-intro__lead,
+.prose { max-width: 52ch; line-height: 1.6; }
+
+/* The short "what we sell" passage above the products. It sits under the black
+   band on every listing, because on phones a category's photo fills the band. */
+.intro-passage {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto 24px;
+}
+.catalogue__inner > .intro-passage { margin-bottom: 0; }
+:is(.product-grid, .catalogue):has(.intro-passage) { padding-top: clamp(28px, 2.8vw, 40px); }
+
+.page-intro__lead { margin-top: 16px; }
+
+.prose { display: grid; gap: 12px; color: var(--navy-80); }
+.prose h2 { font-size: 1.5rem; }
+.prose a { text-decoration: underline; }
+
 /* ============================================================
    PRODUCT DETAIL — Figma 887:612
    ============================================================ */

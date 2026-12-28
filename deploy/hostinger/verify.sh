@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# verify.sh: read-only health check of the Hostinger server. Changes nothing.
+#
+#   sudo deploy/hostinger/verify.sh                before DNS moves: asks this server directly
+#   sudo deploy/hostinger/verify.sh --skip-admin   while the admin app is not set up yet
+#
+# Run it ON the server: the firewall drops web requests that do not come from Cloudflare.
+# Exit codes: 0 all passed, 1 something failed, 2 wrong usage.
+set -Eeuo pipefail
+
+DOMAIN=${DOMAIN:-mobilecart.ph}
+IP=127.0.0.1
+SKIP_ADMIN=0
+readonly WEB_ROOT=/var/www/mobilecart-preview
+# Named as a bot so the admin app does not count these requests as visits.
+readonly AGENT="Mozilla/5.0 (compatible; mobilecart-verify-bot/1.0)"
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    --domain) DOMAIN=${2:?--domain needs a value}; shift 2 ;;
+    --ip) IP=${2:?--ip needs a value}; shift 2 ;;
+    --skip-admin) SKIP_ADMIN=1; shift ;;
+    -h | --help) sed -n '2,8s/^# \{0,1\}//p' "$0"; echo "Options: --domain NAME  --ip ADDRESS  --skip-admin"; exit 0 ;;
+    *) echo "unknown option: $1 (try --help)" >&2; exit 2 ;;
+  esac
+done
+[ "$(id -u)" = 0 ] || { echo "run with sudo: the firewall and SSH settings are only readable by root" >&2; exit 2; }
+
+PASSED=0
+FAILED=0
+# check "description" command...: passes when the command succeeds.
+check() {
+  local what=$1
+  shift
+  if "$@" >/dev/null 2>&1; then
+    PASSED=$((PASSED + 1)); printf 'ok    %s\n' "$what"
+  else
+    FAILED=$((FAILED + 1)); printf 'FAIL  %s\n' "$what"
+  fi
+}
+# expect "description" WANTED ACTUAL: WANTED is a regular expression for the whole value.
+expect() {
+  if [[ $3 =~ ^($2)$ ]]; then check "$1" true; else check "$1 (wanted $2, got '$3')" false; fi
+}
+
+request() {
+  local path=$1
+  shift
+  curl -sk --max-time 15 -A "$AGENT" --resolve "$DOMAIN:443:$IP" --resolve "$DOMAIN:80:$IP" \
+    --resolve "www.$DOMAIN:443:$IP" "$@" "$path" || true
+}
+status() { request "$1" -o /dev/null -w '%{http_code}' "${@:2}"; }
+location() { request "$1" -o /dev/null -w '%{redirect_url}' "${@:2}"; }
+
+echo "== Services"
+units=(nginx fail2ban unattended-upgrades mobilecart-deploy.timer)
+[ "$SKIP_ADMIN" = 1 ] || units+=(mobilecart-admin mobilecart-admin-update.path)
+for unit in "${units[@]}"; do
+  check "$unit is running" systemctl is-active --quiet "$unit"
+  check "$unit starts after a reboot" systemctl is-enabled --quiet "$unit"
+done
+expect "Node.js is version 24" 'v24\..*' "$(/usr/bin/node --version 2>/dev/null || true)"
+for tool in git ssh python3 cwebp; do check "$tool is installed" command -v "$tool"; done
+
+echo "== Network"
+listening=$(ss -Hltn | awk '{print $4}')
+check "nginx listens on port 80" grep -q ':80$' <<<"$listening"
+check "nginx listens on port 443" grep -q ':443$' <<<"$listening"
+if [ "$SKIP_ADMIN" = 0 ]; then
+  expect "the admin app listens on this machine only" '127\.0\.0\.1:3100' "$(grep ':3100$' <<<"$listening" | sort -u | paste -sd' ' -)"
+fi
+firewall=$(ufw status verbose)
+check "firewall is on" grep -q '^Status: active' <<<"$firewall"
+check "firewall blocks incoming by default" grep -q 'deny (incoming)' <<<"$firewall"
+check "firewall allows web traffic from Cloudflare" grep -Eq '^80,443/tcp .*ALLOW IN +173\.245\.48\.0/20' <<<"$firewall"
+expect "firewall allows web traffic from nobody else" 0 "$(grep -E '(^|[ ,])(80|443)[ ,/]|Nginx' <<<"$firewall" | grep -cv 'mobilecart-cloudflare' || true)"
+
+echo "== SSH"
+ssh_config=$(sshd -T -C "user=root,host=localhost,addr=127.0.0.1" 2>/dev/null || true)
+check "root cannot log in" grep -qx 'permitrootlogin no' <<<"$ssh_config"
+check "passwords are off" grep -qx 'passwordauthentication no' <<<"$ssh_config"
+
+echo "== nginx and certificate"
+certificate=/etc/nginx/ssl/$DOMAIN/fullchain.pem
+check "nginx configuration is valid" nginx -t
+check "certificate is valid for 30 more days" openssl x509 -in "$certificate" -noout -checkend $((30 * 86400))
+expect "private key is readable by root only" 'root 600' "$(stat -c '%U %a' "/etc/nginx/ssl/$DOMAIN/privkey.pem" 2>/dev/null || true)"
+
+echo "== Site (asking $IP directly, not through Cloudflare)"
+for path in / /products/ /about/ /contact/ /assets/css/style.css; do
+  expect "$path opens" 200 "$(status "https://$DOMAIN$path")"
+done
+expect "http goes to https" "https://$DOMAIN/" "$(location "http://$DOMAIN/")"
+expect "www goes to the main address" "https://$DOMAIN/about/" "$(location "https://www.$DOMAIN/about/")"
+live=$(request "https://$DOMAIN/deploy/version")
+expect "/deploy/version is a commit" '[0-9a-f]{40}' "$live"
+expect "/deploy/version is what is checked out" "$live" "$(runuser -u www-data -- git -C "$WEB_ROOT" rev-parse HEAD 2>/dev/null || echo none)"
+expect "the site folder has no local changes" '' "$(runuser -u www-data -- git -C "$WEB_ROOT" status --porcelain 2>&1 | head -n 3)"
+for path in /.git/config /.github/workflows/ci-cd.yml /README.md /serve.py /deploy/README.md \
+  /deploy/hostinger/provision.sh /data/reviews.json /tools/ /package.json /package-lock.json \
+  /node_modules/ /assets/node_modules/x.js; do
+  expect "$path is hidden" 404 "$(status "https://$DOMAIN$path")"
+done
+
+if [ "$SKIP_ADMIN" = 1 ]; then
+  echo "== Admin app: skipped"
+else
+  echo "== Admin app"
+  expect "/admin/ sends visitors to the login" '30[1237] https://.+' \
+    "$(status "https://$DOMAIN/admin/") $(location "https://$DOMAIN/admin/")"
+  for path in /admin/src/server.js /admin/.env.example /admin/package.json; do
+    expect "$path is not served" '30[1237]|40[134]' "$(status "https://$DOMAIN$path")"
+  done
+  status "https://$DOMAIN/admin/?code=verify-query" >/dev/null
+  expect "query strings of /admin/ are not logged" 0 "$(cat /var/log/nginx/mobilecart.*log | grep -c 'code=verify-query' || true)"
+  check "/admin/ is never cached" grep -qi '^cache-control: no-store' <<<"$(request "https://$DOMAIN/admin/" -o /dev/null -D -)"
+  expect "/api/collect accepts a page view" 204 "$(status "https://$DOMAIN/api/collect" \
+    -X POST -H 'Content-Type: application/json' -H "Origin: https://$DOMAIN" --data '{"t":"view","p":"/"}')"
+  expect "the settings file is private" 'root:mobilecart-admin 640' "$(stat -c '%U:%G %a' /etc/mobilecart-admin.env 2>/dev/null || true)"
+fi
+
+printf '\n%s passed, %s failed\n' "$PASSED" "$FAILED"
+[ "$FAILED" = 0 ]

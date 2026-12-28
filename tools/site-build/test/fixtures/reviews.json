@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "source": "google",
+    "rating": 5,
+    "count": 253,
+    "as_of": "2026-12",
+    "read_url": "https://search.google.com/local/reviews?placeid=ChIJKRPqCsvJlzMR75Beab261f8",
+    "write_url": "https://search.google.com/local/writereview?placeid=ChIJKRPqCsvJlzMR75Beab261f8"
+  },
+  "reviews": [
+    {
+      "id": "google-one",
+      "source": "google",
+      "author": "gnocchi b33",
+      "rating": 5,
+      "recommends": null,
+      "date": "2025-11-16",
+      "text": "Review 1, it’s good.\n\nSecond paragraph.",
+      "source_url": "https://www.google.com/maps/reviews/x",
+      "hidden": false,
+      "order": 1,
+      "pages": [
+        "*"
+      ]
+    },
+    {
+      "id": "google-two",
+      "source": "google",
+      "author": "Chuck Palomares",
+      "rating": 5,
+      "recommends": null,
+      "date": "2025-10-16",
+      "text": "Review 2, it’s good.\n\nSecond paragraph.",
+      "source_url": "https://www.google.com/maps/reviews/x",
+      "hidden": false,
+      "order": 2,
+      "pages": [
+        "*"
+      ]
+    },
+    {
+      "id": "google-three",
+      "source": "google",
+      "author": "Angelica P.",
+      "rating": 5,
+      "recommends": null,
+      "date": "2025-09-16",
+      "text": "Review 3, it’s good.\n\nSecond paragraph.",
+      "source_url": "https://www.google.com/maps/reviews/x",
+      "hidden": false,
+      "order": 3,
+      "pages": [
+        "*"
+      ]
+    },
+    {
+      "id": "google-four",
+      "source": "google",
+      "author": "Jamila Feliciano",
+      "rating": 5,
+      "recommends": null,
+      "date": "2025-08-16",
+      "text": "Review 4, it’s good.\n\nSecond paragraph.",
+      "source_url": "https://www.google.com/maps/reviews/x",
+      "hidden": false,
+      "order": 4,
+      "pages": [
+        "*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[Unit]
+Description=mobilecart.ph admin app (dashboard, publishing, click tracking)
+Documentation=file:///var/lib/mobilecart-admin/repo/admin/README.md
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/mobilecart-admin.env
+
+[Service]
+User=mobilecart-admin
+Group=mobilecart-admin
+WorkingDirectory=/var/lib/mobilecart-admin/repo
+EnvironmentFile=/etc/mobilecart-admin.env
+# Run the newest code from main at every start. If GitHub is unreachable, start anyway.
+ExecStartPre=-/usr/bin/timeout 45 /usr/bin/git -c core.hooksPath=/dev/null pull --quiet --ff-only origin main
+ExecStart=/usr/bin/node /var/lib/mobilecart-admin/repo/admin/src/server.js
+Restart=always
+RestartSec=5
+# The app finishes a save that is under way before it stops; building may take 3 minutes.
+TimeoutStopSec=300
+SyslogIdentifier=mobilecart-admin
+
+# Everything is read-only except /var/lib/mobilecart-admin (its clone, SQLite file, uploads)
+# and a private /tmp. The web root and the deploy key cannot be changed from here.
+UMask=0027
+ProtectSystem=strict
+StateDirectory=mobilecart-admin
+StateDirectoryMode=0750
+ReadWritePaths=/var/lib/mobilecart-admin
+PrivateTmp=true
+ProtectHome=true
+PrivateDevices=true
+ProtectProc=invisible
+
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RemoveIPC=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# MemoryDenyWriteExecute is left out on purpose: Node's JIT compiler needs it off.
+
+MemoryMax=1G
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

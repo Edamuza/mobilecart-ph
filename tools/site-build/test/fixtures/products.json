@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "defaults": {
+    "delivery": [
+      "Cash, online transfer, or COD via our personal rider in Metro Manila. Provincial orders ship via LBC.",
+      "Installments via credit card, Billease or Skyro — credit card installment pricing differs, so send a message for a quote.",
+      "Prefer to pick it up? Reserve by message and collect at 2nd floor, White Plains West Building, 42 Katipunan Ave, White Plains, Quezon City 1110, Metro Manila, 9:30 AM–8:30 PM daily."
+    ],
+    "faq": [
+      {
+        "q": "Is the unit brand new?",
+        "a": "Yes. Every unit ships factory-sealed with 1-year Apple warranty."
+      },
+      {
+        "q": "Can I trade in my old device?",
+        "a": "Yes. Bring your old iPhone, iPad or MacBook; we assess it on the spot and deduct its value from your new device."
+      },
+      {
+        "q": "Will you help me set it up?",
+        "a": "Walk in and we&rsquo;ll help you transfer, sign in and check everything works before you leave."
+      }
+    ],
+    "reviews": {
+      "show": true,
+      "limit": 5
+    }
+  },
+  "products": [
+    {
+      "slug": "airpods-5",
+      "name": "AirPods 5",
+      "brand": "Apple",
+      "category": "accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [],
+      "default_colour": null,
+      "capacity_label": "Configuration",
+      "capacities": [
+        "AirPods 5",
+        "AirPods 5 with Wireless Charging Case"
+      ],
+      "gallery": [
+        {
+          "image": "airpods-5",
+          "alt": "AirPods 5 earbuds with their open charging case"
+        },
+        {
+          "image": "airpods-5-2",
+          "alt": "AirPods 5 earbuds, front and side view"
+        },
+        {
+          "image": "airpods-5-3",
+          "alt": "AirPods 5 inside the open charging case"
+        }
+      ],
+      "features": [
+        {
+          "icon": "shield-check",
+          "title": "Active Noise Cancellation",
+          "text": "Up to 1.5x more Active Noise Cancellation than AirPods 4 with ANC, plus Adaptive Audio, Transparency and Conversation Awareness. Both models include ANC."
+        },
+        {
+          "icon": "microchip",
+          "title": "H2 Chip",
+          "text": "H2 headphone chip with Personalized Spatial Audio, Adaptive EQ and Voice Isolation. Earbuds and case are rated IP57 for dust, sweat and water."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 22 Hours",
+          "text": "Up to 4 hours with ANC (5 hours with the Wireless Charging Case model) and up to 20 or 22 hours with the case. The wireless case charges on Apple Watch and Qi chargers."
+        }
+      ],
+      "heading": "AirPods<br />5",
+      "description": "Active Noise Cancellation in an open-ear design: AirPods 5 bring up to 1.5x more ANC than AirPods 4 with ANC, the H2 chip, Personalized Spatial Audio, IP57 dust, sweat and water resistance, and up to 22 hours of listening with the Wireless Charging Case.",
+      "box": {
+        "image": "airpods-5",
+        "items": [
+          "AirPods 5",
+          "Charging Case (USB-C) (with speaker on the Wireless Charging Case model)",
+          "Documentation"
+        ],
+        "note": "USB-C Charge Cable and power adapter are not included."
+      },
+      "specs": [
+        {
+          "term": "Models",
+          "detail": "AirPods 5; AirPods 5 with Wireless Charging Case"
+        },
+        {
+          "term": "Chip",
+          "detail": "Apple H2 headphone chip"
+        }
+      ],
+      "seo": {
+        "title": "AirPods 5, Brand New in Quezon City | MobileCart PH",
+        "description": "AirPods 5 with Active Noise Cancellation, H2 chip and IP57 rating. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-accessories",
+          "order": 30,
+          "alt": "AirPods 5 earbuds with their open charging case"
+        },
+        {
+          "listing": "accessories",
+          "order": 30,
+          "alt": "AirPods 5 earbuds with their open charging case"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-17",
+      "name": "iPhone 17",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Lavender",
+          "hex": "#e8d8f2",
+          "image": "iphone-17"
+        },
+        {
+          "name": "Sage",
+          "hex": "#b9c69b",
+          "image": "iphone-17-color-sage"
+        },
+        {
+          "name": "Mist Blue",
+          "hex": "#a8bede",
+          "image": "iphone-17-color-mist-blue"
+        },
+        {
+          "name": "White",
+          "hex": "#fafafa",
+          "image": "iphone-17-color-white"
+        },
+        {
+          "name": "Black",
+          "hex": "#4a4e50",
+          "image": "iphone-17-color-black"
+        }
+      ],
+      "default_colour": "Lavender",
+      "capacities": [
+        "256GB",
+        "512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Chip",
+          "text": "6-core CPU, 5-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Fast and fluid for years, including AAA games and Apple Intelligence."
+        },
+        {
+          "icon": "mobile",
+          "title": "48MP Dual Fusion Camera",
+          "text": "48MP Main with optical-quality 2x telephoto, plus a 48MP Fusion Ultra Wide. 4x optical zoom range, 10x digital zoom, 48MP macro and spatial photos."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "30-Hour Battery",
+          "text": "Up to 30 hours of video playback, up to 27 hours streamed."
+        }
+      ],
+      "description": "Even more delightful, even more durable: the A19 chip, a 6.3-inch Super Retina XDR display with ProMotion up to 120Hz, a 48MP Dual Fusion camera system with 48MP Ultra Wide, and up to 30 hours of video playback.",
+      "box": {
+        "image": "iphone-17",
+        "items": [
+          "iPhone 17",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Chip",
+          "detail": "6-core CPU, 5-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Fast and fluid for years, including AAA games and Apple Intelligence."
+        },
+        {
+          "term": "6.3-inch Super Retina XDR",
+          "detail": "OLED, 2622×1206 at 460 ppi, ProMotion up to 120Hz, Always-On display, up to 3000 nits outdoors with anti-reflective coating."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 17, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 17 with 6.3-inch 120Hz display and A19 chip, 256GB or 512GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 60,
+          "hover_image": "iphone-17-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 60,
+          "hover_image": "iphone-17-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-17-pro",
+      "name": "iPhone 17 Pro",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Silver",
+          "hex": "#e7e7e7",
+          "image": "iphone-17-pro-color-silver"
+        },
+        {
+          "name": "Cosmic Orange",
+          "hex": "#f77f38",
+          "image": "iphone-17-pro"
+        },
+        {
+          "name": "Deep Blue",
+          "hex": "#47537d",
+          "image": "iphone-17-pro-color-deep-blue"
+        }
+      ],
+      "default_colour": "Silver",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Pro Chip",
+          "text": "6-core CPU, 6-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Built for pro workflows and console-class games."
+        },
+        {
+          "icon": "mobile",
+          "title": "48MP Pro Fusion Triple Camera",
+          "text": "48MP Main, 48MP Ultra Wide and 48MP Telephoto (100mm, 4x). 8x optical-quality zoom in, 2x zoom out, 40x digital zoom. 48MP macro, ProRAW and spatial photos."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "33-Hour Battery",
+          "text": "Up to 33 hours of video playback, up to 30 hours streamed."
+        }
+      ],
+      "heading": "iPhone 17<br />Pro",
+      "description": "New dimensions in power: the A19 Pro chip, a 6.3-inch Super Retina XDR display with ProMotion up to 120Hz, a 48MP Pro Fusion triple camera with 8x optical-quality zoom, and up to 33 hours of video playback.",
+      "box": {
+        "image": "iphone-17-pro",
+        "items": [
+          "iPhone 17 Pro",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Pro Chip",
+          "detail": "6-core CPU, 6-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Built for pro workflows and console-class games."
+        },
+        {
+          "term": "6.3-inch Super Retina XDR",
+          "detail": "OLED, 2622×1206 at 460 ppi, ProMotion up to 120Hz, Always-On display, up to 3000 nits outdoors with anti-reflective coating."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 17 Pro, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 17 Pro with 6.3-inch display, A19 Pro chip and 48MP cameras, 256GB to 1TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 50,
+          "image": "iphone-17-pro",
+          "alt": "iPhone 17 Pro in Cosmic Orange",
+          "hover_image": "iphone-17-pro-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 50,
+          "image": "iphone-17-pro",
+          "alt": "iPhone 17 Pro in Cosmic Orange",
+          "hover_image": "iphone-17-pro-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-air",
+      "name": "iPhone Air",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Sky Blue",
+          "hex": "#e5f2fa",
+          "image": "iphone-air"
+        },
+        {
+          "name": "Light Gold",
+          "hex": "#faf3e5",
+          "image": "iphone-air-color-light-gold"
+        },
+        {
+          "name": "Cloud White",
+          "hex": "#fcfcfc",
+          "image": "iphone-air-color-cloud-white"
+        },
+        {
+          "name": "Space Black",
+          "hex": "#121212",
+          "image": "iphone-air-color-space-black"
+        }
+      ],
+      "default_colour": "Sky Blue",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Pro Chip",
+          "text": "6-core CPU, 5-core GPU with Neural Accelerators and hardware ray tracing. Pro-level speed for games, video and Apple Intelligence."
+        },
+        {
+          "icon": "ruler",
+          "title": "5.6mm Titanium Design",
+          "text": "5.64mm thin and 165g light, with a Grade 5 titanium frame."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "27-Hour Battery",
+          "text": "Up to 27 hours of video playback; up to 40 hours with the iPhone Air MagSafe Battery (sold separately)."
+        }
+      ],
+      "description": "The thinnest iPhone ever with the power of pro inside: A19 Pro chip, 6.5-inch Super Retina XDR display with ProMotion up to 120Hz, 48MP Fusion camera and up to 27 hours of video playback &mdash; in a 5.6mm titanium body.",
+      "box": {
+        "image": "iphone-air",
+        "items": [
+          "iPhone Air",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Pro Chip",
+          "detail": "6-core CPU, 5-core GPU with Neural Accelerators and hardware ray tracing. Pro-level speed for games, video and Apple Intelligence."
+        },
+        {
+          "term": "Thinnest iPhone Ever",
+          "detail": "5.64mm thin and 165g light, with a Grade 5 titanium frame."
+        }
+      ],
+      "seo": {
+        "title": "iPhone Air, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone Air with 5.6mm titanium body and 6.5-inch display, 256GB to 1TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 80,
+          "hover_image": "iphone-air-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 80,
+          "hover_image": "iphone-air-alt"
+        }
+      ]
+    },
+    {
+      "slug": "whoop-peak-5-0",
+      "name": "WHOOP Peak on 5.0 — 12-Month Membership",
+      "brand": "WHOOP",
+      "category": "accessories",
+      "breadcrumb_label": "Accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year WHOOP warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [],
+      "default_colour": null,
+      "capacity_label": "Storage",
+      "capacities": [
+        "WHOOP Peak on 5.0 &middot; 12-Month Membership"
+      ],
+      "features": [
+        {
+          "icon": "battery-charging",
+          "title": "14+ Day Battery",
+          "text": "More than two weeks per charge; with the included Wireless PowerPack, up to a month of tracking without plugging in."
+        },
+        {
+          "icon": "shield-check",
+          "title": "7% Smaller",
+          "text": "Next-generation screenless wearable, 7% smaller than WHOOP 4.0, with sensors that sample 26 times per second and a processor with 10x the power efficiency."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Wireless PowerPack",
+          "text": "Waterproof on-the-go charger that slides over the band, so you never take WHOOP off."
+        }
+      ],
+      "heading": "WHOOP Peak on 5.0 &mdash; 12-Month<br />Membership",
+      "description": "Join the next generation: WHOOP 5.0 with a 12-month Peak membership &mdash; 14+ day battery, a 7% smaller screenless band that tracks sleep, recovery and strain 24/7, plus Healthspan, Stress Monitor and Health Monitor in the WHOOP app.",
+      "box": {
+        "image": null,
+        "items": [
+          "WHOOP 5.0 device",
+          "Onyx SuperKnit band",
+          "Wireless PowerPack",
+          "12-month WHOOP Peak membership"
+        ],
+        "note": "A phone with the WHOOP app is required for setup."
+      },
+      "specs": [
+        {
+          "term": "WHOOP 5.0 Hardware",
+          "detail": "Next-generation screenless wearable, 7% smaller than WHOOP 4.0, with sensors that sample 26 times per second and a processor with 10x the power efficiency."
+        },
+        {
+          "term": "14+ Day Battery",
+          "detail": "More than two weeks per charge; with the included Wireless PowerPack, up to a month of tracking without plugging in."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is the unit brand new?",
+          "a": "Yes. Every unit ships factory-sealed with 1-year Apple warranty.",
+          "in_schema": false
+        },
+        {
+          "q": "Can I trade in my old device?",
+          "a": "Yes. Bring your old iPhone, iPad or MacBook; we assess it on the spot and deduct its value from your new device."
+        },
+        {
+          "q": "Will you help me set it up?",
+          "a": "Walk in and we&rsquo;ll help you transfer, sign in and check everything works before you leave."
+        }
+      ],
+      "seo": {
+        "title": "WHOOP Peak on 5.0 12-Month Membership | MobileCart PH",
+        "description": "WHOOP Peak on 5.0 12-Month Membership with 14+ day battery and sleep tracking. Brand new, sealed, with 1-year WHOOP warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    }
+  ],
+  "extra_tiles": [
+    {
+      "listing": "products-iphone",
+      "order": 100,
+      "href": "products/iphone-17-pro/",
+      "name": "iPhone 16 Pro",
+      "image": "iphone-16-pro",
+      "alt": "iPhone 16 Pro, front and back",
+      "hover_image": "iphone-16-pro-alt"
+    },
+    {
+      "listing": "products-accessories",
+      "order": 80,
+      "href": "products/iphone-17-pro/",
+      "name": "AirPods Max",
+      "image": "airpods-max",
+      "alt": "AirPods Max headphones"
+    },
+    {
+      "listing": "accessories",
+      "order": 80,
+      "href": "products/iphone-17-pro/",
+      "name": "AirPods Max",
+      "image": "airpods-max",
+      "alt": "AirPods Max headphones"
+    },
+    {
+      "listing": "iphone",
+      "order": 100,
+      "href": "products/iphone-17-pro/",
+      "name": "iPhone 16 Pro",
+      "image": "iphone-16-pro",
+      "alt": "iPhone 16 Pro, front and back",
+      "hover_image": "iphone-16-pro-alt"
+    }
+  ],
+  "reviews": {
+    "summary": {
+      "source": "google",
+      "rating": 5,
+      "count": 253,
+      "as_of": "2026-12",
+      "read_url": "https://search.google.com/local/reviews?placeid=ChIJKRPqCsvJlzMR75Beab261f8",
+      "write_url": "https://search.google.com/local/writereview?placeid=ChIJKRPqCsvJlzMR75Beab261f8"
+    },
+    "reviews": [
+      {
+        "id": "google-1",
+        "source": "google",
+        "author": "gnocchi b33",
+        "rating": 5,
+        "recommends": null,
+        "date": "2025-11",
+        "text": "First of all, I’d like to thank the staff who has the calmest personality and very accommodating ! I forgot her name pero thank you for being patient since I was quite nervous and shaky  ☹️Also, they gave me a free ipad pouch  ^^\n\nSuperb customer service. I wasn’t informed you can do reservations for quick transactions but they welcome walk ins. Definitely will be a regular customer here when I have the money to purchase other apple products.",
+        "source_url": null,
+        "hidden": false,
+        "order": 1,
+        "pages": [
+          "*"
+        ]
+      }
+    ]
+  }
+}

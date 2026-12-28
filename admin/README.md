@@ -1,0 +1,128 @@
+# mobilecart.ph admin
+
+Click analytics, review management and product management for mobilecart.ph.
+Node 24, no npm dependencies: HTTP, SQLite, crypto and tests all come with Node. The one outside tool is `cwebp`, for product photos.
+
+```
+npm run dev     # http://localhost:3100/admin/ with a test sign-in, on a scratch copy of the site
+npm test
+npm start       # production, reads the environment
+```
+
+`npm run dev` copies this folder, uncommitted work included, to its own clone and its own local "GitHub" in the system temp folder. Saves there never reach the real repository, so they stay at "Saved" and never turn "On the site". The test sign-in needs `NODE_ENV=development`, `ADMIN_DEV_LOGIN=1` and a `PUBLIC_ORIGIN` on `http://localhost` or `http://127.0.0.1`; with anything else the app does not start.
+
+**Tests** build their own small site from `test/fixtures/catalogue.json`, a frozen copy of the catalogue. They never read `data/` or `products/`, because owners change those from the admin and CI must stay green when they do. They do use this checkout's generator, `check_site.py`, CSS and shared images. When the generator needs a new field, add it to the fixture by hand.
+
+## How it works
+
+| Part | File |
+|---|---|
+| Routes, sessions, CSRF checks | `src/app.js`, `src/auth.js`, `src/http.js` |
+| `/api/collect` (public) | `src/collect.js`, sent by `assets/js/track.js`; clean-up in `src/retention.js` |
+| Reports | `src/analytics.js` |
+| Reviews and imports | `src/reviews.js`, `src/importers.js` |
+| Saving to the site | `src/publish.js` |
+| Products | `src/products.js`, `src/product-form.js`, `src/product-merge.js`, `src/photos.js` |
+| Pages of the admin | `src/views/`, `public/` |
+
+**Saving.** Saves run one at a time: pull `main`, change `data/*.json` (and photos), run `tools/site-build/build.mjs --prune`, run `.github/scripts/check_site.py`, commit, push to `main`. The page then follows `https://mobilecart.ph/deploy/version` until the commit is live. If any step fails, the clone goes back to `origin/main` and the page shows why. When the push itself breaks off, `main` is fetched and compared first, because the change may have arrived. If GitHub cannot be reached for that either, the page says it is still checking, and settles it on the next contact. A save may never touch `admin/`, `deploy/`, `tools/` or `.github/`, and the generator runs without the admin's secrets.
+
+**Who did what.** The repository is public, so commits are `Admin: <what>` by "MobileCart Admin <admin@mobilecart.ph>". The person's address is only in the `publishes` table, shown on the Saves page.
+
+**`REPO_DIR` must be a clone used by nothing else.** In production, uncommitted work in it is deleted at start-up and before each save. In development the app refuses to continue instead.
+
+**Shared code.** The admin imports the generator's own data checks from `../tools/site-build/lib/`, so both always apply the same rules. Run it from a full checkout, not from a copy of `admin/` alone.
+
+**Analytics.** One row per view or tap: the minute, page, product, choice, referring host, source, campaign tags and device type. No IP address, user agent, cookie or visitor ID is stored. Addresses are held in memory for up to a minute to limit abuse. Consequences worth knowing:
+
+- Counts are views and taps, not people or sales.
+- Newer iPads identify as Macs, so they count as computers.
+- Clicks between our own pages have the source `internal` and are left out of "Where visitors come from".
+- "Message to Order" buttons count as order clicks even when they open the Instagram profile. Other links to that profile ("Reserve for pick-up", "Send a message") count as contact clicks.
+- Colours and options are cut at 80 characters.
+
+Limits, in `src/retention.js` and `src/collect.js`:
+
+- Rows are kept for 400 days, then deleted. This runs at start-up and once a day.
+- At most 1,000,000 rows are kept (about 700 MB). Past that, the oldest go first.
+- At most 30,000 rows are accepted per day (Manila time). After that, counting stops until the next day, and the dashboard says so.
+- Requests are limited per address and in total each minute. IPv6 addresses count per /64 network. Someone with many addresses can still use up a day's 30,000 rows, which loses that day's numbers but cannot fill the disk.
+
+## Server setup
+
+1. **Environment.** Copy `.env.example` to `/etc/mobilecart-admin.env` (`root:mobilecart-admin`, 0640). Leave `NODE_ENV` unset. The app will not start if `ADMIN_DEV_LOGIN` is set outside development.
+2. **Tools.** Node 24, `git`, `ssh`, `python3` and `cwebp` (apt package `webp`) must be on the service's `PATH`. Without `cwebp` everything but photo upload works, and the upload says what is missing.
+3. **Deploy key.** Create a key for the `mobilecart-admin` user (`ssh-keygen -t ed25519`), add the public half under GitHub repo > Settings > Deploy keys with **write access**, and set `GIT_SSH_KEY_PATH`. The clone's `origin` must be the SSH address (`git@github.com:...`). If `main` has branch protection, the key must be allowed to push.
+4. **GitHub's host key.** It is trusted on first use and saved in `known_hosts` beside the database. To pin it, create that file first from [GitHub's published keys](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints).
+5. **nginx.** Allow photo uploads with `client_max_body_size 16m;` for `/admin/`, and set `proxy_read_timeout 120s;` there. Send `/admin/` and `/api/` to `127.0.0.1:3100`, and make sure the existing rules for `.md`, `.py` and dotfiles do not catch them first (`location ^~`). These headers are required, or every visitor shares one rate limit:
+   ```
+   proxy_set_header X-Real-IP $remote_addr;
+   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   ```
+   `$remote_addr` must already be the visitor's address, not Cloudflare's. Do not log query strings for `/admin/`: Google's callback carries a one-time code.
+6. **Restart after code changes.** Saves pull new admin code into the clone, but the running app keeps the old code until its service restarts.
+7. **Write access.** The service writes to `REPO_DIR` and to the folder of `DB_PATH`: the database, `known_hosts`, and `uploads/`, where new photos wait for up to 7 days until their product is saved.
+8. **Back up** the SQLite file at `DB_PATH`. It is the only copy of the analytics, of who saved what, and of where hidden products were listed.
+
+## Google sign-in (required)
+
+1. In [Google Cloud](https://console.cloud.google.com/projectcreate) create a project with the store's account.
+2. Fill in the [consent screen](https://console.cloud.google.com/auth/overview).
+3. Create a [client](https://console.cloud.google.com/auth/clients) of type **Web application** with exactly these redirect URIs:
+   - `https://mobilecart.ph/admin/auth/callback`
+   - `https://mobilecart.ph/admin/connect/google/callback`
+4. Put the ID and secret in `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, and the allowed accounts in `ADMIN_EMAILS`.
+
+While the app's status is "Testing", each admin must also be added as a [test user](https://support.google.com/cloud/answer/15549945).
+
+## Google review import (optional, needs Google's approval)
+
+Checked against Google's documentation on 2026-12-28.
+
+1. **Ask for access.** The profile must be verified and active for 60+ days and have a website. Submit the [contact form](https://support.google.com/business/contact/api_default) and choose "Application for Basic API Access", using an email that is an owner or manager of the profile. You need the Cloud **project number**. [Requirements](https://developers.google.com/my-business/content/prereqs)
+2. **Check approval.** In the Cloud console's quotas page, 0 requests a minute means not approved and 300 means approved.
+3. **Enable** Google My Business API, My Business Account Management API and My Business Business Information API in the project.
+4. **Publish the OAuth app** ([Audience page](https://console.cloud.google.com/auth/audience)). While it is in "Testing", Google ends the connection [after 7 days](https://developers.google.com/identity/protocols/oauth2#expiration). An unverified published app shows a warning screen and is limited to 100 users in total.
+5. In the admin, open Reviews > Import, press **Connect Business Profile**, and sign in with the account that manages the store.
+6. Press **Look up the numbers**, put them in `GBP_ACCOUNT_ID` and `GBP_LOCATION_ID`, and restart.
+
+Used: [`GET mybusiness.googleapis.com/v4/accounts/{a}/locations/{l}/reviews`](https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list), scope `https://www.googleapis.com/auth/business.manage`. Google has a newer [Reviews API](https://developers.google.com/my-business/content/reviews-migration), but it is `v1alpha` and Google says not to use alpha features in production. No shutdown date is announced for v4. `mapGoogleReview` already reads the new rating format.
+
+## Facebook review import (optional, expected to end on 21 January 2027)
+
+**Prefer Reviews > Add by link.** Meta's [Recommendation reference](https://developers.facebook.com/docs/graph-api/reference/recommendation/) says reading reviews returns error 12 from Graph API v22.0 on. The import therefore uses v21.0, which Meta's [version table](https://developers.facebook.com/docs/graph-api/changelog/) lists as available until 2027-01-21. After that, calls move to v22.0 and fail. The admin explains this if it happens. Meta's [ratings page](https://developers.facebook.com/docs/graph-api/reference/page/ratings/) does not mention the change, so the documents disagree.
+
+To use it until then:
+
+1. Create an app at [developers.facebook.com/apps](https://developers.facebook.com/apps) and leave it in development mode. The person must have a role on the app and on the Page.
+2. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/) request `pages_show_list`, `pages_read_engagement` and `pages_read_user_content`.
+3. Exchange the user token for a [long-lived one](https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived), then read the Page token from `/{user-id}/accounts`. Page tokens made this way have no expiry date.
+4. Set `FB_PAGE_ID` (a number) and `FB_PAGE_TOKEN`, and restart.
+
+## Not confirmed
+
+None of the imports has run against the real services: that needs the owner's accounts.
+
+- How long Google takes to approve API access (one FAQ says up to 14 days).
+- That a development-mode Facebook app can read the Page's reviews without App Review.
+- That the Graph API accepts the token in an `Authorization: Bearer` header. It is sent that way to keep it out of URLs; Meta's pages only show `access_token=`.
+- The `(Translated by Google)` and `(Original)` markers in review text. When they appear, only the customer's own words are kept.
+- That a review keeps its ID between Google's v4 and newer API. Reviews with the same words are skipped either way.
+
+If a customer edits a review after it was imported, the site keeps the earlier words.
+
+## data/reviews.json
+
+Order in the file is the order on the site. `hidden: true` means do not show. `pages` is `["*"]` for every page with reviews, or a list of product folder names. `"about"` in that list stands for the About page, so no product may use that address. `source` is `google`, `facebook` or `link`. Reviews added by link also have `platform`, which is `google` or `facebook`. Facebook recommendations have `rating: null` and `recommends: true` or `false`. Surnames are cut to an initial, as the site already did.
+
+## Products
+
+`data/products.json` and its rules are described in `tools/site-build/README.md`. There is no price field, by owner decision.
+
+- **Text.** People see `&` and new lines; the file gets `&amp;` and `<br />`. Text that was not edited keeps its exact spelling, so a save changes only what was edited. `<b>` and the other tags the schema allows can be typed; anything else is refused.
+- **Hide** takes a product off every listing and remembers where it was, for "Show it again". The product page stays, and stays in the sitemap: the data has no "hidden" status.
+- **Delete** removes the page and the photos that no other page uses. It is refused while an extra tile or a hand-written page, such as the home page, links to the product. Reviews that were only on its page are hidden.
+- **Two people at once.** If someone else changed the product since the form was opened, nothing is saved yet. The form comes back with their other changes added, and shows both versions of every field you both changed. Saving over theirs needs a tick. A failed save can be reopened from its Saves page with everything that was typed, and the same check applies.
+- **Not in the form**, and kept as they are: a product's own delivery text, breadcrumb label, review settings and share image, and the tile overrides (name, alt text, image, hover image). `extra_tiles` can be reordered but not edited. Change these in the file.
+
+**Photos.** JPEG, PNG or WebP up to 15 MB, recognised by their bytes. The browser turns the photo upright and centres it on a transparent canvas of the right shape (1360 x 1360, box photos 1120 x 1352), so owners can choose any shape. The server refuses other shapes and writes both sizes with `cwebp`. A replaced photo keeps its file name, so browsers may show the old one for as long as nginx lets them cache images.

@@ -1,0 +1,4637 @@
+{
+  "version": 1,
+  "defaults": {
+    "delivery": [
+      "Cash, online transfer, or COD via our personal rider in Metro Manila. Provincial orders ship via LBC.",
+      "Installments via credit card, Billease or Skyro — credit card installment pricing differs, so send a message for a quote.",
+      "Prefer to pick it up? Reserve by message and collect at 2nd floor, White Plains West Building, 42 Katipunan Ave, White Plains, Quezon City 1110, Metro Manila, 9:30 AM–8:30 PM daily."
+    ],
+    "faq": [
+      {
+        "q": "Is the unit brand new?",
+        "a": "Yes. Every unit ships factory-sealed with 1-year Apple warranty."
+      },
+      {
+        "q": "Can I trade in my old device?",
+        "a": "Yes. Bring your old iPhone, iPad or MacBook; we assess it on the spot and deduct its value from your new device."
+      },
+      {
+        "q": "Will you help me set it up?",
+        "a": "Walk in and we&rsquo;ll help you transfer, sign in and check everything works before you leave."
+      }
+    ],
+    "reviews": {
+      "show": true,
+      "limit": 5
+    }
+  },
+  "products": [
+    {
+      "slug": "airpods-5",
+      "name": "AirPods 5",
+      "brand": "Apple",
+      "category": "accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [],
+      "default_colour": null,
+      "capacity_label": "Configuration",
+      "capacities": [
+        "AirPods 5",
+        "AirPods 5 with Wireless Charging Case"
+      ],
+      "gallery": [
+        {
+          "image": "airpods-5",
+          "alt": "AirPods 5 earbuds with their open charging case"
+        },
+        {
+          "image": "airpods-5-2",
+          "alt": "AirPods 5 earbuds, front and side view"
+        },
+        {
+          "image": "airpods-5-3",
+          "alt": "AirPods 5 inside the open charging case"
+        }
+      ],
+      "features": [
+        {
+          "icon": "shield-check",
+          "title": "Active Noise Cancellation",
+          "text": "Up to 1.5x more Active Noise Cancellation than AirPods 4 with ANC, plus Adaptive Audio, Transparency and Conversation Awareness. Both models include ANC."
+        },
+        {
+          "icon": "microchip",
+          "title": "H2 Chip",
+          "text": "H2 headphone chip with Personalized Spatial Audio, Adaptive EQ and Voice Isolation. Earbuds and case are rated IP57 for dust, sweat and water."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 22 Hours",
+          "text": "Up to 4 hours with ANC (5 hours with the Wireless Charging Case model) and up to 20 or 22 hours with the case. The wireless case charges on Apple Watch and Qi chargers."
+        }
+      ],
+      "heading": "AirPods<br />5",
+      "description": "Active Noise Cancellation in an open-ear design: AirPods 5 bring up to 1.5x more ANC than AirPods 4 with ANC, the H2 chip, Personalized Spatial Audio, IP57 dust, sweat and water resistance, and up to 22 hours of listening with the Wireless Charging Case.",
+      "box": {
+        "image": "airpods-5",
+        "items": [
+          "AirPods 5",
+          "Charging Case (USB-C) (with speaker on the Wireless Charging Case model)",
+          "Documentation"
+        ],
+        "note": "USB-C Charge Cable and power adapter are not included."
+      },
+      "specs": [
+        {
+          "term": "Models",
+          "detail": "AirPods 5; AirPods 5 with Wireless Charging Case"
+        },
+        {
+          "term": "Chip",
+          "detail": "Apple H2 headphone chip"
+        },
+        {
+          "term": "Noise control",
+          "detail": "Active Noise Cancellation, Adaptive Audio, Transparency, Conversation Awareness"
+        },
+        {
+          "term": "Audio",
+          "detail": "Personalized Spatial Audio with dynamic head tracking, Adaptive EQ, Voice Isolation"
+        },
+        {
+          "term": "Controls",
+          "detail": "Force sensor; force sensor with volume swipe on the Wireless Charging Case model"
+        },
+        {
+          "term": "Resistance",
+          "detail": "IP57 dust, sweat and water resistant (earbuds and case)"
+        },
+        {
+          "term": "Battery (earbuds)",
+          "detail": "Up to 4 hours with ANC, 6 hours with noise control off (Wireless Charging Case model: 5 and 7 hours)"
+        },
+        {
+          "term": "Battery (with case)",
+          "detail": "Up to 20 hours with ANC (Wireless Charging Case model: 22 hours)"
+        },
+        {
+          "term": "Charging case",
+          "detail": "USB-C; Wireless Charging Case adds Apple Watch charger and Qi charging and a Find My speaker"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "Bluetooth 5.3"
+        },
+        {
+          "term": "Weight",
+          "detail": "Each earbud 4.3 g; case 32.3 g (Wireless Charging Case 34.7 g)"
+        }
+      ],
+      "seo": {
+        "title": "AirPods 5, Brand New in Quezon City | MobileCart PH",
+        "description": "AirPods 5 with Active Noise Cancellation, H2 chip and IP57 rating. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-accessories",
+          "order": 30,
+          "alt": "AirPods 5 earbuds with their open charging case"
+        },
+        {
+          "listing": "accessories",
+          "order": 30,
+          "alt": "AirPods 5 earbuds with their open charging case"
+        }
+      ]
+    },
+    {
+      "slug": "airpods-max-2",
+      "name": "AirPods Max 2",
+      "brand": "Apple",
+      "category": "accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Midnight",
+          "hex": "#2b2f38",
+          "image": "airpods-max-2"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#e9e1d3",
+          "image": "airpods-max-2-color-starlight"
+        },
+        {
+          "name": "Blue",
+          "hex": "#9fb6c9",
+          "image": "airpods-max-2-color-blue"
+        },
+        {
+          "name": "Purple",
+          "hex": "#c7b9da",
+          "image": "airpods-max-2-color-purple"
+        },
+        {
+          "name": "Orange",
+          "hex": "#e9a77e",
+          "image": "airpods-max-2-color-orange"
+        },
+        {
+          "name": "Silver (RED)",
+          "hex": "#d6d7d9",
+          "image": "airpods-max-2-2"
+        }
+      ],
+      "default_colour": "Midnight",
+      "capacities": [],
+      "gallery": [
+        {
+          "image": "airpods-max-2",
+          "alt": "AirPods Max 2 in Midnight"
+        },
+        {
+          "image": "airpods-max-2-2",
+          "alt": "AirPods Max 2 in Silver (RED)"
+        },
+        {
+          "image": "airpods-max-2-3",
+          "alt": "AirPods Max 2 in the Smart Case"
+        }
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "H2 Chip",
+          "text": "An H2 chip in each ear cup brings up to 1.5x more Active Noise Cancellation than the previous generation, plus Adaptive Audio and Conversation Awareness."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 20 Hours",
+          "text": "Up to 20 hours of listening with ANC on one charge; 5 minutes of charging gives about 1.5 hours. Charges over USB-C."
+        },
+        {
+          "icon": "delivery",
+          "title": "Lossless via USB-C",
+          "text": "Lossless Audio and ultra-low latency audio over a wired USB-C connection. A USB-C Charge Cable and Smart Case are in the box."
+        }
+      ],
+      "heading": "AirPods Max<br />2",
+      "description": "Over-ear listening, remastered: AirPods Max 2 bring an H2 chip in each ear cup, up to 1.5x more Active Noise Cancellation than the previous generation, Lossless Audio over USB-C, and up to 20 hours of listening, in six colours including Silver (RED).",
+      "box": {
+        "image": "airpods-max-2",
+        "items": [
+          "AirPods Max 2",
+          "Smart Case",
+          "USB-C Charge Cable",
+          "Documentation"
+        ],
+        "note": "Power adapter is not included."
+      },
+      "specs": [
+        {
+          "term": "Chip",
+          "detail": "Apple H2 headphone chip (each ear cup)"
+        },
+        {
+          "term": "Drivers",
+          "detail": "Apple-designed dynamic driver; custom high dynamic range amplifier"
+        },
+        {
+          "term": "Noise control",
+          "detail": "Active Noise Cancellation, Adaptive Audio, Transparency, Conversation Awareness, Loud Sound Reduction"
+        },
+        {
+          "term": "Audio",
+          "detail": "Personalized Spatial Audio with dynamic head tracking, Adaptive EQ, Voice Isolation, Personalized Volume"
+        },
+        {
+          "term": "Wired audio",
+          "detail": "Lossless Audio and ultra-low latency audio via USB-C"
+        },
+        {
+          "term": "Microphones",
+          "detail": "Nine total: eight for ANC, three for voice pickup (two shared)"
+        },
+        {
+          "term": "Controls",
+          "detail": "Digital Crown and listening mode button"
+        },
+        {
+          "term": "Battery",
+          "detail": "Up to 20 hours with ANC; 5 minutes of charge gives about 1.5 hours"
+        },
+        {
+          "term": "Charging",
+          "detail": "USB-C"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "Bluetooth 5.3"
+        },
+        {
+          "term": "Weight",
+          "detail": "386.2 g with cushions; Smart Case 134.5 g"
+        }
+      ],
+      "seo": {
+        "title": "AirPods Max 2, Brand New in Quezon City | MobileCart PH",
+        "description": "AirPods Max 2 in six colours, with H2 chips and up to 20 hours of listening. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-accessories",
+          "order": 10
+        },
+        {
+          "listing": "accessories",
+          "order": 10
+        }
+      ]
+    },
+    {
+      "slug": "airpods-pro-3",
+      "name": "AirPods Pro 3",
+      "brand": "Apple",
+      "category": "accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [],
+      "default_colour": null,
+      "capacities": [],
+      "gallery": [
+        {
+          "image": "airpods-pro-3",
+          "alt": "AirPods Pro 3 earbuds with their open charging case"
+        },
+        {
+          "image": "airpods-pro-3-2",
+          "alt": "AirPods Pro 3 earbuds, front and side view"
+        },
+        {
+          "image": "airpods-pro-3-3",
+          "alt": "AirPods Pro 3 earbuds above the open charging case"
+        }
+      ],
+      "features": [
+        {
+          "icon": "shield-check",
+          "title": "Active Noise Cancellation",
+          "text": "Apple calls it the world&#x27;s best in-ear ANC: up to 2x more noise removed than AirPods Pro 2. IP57 rating for dust, sweat and water on earbuds and case."
+        },
+        {
+          "icon": "clock",
+          "title": "Heart Rate Sensing",
+          "text": "Built-in heart rate sensor tracks heart rate and calories burned during workouts, with up to 6.5 hours of listening while sensing."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 8 Hours",
+          "text": "Up to 8 hours of listening with ANC on one charge and up to 24 hours with the MagSafe Charging Case (USB-C), which has a speaker and lanyard loop."
+        }
+      ],
+      "heading": "AirPods Pro<br />3",
+      "description": "Quieter, longer, healthier listening: AirPods Pro 3 remove up to 2x more noise than AirPods Pro 2, add heart rate sensing during workouts, carry an IP57 rating, and give up to 8 hours of listening with ANC, or 24 hours with the MagSafe Charging Case.",
+      "box": {
+        "image": "airpods-pro-3",
+        "items": [
+          "AirPods Pro 3",
+          "MagSafe Charging Case (USB-C) with speaker and lanyard loop",
+          "Silicone ear tips (five sizes: XXS, XS, S, M, L)",
+          "Documentation"
+        ],
+        "note": "USB-C Charge Cable and power adapter are not included."
+      },
+      "specs": [
+        {
+          "term": "Chip",
+          "detail": "Apple H2 headphone chip; second-generation Ultra Wideband chip in the case"
+        },
+        {
+          "term": "Noise control",
+          "detail": "Active Noise Cancellation, Adaptive Audio, Transparency, Conversation Awareness, Loud Sound Reduction"
+        },
+        {
+          "term": "Audio",
+          "detail": "Personalized Spatial Audio with dynamic head tracking, Adaptive EQ, Voice Isolation, Personalized Volume"
+        },
+        {
+          "term": "Health",
+          "detail": "Heart rate sensor for workouts; Hearing Test and Hearing Aid features (listed as supported in the Philippines)"
+        },
+        {
+          "term": "Controls",
+          "detail": "Touch control with swipe to adjust volume"
+        },
+        {
+          "term": "Resistance",
+          "detail": "IP57 dust, sweat and water resistant (earbuds and case)"
+        },
+        {
+          "term": "Battery (earbuds)",
+          "detail": "Up to 8 hours with ANC; up to 6.5 hours with heart rate sensing"
+        },
+        {
+          "term": "Battery (with case)",
+          "detail": "Up to 24 hours with ANC"
+        },
+        {
+          "term": "Charging case",
+          "detail": "MagSafe, Apple Watch charger, Qi or USB-C; speaker for Find My; lanyard loop"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "Bluetooth 5.3"
+        },
+        {
+          "term": "Weight",
+          "detail": "Each earbud 5.55 g; case 43.99 g"
+        }
+      ],
+      "seo": {
+        "title": "AirPods Pro 3, Brand New in Quezon City | MobileCart PH",
+        "description": "AirPods Pro 3 with heart rate sensing, IP57 rating and up to 8 hours with ANC. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-accessories",
+          "order": 20,
+          "alt": "AirPods Pro 3 earbuds with their open charging case"
+        },
+        {
+          "listing": "accessories",
+          "order": 20,
+          "alt": "AirPods Pro 3 earbuds with their open charging case"
+        }
+      ]
+    },
+    {
+      "slug": "apple-watch-series-12",
+      "name": "Apple Watch Series 12",
+      "brand": "Apple",
+      "category": "accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Dark Bronze Aluminum",
+          "hex": "#59473b",
+          "image": "apple-watch-series-12-color-dark-bronze-aluminum"
+        },
+        {
+          "name": "Light Gold Aluminum",
+          "hex": "#c9b8a3",
+          "image": "apple-watch-series-12-color-light-gold-aluminum"
+        },
+        {
+          "name": "Black Aluminum",
+          "hex": "#43403e",
+          "image": "apple-watch-series-12-color-black-aluminum"
+        },
+        {
+          "name": "Space Gray Aluminum",
+          "hex": "#7d7b7a",
+          "image": "apple-watch-series-12-color-space-gray-aluminum"
+        },
+        {
+          "name": "Radiant Gold Titanium",
+          "hex": "#c9b48a",
+          "image": "apple-watch-series-12-color-radiant-gold-titanium"
+        },
+        {
+          "name": "Natural Titanium",
+          "hex": "#cfc8c0",
+          "image": "apple-watch-series-12-color-natural-titanium"
+        },
+        {
+          "name": "Pearl White Ceramic",
+          "hex": "#eeeae6",
+          "image": "apple-watch-series-12-color-pearl-white-ceramic"
+        },
+        {
+          "name": "Night Blue Ceramic",
+          "hex": "#2c3448",
+          "image": "apple-watch-series-12-color-night-blue-ceramic"
+        }
+      ],
+      "default_colour": "Dark Bronze Aluminum",
+      "capacity_label": "Case size",
+      "capacities": [
+        "42mm",
+        "46mm"
+      ],
+      "gallery": [
+        {
+          "image": "apple-watch-series-12",
+          "alt": "Apple Watch Series 12 with an olive band"
+        },
+        {
+          "image": "apple-watch-series-12-2",
+          "alt": "Three Apple Watch Series 12 models with different bands"
+        },
+        {
+          "image": "apple-watch-series-12-3",
+          "alt": "Apple Watch Series 12 with a cream sport band"
+        },
+        {
+          "image": "apple-watch-series-12-4",
+          "alt": "Apple Watch Series 12 with a metal mesh band"
+        }
+      ],
+      "features": [
+        {
+          "icon": "shield-check",
+          "title": "Health Sensing System",
+          "text": "New optical and electrical heart sensors record background heart rate every five seconds and power a daily readiness score, HRV readings, ECG and blood oxygen."
+        },
+        {
+          "icon": "microchip",
+          "title": "S11 Chip",
+          "text": "64-bit dual-core S11 chip with a 4-core Neural Engine and 64GB of storage. Runs Siri powered by Apple Intelligence on watchOS 27."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 24 Hours",
+          "text": "Up to 24 hours of normal use and up to 38 hours in Low Power Mode. Fast charge to 80% in about 30 minutes."
+        }
+      ],
+      "heading": "Apple Watch<br />Series 12",
+      "description": "Health, sensed closer: the new Health Sensing System with heart rate readings every five seconds and a daily readiness score, the S11 chip, an Always-On Retina display up to 2,000 nits, Ceramic Shield 2 on aluminum cases, and up to 24 hours of battery life, in aluminum, titanium or ceramic.",
+      "box": {
+        "image": "apple-watch-series-12",
+        "items": [
+          "Apple Watch Series 12",
+          "Band",
+          "Apple Watch Magnetic Fast Charger to USB-C Cable (1 m)"
+        ],
+        "note": "Power adapter is not included."
+      },
+      "specs": [
+        {
+          "term": "Case sizes",
+          "detail": "42mm or 46mm (ceramic cases measure 43mm and 47mm tall)"
+        },
+        {
+          "term": "Finishes",
+          "detail": "Aluminum: Dark Bronze, Light Gold, Black, Space Gray. Titanium: Radiant Gold, Natural. Ceramic: Pearl White, Night Blue"
+        },
+        {
+          "term": "Weight",
+          "detail": "42mm: 31.5-42.8 g. 46mm: 38.6-52.9 g (depends on material and model)"
+        },
+        {
+          "term": "Display",
+          "detail": "Always-On Retina with wide-angle OLED and LTPO3, 326 ppi, 2,000 nits peak, 1 nit minimum; 42mm 374 x 446, 46mm 416 x 496"
+        },
+        {
+          "term": "Front cover",
+          "detail": "Ceramic Shield 2 on aluminum cases; sapphire crystal on titanium and ceramic cases"
+        },
+        {
+          "term": "Chip",
+          "detail": "S11 with 64-bit dual-core processor, 4-core Neural Engine, 64GB storage"
+        },
+        {
+          "term": "Sensors",
+          "detail": "Health Sensing System: second-generation electrical heart sensor, always-on optical heart sensor, blood oxygen and temperature sensors; depth gauge to 6 m, water temperature sensor, always-on altimeter, compass"
+        },
+        {
+          "term": "Health",
+          "detail": "Readiness app, Vitals, ECG, Blood Oxygen, irregular rhythm notifications, sleep score, sleep apnea notifications, hypertension notifications"
+        },
+        {
+          "term": "Battery",
+          "detail": "Up to 24 hours normal use; up to 38 hours Low Power Mode; up to 10 hours workout tracking; 0-80% in about 30 minutes"
+        },
+        {
+          "term": "Water and dust",
+          "detail": "Water resistant 50 m (ISO 22810:2010); IP6X dust resistant"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "GPS and GPS + Cellular models (LTE with RedCap); Wi-Fi 4 (802.11n), Bluetooth 5.3, precision L1 GPS, second-generation Ultra Wideband"
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Fall Detection, Crash Detection, Check In"
+        },
+        {
+          "term": "Compatibility",
+          "detail": "iPhone 11 or later (including iPhone SE 2nd generation or later) with iOS 27 or later"
+        }
+      ],
+      "seo": {
+        "title": "Apple Watch Series 12, Brand New | MobileCart PH",
+        "description": "Apple Watch Series 12 in 42mm or 46mm, with S11 chip and up to 24 hours of battery. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-accessories",
+          "order": 50,
+          "image": "apple-watch-series-12",
+          "alt": "Apple Watch Series 12 with an olive band"
+        },
+        {
+          "listing": "accessories",
+          "order": 50,
+          "image": "apple-watch-series-12",
+          "alt": "Apple Watch Series 12 with an olive band"
+        }
+      ]
+    },
+    {
+      "slug": "apple-watch-ultra-4",
+      "name": "Apple Watch Ultra 4",
+      "brand": "Apple",
+      "category": "accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Natural Titanium",
+          "hex": "#d9d0c5",
+          "image": "apple-watch-ultra-4-2"
+        },
+        {
+          "name": "Black Titanium",
+          "hex": "#363533",
+          "image": "apple-watch-ultra-4"
+        }
+      ],
+      "default_colour": "Black Titanium",
+      "capacity_label": "Case size",
+      "capacities": [
+        "49mm"
+      ],
+      "gallery": [
+        {
+          "image": "apple-watch-ultra-4",
+          "alt": "Apple Watch Ultra 4 in Black Titanium"
+        },
+        {
+          "image": "apple-watch-ultra-4-2",
+          "alt": "Apple Watch Ultra 4 in Natural Titanium"
+        },
+        {
+          "image": "apple-watch-ultra-4-3",
+          "alt": "Two Apple Watch Ultra 4 models side by side"
+        }
+      ],
+      "features": [
+        {
+          "icon": "battery-charging",
+          "title": "Up to 50 Hours",
+          "text": "Up to 50 hours of normal use, 84 hours in Low Power Mode and 45 hours of Max Extended Workout tracking. 15 minutes of charging gives up to 18 hours of use."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Built for Extremes",
+          "text": "Grade 5 titanium case with a flat sapphire front crystal. Water resistant to 100 m, certified to EN13319 for recreational dives to 40 m, and tested to MIL-STD 810H."
+        },
+        {
+          "icon": "microchip",
+          "title": "S11 and Health Sensing",
+          "text": "The S11 chip and the new Health Sensing System take background heart rate readings every five seconds (60x more often than Ultra 3) and power a daily readiness score."
+        }
+      ],
+      "heading": "Apple Watch<br />Ultra 4",
+      "description": "Built for the long haul: a 49mm grade 5 titanium case, a 3,000-nit Always-On Retina display under sapphire crystal, the S11 chip with the new Health Sensing System, precision dual-frequency GPS, 100 m water resistance, and up to 50 hours of battery life, or 84 hours in Low Power Mode.",
+      "box": {
+        "image": "apple-watch-ultra-4",
+        "items": [
+          "Apple Watch Ultra 4",
+          "Band",
+          "Apple Watch Magnetic Fast Charger to USB-C Cable (1 m)"
+        ],
+        "note": "Power adapter is not included."
+      },
+      "specs": [
+        {
+          "term": "Case",
+          "detail": "49mm Grade 5 titanium; Natural or Black"
+        },
+        {
+          "term": "Size and weight",
+          "detail": "49 x 44 x 12 mm; 63.0 g (Natural), 63.1 g (Black); fits 130-210 mm wrists"
+        },
+        {
+          "term": "Display",
+          "detail": "Always-On Retina with wide-angle OLED and LTPO3, 422 x 514 at 326 ppi, 3,000 nits peak, 1 nit minimum; flat sapphire crystal"
+        },
+        {
+          "term": "Chip",
+          "detail": "S11 with 64-bit dual-core processor, 4-core Neural Engine, 64GB storage"
+        },
+        {
+          "term": "Sensors",
+          "detail": "Health Sensing System (second-generation electrical heart sensor, always-on optical heart sensor, blood oxygen, temperature); depth gauge, water temperature sensor, always-on altimeter, compass"
+        },
+        {
+          "term": "Battery",
+          "detail": "Up to 50 hours normal use; up to 84 hours Low Power Mode; up to 18 hours workout, 25 hours Extended Workout, 45 hours Max Extended Workout; 0-80% in about 45 minutes"
+        },
+        {
+          "term": "Durability",
+          "detail": "Water resistant 100 m (ISO 22810:2010); EN13319 recreational scuba to 40 m; IP6X dust resistant; tested to MIL-STD 810H"
+        },
+        {
+          "term": "Controls",
+          "detail": "Customizable Action button, Digital Crown with haptic feedback, side button"
+        },
+        {
+          "term": "Audio",
+          "detail": "Three-microphone array, dual speakers, siren"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "Cellular (LTE with RedCap), precision dual-frequency GPS, Wi-Fi 4 (802.11n), Bluetooth 5.3, second-generation Ultra Wideband"
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, siren, Fall Detection, Crash Detection, Backtrack, Check In"
+        },
+        {
+          "term": "Compatibility",
+          "detail": "iPhone 11 or later (including iPhone SE 2nd generation or later) with iOS 27 or later"
+        }
+      ],
+      "seo": {
+        "title": "Apple Watch Ultra 4, Brand New | MobileCart PH",
+        "description": "Apple Watch Ultra 4 with 49mm titanium case and up to 50 hours of battery. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-accessories",
+          "order": 40
+        },
+        {
+          "listing": "accessories",
+          "order": 40
+        }
+      ]
+    },
+    {
+      "slug": "ipad-11th-gen-a16",
+      "name": "iPad 11th Gen (A16)",
+      "brand": "Apple",
+      "category": "ipad",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "ipad-a16-wi-fi-color-silver"
+        },
+        {
+          "name": "Blue",
+          "hex": "#6882a3",
+          "image": "ipad-a16-wi-fi"
+        },
+        {
+          "name": "Pink",
+          "hex": "#de6777",
+          "image": "ipad-a16-wi-fi-color-pink"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#f2dd6e",
+          "image": "ipad-a16-wi-fi-color-yellow"
+        }
+      ],
+      "default_colour": "Blue",
+      "capacities": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A16 Chip",
+          "text": "5-core CPU, 4-core GPU and 16-core Neural Engine. Smooth for school, streaming and everyday apps."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Apple Pencil (USB-C)",
+          "text": "Supports Apple Pencil (USB-C) and Apple Pencil (1st generation); pair and charge the 1st-generation Pencil with the USB-C to Apple Pencil Adapter."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "10-Hour Battery",
+          "text": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 28.93-watt-hour battery."
+        }
+      ],
+      "heading": "iPad 11th Gen<br />(A16)",
+      "description": "Lovable, drawable, magical: the A16 chip, an 11-inch Liquid Retina display, 12MP front and back cameras with Center Stage, Touch ID, and up to 10 hours of battery &mdash; with Apple Pencil and Magic Keyboard Folio support.",
+      "box": {
+        "image": "ipad-11th-gen-a16",
+        "items": [
+          "iPad",
+          "USB-C Charge Cable (1 m)",
+          "20W USB-C Power Adapter"
+        ],
+        "note": "Apple Pencil and Magic Keyboard Folio are not included."
+      },
+      "specs": [
+        {
+          "term": "A16 Chip",
+          "detail": "5-core CPU, 4-core GPU and 16-core Neural Engine. Smooth for school, streaming and everyday apps."
+        },
+        {
+          "term": "11-inch Liquid Retina",
+          "detail": "2360×1640 at 264 ppi, 500 nits, True Tone. Supports Apple Pencil (USB-C) and Apple Pencil (1st generation)."
+        },
+        {
+          "term": "12MP Wide Camera",
+          "detail": "ƒ/1.8, Smart HDR 4, 4K video at up to 60 fps, 1080p slo-mo at 240 fps."
+        },
+        {
+          "term": "12MP Center Stage Front Camera",
+          "detail": "Landscape-oriented for video calls, auto-framing with Center Stage, 1080p HD video."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 28.93-watt-hour battery."
+        },
+        {
+          "term": "Touch ID",
+          "detail": "In the top button for unlocking, Apple Pay and app sign-in."
+        },
+        {
+          "term": "Landscape Stereo Speakers",
+          "detail": "Two speakers plus dual microphones."
+        },
+        {
+          "term": "USB-C",
+          "detail": "Charging, DisplayPort and USB 2 (up to 480Mb/s). Supports one external display up to 4K at 60Hz."
+        },
+        {
+          "term": "Wi-Fi 6 + Bluetooth 5.3",
+          "detail": "Wi-Fi 6 with 2×2 MIMO; Wi-Fi + Cellular models add 5G with eSIM."
+        },
+        {
+          "term": "Magic Keyboard Folio",
+          "detail": "Smart Connector for Apple&#x27;s keyboard (sold separately)."
+        },
+        {
+          "term": "Thin and Light",
+          "detail": "7mm thin, 477g, 100% recycled aluminium enclosure."
+        },
+        {
+          "term": "iPadOS",
+          "detail": "Freeform, Stage Manager-free multitasking with Split View, and the full iPad app library."
+        }
+      ],
+      "seo": {
+        "title": "iPad 11th Gen (A16), Brand New | MobileCart PH",
+        "description": "iPad 11th Gen (A16) with 11-inch display and Touch ID, 128GB to 512GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-ipad",
+          "order": 40,
+          "name": "iPad A16 Wi-Fi",
+          "alt": "iPad A16 Wi-Fi in Blue"
+        },
+        {
+          "listing": "ipad",
+          "order": 30,
+          "name": "iPad A16 Wi-Fi",
+          "alt": "iPad A16 Wi-Fi in Blue",
+          "gap_before": true
+        }
+      ]
+    },
+    {
+      "slug": "ipad-air-11-m4",
+      "name": "iPad Air 11\" (M4)",
+      "brand": "Apple",
+      "category": "ipad",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Blue",
+          "hex": "#dae7e8",
+          "image": "ipad-air-11-inch-m4-color-blue"
+        },
+        {
+          "name": "Purple",
+          "hex": "#e3dee9",
+          "image": "ipad-air-11-inch-m4-color-purple"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f0e6d8",
+          "image": "ipad-air-11-inch-m4"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#7d7d80",
+          "image": "ipad-air-11-inch-m4-color-space-gray"
+        }
+      ],
+      "default_colour": "Starlight",
+      "capacities": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M4 Chip",
+          "text": "8-core CPU, 9-core GPU with hardware ray tracing, 16-core Neural Engine and 12GB unified memory. Mac-class performance with Apple Intelligence built in."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Apple Pencil Pro",
+          "text": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "icon": "mobile",
+          "title": "Wi-Fi 7",
+          "text": "Wi-Fi 7 with 2×2 MIMO, Bluetooth 6 and Thread; Wi-Fi + Cellular models add 5G with eSIM."
+        }
+      ],
+      "heading": "iPad Air 11&quot;<br />(M4)",
+      "description": "Whoosh: the M4 chip with 12GB unified memory, an 11-inch Liquid Retina display, Apple Pencil Pro and Magic Keyboard support, Wi-Fi 7, a landscape 12MP Center Stage camera and up to 10 hours of battery.",
+      "box": {
+        "image": "ipad-air-11-m4",
+        "items": [
+          "iPad Air",
+          "USB-C Charge Cable (1 m)",
+          "20W USB-C Power Adapter"
+        ],
+        "note": "Apple Pencil and Magic Keyboard are not included."
+      },
+      "specs": [
+        {
+          "term": "M4 Chip",
+          "detail": "8-core CPU, 9-core GPU with hardware ray tracing, 16-core Neural Engine and 12GB unified memory. Mac-class performance with Apple Intelligence built in."
+        },
+        {
+          "term": "11-inch Liquid Retina",
+          "detail": "2360×1640 at 264 ppi, 500 nits, P3 wide color, True Tone, fully laminated with anti-reflective coating."
+        },
+        {
+          "term": "Apple Pencil Pro",
+          "detail": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "term": "Magic Keyboard",
+          "detail": "Smart Connector for Magic Keyboard for iPad Air (sold separately)."
+        },
+        {
+          "term": "12MP Wide Camera",
+          "detail": "ƒ/1.8, Smart HDR 4, 4K video at up to 60 fps, 1080p slo-mo at 240 fps."
+        },
+        {
+          "term": "12MP Center Stage Front Camera",
+          "detail": "Landscape-oriented for video calls, auto-framing, 1080p HD video."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 28.93-watt-hour battery."
+        },
+        {
+          "term": "Touch ID",
+          "detail": "In the top button for unlocking, Apple Pay and app sign-in."
+        },
+        {
+          "term": "Landscape Stereo Speakers",
+          "detail": "Two speakers with Spatial Audio playback, plus dual microphones."
+        },
+        {
+          "term": "USB-C with USB 3",
+          "detail": "Up to 10Gb/s transfer and DisplayPort. Supports one external display up to 6K at 60Hz."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Wi-Fi 7 with 2×2 MIMO, Bluetooth 6 and Thread; Wi-Fi + Cellular models add 5G with eSIM."
+        },
+        {
+          "term": "Thin and Light",
+          "detail": "6.1mm thin, 464g, 100% recycled aluminium enclosure."
+        }
+      ],
+      "seo": {
+        "title": "iPad Air 11\" (M4), Brand New in Quezon City | MobileCart PH",
+        "description": "iPad Air 11\" (M4) with Apple Pencil Pro support and Wi-Fi 7, 128GB to 1TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    },
+    {
+      "slug": "ipad-air-13-m4",
+      "name": "iPad Air 13\" (M4)",
+      "brand": "Apple",
+      "category": "ipad",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Blue",
+          "hex": "#dae7e8",
+          "image": "ipad-air-13-inch-m4-color-blue"
+        },
+        {
+          "name": "Purple",
+          "hex": "#e3dee9",
+          "image": "ipad-air-13-inch-m4-color-purple"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f0e6d8",
+          "image": "ipad-air-13-inch-m4"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#7d7d80",
+          "image": "ipad-air-13-inch-m4-color-space-gray"
+        }
+      ],
+      "default_colour": "Starlight",
+      "capacities": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M4 Chip",
+          "text": "8-core CPU, 9-core GPU with hardware ray tracing, 16-core Neural Engine and 12GB unified memory. Mac-class performance with Apple Intelligence built in."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Apple Pencil Pro",
+          "text": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "icon": "mobile",
+          "title": "Wi-Fi 7",
+          "text": "Wi-Fi 7 with 2×2 MIMO, Bluetooth 6 and Thread; Wi-Fi + Cellular models add 5G with eSIM."
+        }
+      ],
+      "heading": "iPad Air 13&quot;<br />(M4)",
+      "description": "Whoosh: the M4 chip with 12GB unified memory, a 13-inch Liquid Retina display, Apple Pencil Pro and Magic Keyboard support, Wi-Fi 7, a landscape 12MP Center Stage camera and up to 10 hours of battery.",
+      "box": {
+        "image": "ipad-air-13-m4",
+        "items": [
+          "iPad Air",
+          "USB-C Charge Cable (1 m)",
+          "20W USB-C Power Adapter"
+        ],
+        "note": "Apple Pencil and Magic Keyboard are not included."
+      },
+      "specs": [
+        {
+          "term": "M4 Chip",
+          "detail": "8-core CPU, 9-core GPU with hardware ray tracing, 16-core Neural Engine and 12GB unified memory. Mac-class performance with Apple Intelligence built in."
+        },
+        {
+          "term": "13-inch Liquid Retina",
+          "detail": "2732×2048 at 264 ppi, 600 nits, P3 wide color, True Tone, fully laminated with anti-reflective coating."
+        },
+        {
+          "term": "Apple Pencil Pro",
+          "detail": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "term": "Magic Keyboard",
+          "detail": "Smart Connector for Magic Keyboard for iPad Air (sold separately)."
+        },
+        {
+          "term": "12MP Wide Camera",
+          "detail": "ƒ/1.8, Smart HDR 4, 4K video at up to 60 fps, 1080p slo-mo at 240 fps."
+        },
+        {
+          "term": "12MP Center Stage Front Camera",
+          "detail": "Landscape-oriented for video calls, auto-framing, 1080p HD video."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 36.59-watt-hour battery."
+        },
+        {
+          "term": "Touch ID",
+          "detail": "In the top button for unlocking, Apple Pay and app sign-in."
+        },
+        {
+          "term": "Landscape Stereo Speakers",
+          "detail": "Two speakers with Spatial Audio playback, plus dual microphones."
+        },
+        {
+          "term": "USB-C with USB 3",
+          "detail": "Up to 10Gb/s transfer and DisplayPort. Supports one external display up to 6K at 60Hz."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Wi-Fi 7 with 2×2 MIMO, Bluetooth 6 and Thread; Wi-Fi + Cellular models add 5G with eSIM."
+        },
+        {
+          "term": "Thin and Light",
+          "detail": "6.1mm thin, 616g, 100% recycled aluminium enclosure."
+        }
+      ],
+      "seo": {
+        "title": "iPad Air 13\" (M4), Brand New in Quezon City | MobileCart PH",
+        "description": "iPad Air 13\" (M4) with 13-inch Liquid Retina display, 12GB memory, 128GB to 1TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-ipad",
+          "order": 10,
+          "name": "iPad Air 13-inch M4",
+          "alt": "iPad Air 13-inch M4 in Starlight"
+        },
+        {
+          "listing": "ipad",
+          "order": 10,
+          "name": "iPad Air 13-inch M4",
+          "alt": "iPad Air 13-inch M4 in Starlight"
+        }
+      ]
+    },
+    {
+      "slug": "ipad-mini-7",
+      "name": "iPad mini 7 (A17 Pro)",
+      "brand": "Apple",
+      "category": "ipad",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Gray",
+          "hex": "#7d7d80",
+          "image": null
+        },
+        {
+          "name": "Blue",
+          "hex": "#4a7ab5",
+          "image": null
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f0e6d8",
+          "image": null
+        },
+        {
+          "name": "Purple",
+          "hex": "#b9a7d6",
+          "image": null
+        }
+      ],
+      "default_colour": "Space Gray",
+      "capacities": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A17 Pro Chip",
+          "text": "6-core CPU, 5-core GPU and 16-core Neural Engine. Built for Apple Intelligence and console-class games."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Apple Pencil Pro",
+          "text": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "10-Hour Battery",
+          "text": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 19.3-watt-hour battery."
+        }
+      ],
+      "heading": "iPad mini 7 (A17<br />Pro)",
+      "description": "Single-handedly awesome: the A17 Pro chip with Apple Intelligence, an 8.3-inch Liquid Retina display, Apple Pencil Pro support, 12MP cameras, Touch ID and up to 10 hours of battery &mdash; all in a 293g tablet.",
+      "box": {
+        "image": null,
+        "items": [
+          "iPad mini",
+          "USB-C Charge Cable (1 m)",
+          "20W USB-C Power Adapter"
+        ],
+        "note": "Apple Pencil is not included."
+      },
+      "specs": [
+        {
+          "term": "A17 Pro Chip",
+          "detail": "6-core CPU, 5-core GPU and 16-core Neural Engine. Built for Apple Intelligence and console-class games."
+        },
+        {
+          "term": "8.3-inch Liquid Retina",
+          "detail": "2266×1488 at 326 ppi, 500 nits, P3 wide Color, True Tone, fully laminated with anti-reflective coating."
+        },
+        {
+          "term": "Apple Pencil Pro",
+          "detail": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "term": "12MP Wide Camera",
+          "detail": "ƒ/1.8 with True Tone flash, Smart HDR 4, 4K video at up to 60 fps, 1080p slo-mo at 240 fps."
+        },
+        {
+          "term": "12MP Center Stage Front Camera",
+          "detail": "Auto-framing for FaceTime and video calls, 1080p HD video."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 19.3-watt-hour battery."
+        },
+        {
+          "term": "Touch ID",
+          "detail": "In the top button for unlocking, Apple Pay and app sign-in."
+        },
+        {
+          "term": "Landscape Stereo Speakers",
+          "detail": "Two speakers with Spatial Audio playback, plus dual microphones."
+        },
+        {
+          "term": "USB-C with USB 3",
+          "detail": "Up to 10Gb/s transfer and DisplayPort. Supports one external display up to 4K at 60Hz."
+        },
+        {
+          "term": "Wi-Fi 6E + Bluetooth 5.3",
+          "detail": "Wi-Fi 6E with 2×2 MIMO; Wi-Fi + Cellular models add 5G with eSIM."
+        },
+        {
+          "term": "Pocketable",
+          "detail": "6.3mm thin, 293g, 100% recycled aluminium enclosure."
+        },
+        {
+          "term": "iPadOS",
+          "detail": "Apple Intelligence, Freeform, Split View and the full iPad app library."
+        }
+      ],
+      "seo": {
+        "title": "iPad mini 7 (A17 Pro), Brand New | MobileCart PH",
+        "description": "iPad mini 7 (A17 Pro) with 8.3-inch display and Touch ID, 128GB to 512GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    },
+    {
+      "slug": "ipad-pro-11-m5",
+      "name": "iPad Pro 11\" (M5)",
+      "brand": "Apple",
+      "category": "ipad",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2b2b2e",
+          "image": "ipad-pro-11-inch-wi-fi-m5"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "ipad-pro-11-inch-wi-fi-m5-color-silver"
+        }
+      ],
+      "default_colour": "Space Black",
+      "capacities": [
+        "256GB &middot; 12GB",
+        "512GB &middot; 12GB",
+        "1TB &middot; 16GB",
+        "2TB &middot; 16GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M5 Chip",
+          "text": "9-core CPU with 12GB unified memory (256GB and 512GB), or 10-core CPU with 16GB (1TB and 2TB). 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine, 153GB/s memory bandwidth."
+        },
+        {
+          "icon": "ruler",
+          "title": "Ultra Retina XDR",
+          "text": "Tandem OLED, 2420×1668 at 264 ppi, ProMotion 10&ndash;120Hz, 1000 nits SDR and full-screen HDR, 1600 nits peak HDR, 2,000,000:1 contrast, P3 wide color, True Tone. Nano-texture glass option on 1TB and 2TB."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Thunderbolt / USB 4",
+          "text": "Up to 40Gb/s transfer and DisplayPort. Supports one external display up to 6K at 60Hz or 5K at 120Hz."
+        }
+      ],
+      "heading": "iPad Pro 11&quot;<br />(M5)",
+      "description": "Mmmmm, power: the M5 chip, an 11-inch Ultra Retina XDR tandem OLED display with ProMotion up to 120Hz, Face ID, Thunderbolt / USB 4, Apple Pencil Pro support and Wi-Fi 7 &mdash; in a 5.3mm-thin body.",
+      "box": {
+        "image": "ipad-pro-11-m5",
+        "items": [
+          "iPad Pro",
+          "USB-C Charge Cable (1 m)",
+          "20W USB-C Power Adapter"
+        ],
+        "note": "Apple Pencil Pro and Magic Keyboard are not included."
+      },
+      "specs": [
+        {
+          "term": "M5 Chip",
+          "detail": "9-core CPU with 12GB unified memory (256GB and 512GB), or 10-core CPU with 16GB (1TB and 2TB). 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine, 153GB/s memory bandwidth."
+        },
+        {
+          "term": "11-inch Ultra Retina XDR",
+          "detail": "Tandem OLED, 2420×1668 at 264 ppi, ProMotion 10&ndash;120Hz, 1000 nits SDR and full-screen HDR, 1600 nits peak HDR, 2,000,000:1 contrast, P3 wide color, True Tone. Nano-texture glass option on 1TB and 2TB."
+        },
+        {
+          "term": "Apple Pencil Pro",
+          "detail": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "term": "Magic Keyboard",
+          "detail": "Smart Connector for Magic Keyboard for iPad Pro (sold separately)."
+        },
+        {
+          "term": "12MP Wide Camera + LiDAR",
+          "detail": "ƒ/1.8 with adaptive True Tone flash, 4K video at up to 60 fps, ProRes recording, LiDAR Scanner for AR and depth."
+        },
+        {
+          "term": "12MP TrueDepth Front Camera",
+          "detail": "Landscape-oriented with Center Stage, Portrait mode and Face ID."
+        },
+        {
+          "term": "All-Day Battery + Fast Charge",
+          "detail": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 31.29-watt-hour battery. Up to 50% in around 30 minutes with a 60W or higher adapter (sold separately)."
+        },
+        {
+          "term": "Face ID",
+          "detail": "Secure unlock, Apple Pay and app sign-in from the TrueDepth camera."
+        },
+        {
+          "term": "Four-Speaker Audio",
+          "detail": "Four speakers with Spatial Audio, plus a studio-quality four-mic array."
+        },
+        {
+          "term": "Thunderbolt / USB 4",
+          "detail": "Up to 40Gb/s transfer and DisplayPort. Supports one external display up to 6K at 60Hz or 5K at 120Hz."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Apple N1 chip with Wi-Fi 7, Bluetooth 6 and Thread; Wi-Fi + Cellular models add the Apple C1X modem with 5G and eSIM."
+        },
+        {
+          "term": "Thinnest iPad Pro",
+          "detail": "5.3mm thin, 444g, 100% recycled aluminium enclosure."
+        },
+        {
+          "term": "iPadOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with Stage Manager and external display support."
+        }
+      ],
+      "seo": {
+        "title": "iPad Pro 11\" (M5), Brand New in Quezon City | MobileCart PH",
+        "description": "iPad Pro 11\" (M5) with 11-inch tandem OLED display and Face ID, 256GB to 2TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-ipad",
+          "order": 20,
+          "name": "iPad Pro 11-inch Wi-Fi M5",
+          "alt": "iPad Pro 11-inch Wi-Fi M5 in Space Black"
+        },
+        {
+          "listing": "ipad",
+          "order": 20,
+          "name": "iPad Pro 11-inch Wi-Fi M5",
+          "alt": "iPad Pro 11-inch Wi-Fi M5 in Space Black"
+        }
+      ]
+    },
+    {
+      "slug": "ipad-pro-13-m5",
+      "name": "iPad Pro 13\" (M5)",
+      "brand": "Apple",
+      "category": "ipad",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2b2b2e",
+          "image": "ipad-pro-13-inch-wi-fi-m5"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "ipad-pro-13-inch-wi-fi-m5-color-silver"
+        }
+      ],
+      "default_colour": "Space Black",
+      "capacities": [
+        "256GB &middot; 12GB",
+        "512GB &middot; 12GB",
+        "1TB &middot; 16GB",
+        "2TB &middot; 16GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M5 Chip",
+          "text": "9-core CPU with 12GB unified memory (256GB and 512GB), or 10-core CPU with 16GB (1TB and 2TB). 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine, 153GB/s memory bandwidth."
+        },
+        {
+          "icon": "ruler",
+          "title": "Ultra Retina XDR",
+          "text": "Tandem OLED, 2752×2064 at 264 ppi, ProMotion 10&ndash;120Hz, 1000 nits SDR and full-screen HDR, 1600 nits peak HDR, 2,000,000:1 contrast, P3 wide color, True Tone. Nano-texture glass option on 1TB and 2TB."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Thunderbolt / USB 4",
+          "text": "Up to 40Gb/s transfer and DisplayPort. Supports one external display up to 6K at 60Hz or 5K at 120Hz."
+        }
+      ],
+      "heading": "iPad Pro 13&quot;<br />(M5)",
+      "description": "Mmmmm, power: the M5 chip, a 13-inch Ultra Retina XDR tandem OLED display with ProMotion up to 120Hz, Face ID, Thunderbolt / USB 4, Apple Pencil Pro support and Wi-Fi 7 &mdash; in a 5.1mm-thin body.",
+      "box": {
+        "image": "ipad-pro-13-m5",
+        "items": [
+          "iPad Pro",
+          "USB-C Charge Cable (1 m)",
+          "20W USB-C Power Adapter"
+        ],
+        "note": "Apple Pencil Pro and Magic Keyboard are not included."
+      },
+      "specs": [
+        {
+          "term": "M5 Chip",
+          "detail": "9-core CPU with 12GB unified memory (256GB and 512GB), or 10-core CPU with 16GB (1TB and 2TB). 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine, 153GB/s memory bandwidth."
+        },
+        {
+          "term": "13-inch Ultra Retina XDR",
+          "detail": "Tandem OLED, 2752×2064 at 264 ppi, ProMotion 10&ndash;120Hz, 1000 nits SDR and full-screen HDR, 1600 nits peak HDR, 2,000,000:1 contrast, P3 wide color, True Tone. Nano-texture glass option on 1TB and 2TB."
+        },
+        {
+          "term": "Apple Pencil Pro",
+          "detail": "Supports Apple Pencil Pro and Apple Pencil (USB-C), with hover. Pencil attaches and charges magnetically."
+        },
+        {
+          "term": "Magic Keyboard",
+          "detail": "Smart Connector for Magic Keyboard for iPad Pro (sold separately)."
+        },
+        {
+          "term": "12MP Wide Camera + LiDAR",
+          "detail": "ƒ/1.8 with adaptive True Tone flash, 4K video at up to 60 fps, ProRes recording, LiDAR Scanner for AR and depth."
+        },
+        {
+          "term": "12MP TrueDepth Front Camera",
+          "detail": "Landscape-oriented with Center Stage, Portrait mode and Face ID."
+        },
+        {
+          "term": "All-Day Battery + Fast Charge",
+          "detail": "Up to 10 hours of web browsing on Wi-Fi or video playback on a 38.99-watt-hour battery. Up to 50% in around 30 minutes with a 60W or higher adapter (sold separately)."
+        },
+        {
+          "term": "Face ID",
+          "detail": "Secure unlock, Apple Pay and app sign-in from the TrueDepth camera."
+        },
+        {
+          "term": "Four-Speaker Audio",
+          "detail": "Four speakers with Spatial Audio, plus a studio-quality four-mic array."
+        },
+        {
+          "term": "Thunderbolt / USB 4",
+          "detail": "Up to 40Gb/s transfer and DisplayPort. Supports one external display up to 6K at 60Hz or 5K at 120Hz."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Apple N1 chip with Wi-Fi 7, Bluetooth 6 and Thread; Wi-Fi + Cellular models add the Apple C1X modem with 5G and eSIM."
+        },
+        {
+          "term": "Thinnest iPad Pro",
+          "detail": "5.1mm thin, 579g, 100% recycled aluminium enclosure."
+        },
+        {
+          "term": "iPadOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with Stage Manager and external display support."
+        }
+      ],
+      "seo": {
+        "title": "iPad Pro 13\" (M5), Brand New in Quezon City | MobileCart PH",
+        "description": "iPad Pro 13\" (M5) with 13-inch tandem OLED display and Wi-Fi 7, 256GB to 2TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    },
+    {
+      "slug": "iphone-16",
+      "name": "iPhone 16",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Black",
+          "hex": "#4a4e50",
+          "image": "iphone-16-color-black"
+        },
+        {
+          "name": "Teal",
+          "hex": "#b6d7d5",
+          "image": "iphone-16-color-teal"
+        },
+        {
+          "name": "Pink",
+          "hex": "#f3b3dd",
+          "image": "iphone-16-color-pink"
+        },
+        {
+          "name": "White",
+          "hex": "#fafafa",
+          "image": "iphone-16"
+        },
+        {
+          "name": "Ultramarine",
+          "hex": "#a1b3f7",
+          "image": "iphone-16-color-ultramarine"
+        }
+      ],
+      "default_colour": "White",
+      "capacities": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A18 Chip",
+          "text": "6-core CPU, 5-core GPU and 16-core Neural Engine. Built for Apple Intelligence and console-class games."
+        },
+        {
+          "icon": "mobile",
+          "title": "Camera Control",
+          "text": "A dedicated button to launch the camera, adjust exposure, zoom and styles, then shoot."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "22-Hour Battery",
+          "text": "Up to 22 hours of video playback, up to 80 hours of audio."
+        }
+      ],
+      "description": "Super fast, super smart: the A18 chip, a 6.1-inch Super Retina XDR display, a 48MP Fusion dual camera with Camera Control, and up to 22 hours of video playback &mdash; Philippine official variant with 1 physical SIM and 1 eSIM.",
+      "box": {
+        "image": "iphone-16",
+        "items": [
+          "iPhone 16",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A18 Chip",
+          "detail": "6-core CPU, 5-core GPU and 16-core Neural Engine. Built for Apple Intelligence and console-class games."
+        },
+        {
+          "term": "6.1-inch Super Retina XDR",
+          "detail": "OLED, 2556×1179 at 460 ppi, Dynamic Island, HDR, True Tone, up to 2000 nits outdoors."
+        },
+        {
+          "term": "48MP Fusion Dual Camera",
+          "detail": "48MP Main with optical-quality 2x telephoto, plus 12MP Ultra Wide. 4x optical zoom range, 10x digital zoom, macro and spatial photos."
+        },
+        {
+          "term": "Camera Control",
+          "detail": "A dedicated button to launch the camera, adjust exposure, zoom and styles, then shoot."
+        },
+        {
+          "term": "12MP TrueDepth Front Camera",
+          "detail": "Autofocus selfies, Portrait mode, Night mode and 4K Dolby Vision video. Powers Face ID."
+        },
+        {
+          "term": "4K Dolby Vision Video",
+          "detail": "4K at up to 60 fps, Cinematic mode, Action mode and spatial video recording."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 22 hours of video playback, up to 80 hours of audio."
+        },
+        {
+          "term": "Fast Charging",
+          "detail": "Up to 50% in around 30 minutes with a 20W adapter or higher (sold separately). MagSafe and Qi2 wireless charging up to 25W."
+        },
+        {
+          "term": "Ceramic Shield",
+          "detail": "Aluminium design with Color-infused glass back and Ceramic Shield front. IP68 water and dust resistant."
+        },
+        {
+          "term": "Action Button",
+          "detail": "A customisable shortcut for Silent mode, Camera, Flashlight, Translate and more."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G, Wi-Fi 7, Bluetooth 5.3, second-generation Ultra Wideband, USB-C with DisplayPort video out. Philippine official variant: 1 physical SIM + 1 eSIM."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 16, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 16 with 6.1-inch display, A18 chip and Camera Control, 128GB to 512GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    },
+    {
+      "slug": "iphone-16-plus",
+      "name": "iPhone 16 Plus",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Black",
+          "hex": "#4a4e50",
+          "image": "iphone-16-plus-color-black"
+        },
+        {
+          "name": "White",
+          "hex": "#fafafa",
+          "image": "iphone-16-plus"
+        },
+        {
+          "name": "Teal",
+          "hex": "#b6d7d5",
+          "image": "iphone-16-plus-color-teal"
+        },
+        {
+          "name": "Pink",
+          "hex": "#f3b3dd",
+          "image": "iphone-16-plus-color-pink"
+        },
+        {
+          "name": "Ultramarine",
+          "hex": "#a1b3f7",
+          "image": "iphone-16-plus-color-ultramarine"
+        }
+      ],
+      "default_colour": "White",
+      "capacities": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A18 Chip",
+          "text": "6-core CPU, 5-core GPU and 16-core Neural Engine. Built for Apple Intelligence and console-class games."
+        },
+        {
+          "icon": "mobile",
+          "title": "Camera Control",
+          "text": "A dedicated button to launch the camera, adjust exposure, zoom and styles, then shoot."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "27-Hour Battery",
+          "text": "Up to 27 hours of video playback, up to 100 hours of audio."
+        }
+      ],
+      "heading": "iPhone 16<br />Plus",
+      "description": "Super fast, super smart: the A18 chip, a 6.7-inch Super Retina XDR display, a 48MP Fusion dual camera with Camera Control, and up to 27 hours of video playback &mdash; Philippine official variant with 1 physical SIM and 1 eSIM.",
+      "box": {
+        "image": "iphone-16-plus",
+        "items": [
+          "iPhone 16 Plus",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A18 Chip",
+          "detail": "6-core CPU, 5-core GPU and 16-core Neural Engine. Built for Apple Intelligence and console-class games."
+        },
+        {
+          "term": "6.7-inch Super Retina XDR",
+          "detail": "OLED, 2796×1290 at 460 ppi, Dynamic Island, HDR, True Tone, up to 2000 nits outdoors."
+        },
+        {
+          "term": "48MP Fusion Dual Camera",
+          "detail": "48MP Main with optical-quality 2x telephoto, plus 12MP Ultra Wide. 4x optical zoom range, 10x digital zoom, macro and spatial photos."
+        },
+        {
+          "term": "Camera Control",
+          "detail": "A dedicated button to launch the camera, adjust exposure, zoom and styles, then shoot."
+        },
+        {
+          "term": "12MP TrueDepth Front Camera",
+          "detail": "Autofocus selfies, Portrait mode, Night mode and 4K Dolby Vision video. Powers Face ID."
+        },
+        {
+          "term": "4K Dolby Vision Video",
+          "detail": "4K at up to 60 fps, Cinematic mode, Action mode and spatial video recording."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 27 hours of video playback, up to 100 hours of audio."
+        },
+        {
+          "term": "Fast Charging",
+          "detail": "Up to 50% in around 30 minutes with a 20W adapter or higher (sold separately). MagSafe and Qi2 wireless charging up to 25W."
+        },
+        {
+          "term": "Ceramic Shield",
+          "detail": "Aluminium design with Color-infused glass back and Ceramic Shield front. IP68 water and dust resistant."
+        },
+        {
+          "term": "Action Button",
+          "detail": "A customisable shortcut for Silent mode, Camera, Flashlight, Translate and more."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G, Wi-Fi 7, Bluetooth 5.3, second-generation Ultra Wideband, USB-C with DisplayPort video out. Philippine official variant: 1 physical SIM + 1 eSIM."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 16 Plus, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 16 Plus with 6.7-inch display, A18 chip and 48MP camera, 128GB to 512GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 110,
+          "hover_image": "iphone-16-plus-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 110,
+          "hover_image": "iphone-16-plus-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-16-pro-max",
+      "name": "iPhone 16 Pro Max",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Black Titanium",
+          "hex": "#3b3b3d",
+          "image": "iphone-16-pro-max-color-black-titanium"
+        },
+        {
+          "name": "Natural Titanium",
+          "hex": "#c2bcb2",
+          "image": "iphone-16-pro-max-color-natural-titanium"
+        },
+        {
+          "name": "White Titanium",
+          "hex": "#e8e6e3",
+          "image": "iphone-16-pro-max-color-white-titanium"
+        },
+        {
+          "name": "Desert Titanium",
+          "hex": "#bfa48f",
+          "image": "iphone-16-pro-max"
+        }
+      ],
+      "default_colour": "Desert Titanium",
+      "capacities": [
+        "256GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A18 Pro Chip",
+          "text": "6-core CPU, 6-core GPU and 16-core Neural Engine. Built for Apple Intelligence, pro camera features and console-class games."
+        },
+        {
+          "icon": "mobile",
+          "title": "5x Telephoto Camera",
+          "text": "48MP Fusion Main, 48MP Ultra Wide and 12MP 5x Telephoto (120mm). 10x optical zoom range, 25x digital zoom. 48MP macro, ProRAW and spatial photos."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "33-Hour Battery",
+          "text": "Up to 33 hours of video playback, up to 105 hours of audio."
+        }
+      ],
+      "heading": "iPhone 16 Pro<br />Max",
+      "description": "Hello, Apple Intelligence: the A18 Pro chip, a 6.9-inch Super Retina XDR display with ProMotion up to 120Hz, a 48MP Pro camera system with 5x telephoto, and up to 33 hours of video playback &mdash; Philippine official variant with 1 physical SIM and 1 eSIM.",
+      "box": {
+        "image": "iphone-16-pro-max",
+        "items": [
+          "iPhone 16 Pro Max",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A18 Pro Chip",
+          "detail": "6-core CPU, 6-core GPU and 16-core Neural Engine. Built for Apple Intelligence, pro camera features and console-class games."
+        },
+        {
+          "term": "6.9-inch Super Retina XDR",
+          "detail": "OLED, 2868×1320 at 460 ppi, ProMotion up to 120Hz, Always-On display, up to 2000 nits outdoors."
+        },
+        {
+          "term": "48MP Pro Camera System",
+          "detail": "48MP Fusion Main, 48MP Ultra Wide and 12MP 5x Telephoto (120mm). 10x optical zoom range, 25x digital zoom. 48MP macro, ProRAW and spatial photos."
+        },
+        {
+          "term": "Pro Video",
+          "detail": "4K Dolby Vision up to 120 fps, ProRes, Log recording, Cinematic mode and four studio-quality mics with Audio Mix."
+        },
+        {
+          "term": "Camera Control",
+          "detail": "A dedicated button to launch the camera, adjust exposure, zoom and styles, then shoot."
+        },
+        {
+          "term": "12MP TrueDepth Front Camera",
+          "detail": "Autofocus selfies, Portrait mode, Night mode and 4K Dolby Vision video. Powers Face ID."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 33 hours of video playback, up to 105 hours of audio."
+        },
+        {
+          "term": "Fast Charging",
+          "detail": "Up to 50% in around 30 minutes with a 20W adapter or higher (sold separately). MagSafe wireless charging up to 25W, Qi2 up to 15W."
+        },
+        {
+          "term": "Titanium Design",
+          "detail": "Grade 5 titanium with textured matte glass back and latest-generation Ceramic Shield front. IP68 water and dust resistant."
+        },
+        {
+          "term": "USB 3 + DisplayPort",
+          "detail": "USB-C with up to 10Gb/s transfer and 4K HDR video out."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G, Wi-Fi 7, Bluetooth 5.3, second-generation Ultra Wideband, LiDAR Scanner. Philippine official variant: 1 physical SIM + 1 eSIM."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 16 Pro Max, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 16 Pro Max with 6.9-inch display, A18 Pro chip and 5x telephoto, 256GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 90,
+          "hover_image": "iphone-16-pro-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 90,
+          "hover_image": "iphone-16-pro-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-17",
+      "name": "iPhone 17",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Lavender",
+          "hex": "#e8d8f2",
+          "image": "iphone-17"
+        },
+        {
+          "name": "Sage",
+          "hex": "#b9c69b",
+          "image": "iphone-17-color-sage"
+        },
+        {
+          "name": "Mist Blue",
+          "hex": "#a8bede",
+          "image": "iphone-17-color-mist-blue"
+        },
+        {
+          "name": "White",
+          "hex": "#fafafa",
+          "image": "iphone-17-color-white"
+        },
+        {
+          "name": "Black",
+          "hex": "#4a4e50",
+          "image": "iphone-17-color-black"
+        }
+      ],
+      "default_colour": "Lavender",
+      "capacities": [
+        "256GB",
+        "512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Chip",
+          "text": "6-core CPU, 5-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Fast and fluid for years, including AAA games and Apple Intelligence."
+        },
+        {
+          "icon": "mobile",
+          "title": "48MP Dual Fusion Camera",
+          "text": "48MP Main with optical-quality 2x telephoto, plus a 48MP Fusion Ultra Wide. 4x optical zoom range, 10x digital zoom, 48MP macro and spatial photos."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "30-Hour Battery",
+          "text": "Up to 30 hours of video playback, up to 27 hours streamed."
+        }
+      ],
+      "description": "Even more delightful, even more durable: the A19 chip, a 6.3-inch Super Retina XDR display with ProMotion up to 120Hz, a 48MP Dual Fusion camera system with 48MP Ultra Wide, and up to 30 hours of video playback.",
+      "box": {
+        "image": "iphone-17",
+        "items": [
+          "iPhone 17",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Chip",
+          "detail": "6-core CPU, 5-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Fast and fluid for years, including AAA games and Apple Intelligence."
+        },
+        {
+          "term": "6.3-inch Super Retina XDR",
+          "detail": "OLED, 2622×1206 at 460 ppi, ProMotion up to 120Hz, Always-On display, up to 3000 nits outdoors with anti-reflective coating."
+        },
+        {
+          "term": "48MP Dual Fusion Camera",
+          "detail": "48MP Main with optical-quality 2x telephoto, plus a 48MP Fusion Ultra Wide. 4x optical zoom range, 10x digital zoom, 48MP macro and spatial photos."
+        },
+        {
+          "term": "18MP Center Stage Front Camera",
+          "detail": "Auto-framing selfies and video calls, plus Dual Capture to record front and back at once."
+        },
+        {
+          "term": "4K Dolby Vision Video",
+          "detail": "4K at up to 60 fps, Cinematic mode, Action mode and spatial video recording."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 30 hours of video playback, up to 27 hours streamed."
+        },
+        {
+          "term": "Fast Charging",
+          "detail": "Up to 50% in 20 minutes with a 40W adapter or higher (sold separately). MagSafe and Qi2 wireless charging up to 25W."
+        },
+        {
+          "term": "Ceramic Shield 2",
+          "detail": "Front glass with 3x better scratch resistance. Aluminium design with Color-infused glass back. IP68 water and dust resistant."
+        },
+        {
+          "term": "Camera Control + Action Button",
+          "detail": "Instant camera access and a customisable shortcut button."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G, Apple N1 chip with Wi-Fi 7 and Bluetooth 6, second-generation Ultra Wideband, USB-C with DisplayPort video out. Dual SIM (nano-SIM and eSIM) with Dual eSIM support."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS 27 + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 17, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 17 with 6.3-inch 120Hz display and A19 chip, 256GB or 512GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 60,
+          "hover_image": "iphone-17-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 60,
+          "hover_image": "iphone-17-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-17-pro",
+      "name": "iPhone 17 Pro",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Silver",
+          "hex": "#e7e7e7",
+          "image": "iphone-17-pro-color-silver"
+        },
+        {
+          "name": "Cosmic Orange",
+          "hex": "#f77f38",
+          "image": "iphone-17-pro"
+        },
+        {
+          "name": "Deep Blue",
+          "hex": "#47537d",
+          "image": "iphone-17-pro-color-deep-blue"
+        }
+      ],
+      "default_colour": "Silver",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Pro Chip",
+          "text": "6-core CPU, 6-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Built for pro workflows and console-class games."
+        },
+        {
+          "icon": "mobile",
+          "title": "48MP Pro Fusion Triple Camera",
+          "text": "48MP Main, 48MP Ultra Wide and 48MP Telephoto (100mm, 4x). 8x optical-quality zoom in, 2x zoom out, 40x digital zoom. 48MP macro, ProRAW and spatial photos."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "33-Hour Battery",
+          "text": "Up to 33 hours of video playback, up to 30 hours streamed."
+        }
+      ],
+      "heading": "iPhone 17<br />Pro",
+      "description": "New dimensions in power: the A19 Pro chip, a 6.3-inch Super Retina XDR display with ProMotion up to 120Hz, a 48MP Pro Fusion triple camera with 8x optical-quality zoom, and up to 33 hours of video playback.",
+      "box": {
+        "image": "iphone-17-pro",
+        "items": [
+          "iPhone 17 Pro",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Pro Chip",
+          "detail": "6-core CPU, 6-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Built for pro workflows and console-class games."
+        },
+        {
+          "term": "6.3-inch Super Retina XDR",
+          "detail": "OLED, 2622×1206 at 460 ppi, ProMotion up to 120Hz, Always-On display, up to 3000 nits outdoors with anti-reflective coating."
+        },
+        {
+          "term": "48MP Pro Fusion Triple Camera",
+          "detail": "48MP Main, 48MP Ultra Wide and 48MP Telephoto (100mm, 4x). 8x optical-quality zoom in, 2x zoom out, 40x digital zoom. 48MP macro, ProRAW and spatial photos."
+        },
+        {
+          "term": "Pro Video",
+          "detail": "4K Dolby Vision up to 120 fps, ProRes RAW, Apple Log 2, Genlock support, Cinematic mode and four studio-quality mics."
+        },
+        {
+          "term": "18MP Center Stage Front Camera",
+          "detail": "Auto-framing selfies and video calls, plus Dual Capture to record front and back at once."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 33 hours of video playback, up to 30 hours streamed."
+        },
+        {
+          "term": "Fastest Charging",
+          "detail": "Up to 50% in 20 minutes with a 40W adapter or higher (sold separately). MagSafe and Qi2 wireless charging up to 25W."
+        },
+        {
+          "term": "Aluminium Unibody + Ceramic Shield 2",
+          "detail": "Aluminium unibody with vapour chamber cooling. Ceramic Shield 2 front with 3x better scratch resistance; Ceramic Shield back. IP68 water and dust resistant."
+        },
+        {
+          "term": "Camera Control + Action Button",
+          "detail": "Instant camera access and a customisable shortcut button."
+        },
+        {
+          "term": "USB 3 + DisplayPort",
+          "detail": "USB-C with up to 10Gb/s transfer and 4K HDR video out."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G, Apple N1 chip with Wi-Fi 7 and Bluetooth 6, second-generation Ultra Wideband, LiDAR Scanner. Dual eSIM."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS 26 + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 17 Pro, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 17 Pro with 6.3-inch display, A19 Pro chip and 48MP cameras, 256GB to 1TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 50,
+          "image": "iphone-17-pro",
+          "alt": "iPhone 17 Pro in Cosmic Orange",
+          "hover_image": "iphone-17-pro-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 50,
+          "image": "iphone-17-pro",
+          "alt": "iPhone 17 Pro in Cosmic Orange",
+          "hover_image": "iphone-17-pro-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-17-pro-max",
+      "name": "iPhone 17 Pro Max",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Silver",
+          "hex": "#e7e7e7",
+          "image": "iphone-17-pro-max-color-silver"
+        },
+        {
+          "name": "Cosmic Orange",
+          "hex": "#f77f38",
+          "image": "iphone-17-pro-max-color-cosmic-orange"
+        },
+        {
+          "name": "Deep Blue",
+          "hex": "#47537d",
+          "image": "iphone-17-pro-max"
+        }
+      ],
+      "default_colour": "Deep Blue",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Pro Chip",
+          "text": "6-core CPU, 6-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Built for pro workflows and console-class games."
+        },
+        {
+          "icon": "mobile",
+          "title": "48MP Pro Fusion Triple Camera",
+          "text": "48MP Main, 48MP Ultra Wide and 48MP Telephoto (100mm, 4x). 8x optical-quality zoom in, 2x zoom out, 40x digital zoom. 48MP macro, ProRAW and spatial photos."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "39-Hour Battery",
+          "text": "Up to 39 hours of video playback, up to 35 hours streamed."
+        }
+      ],
+      "heading": "iPhone 17 Pro<br />Max",
+      "description": "New dimensions in power: the A19 Pro chip, a 6.9-inch Super Retina XDR display with ProMotion up to 120Hz, a 48MP Pro Fusion triple camera with 8x optical-quality zoom, and up to 39 hours of video playback.",
+      "box": {
+        "image": "iphone-17-pro-max",
+        "items": [
+          "iPhone 17 Pro Max",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Pro Chip",
+          "detail": "6-core CPU, 6-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Built for pro workflows and console-class games."
+        },
+        {
+          "term": "6.9-inch Super Retina XDR",
+          "detail": "OLED, 2868×1320 at 460 ppi, ProMotion up to 120Hz, Always-On display, up to 3000 nits outdoors with anti-reflective coating."
+        },
+        {
+          "term": "48MP Pro Fusion Triple Camera",
+          "detail": "48MP Main, 48MP Ultra Wide and 48MP Telephoto (100mm, 4x). 8x optical-quality zoom in, 2x zoom out, 40x digital zoom. 48MP macro, ProRAW and spatial photos."
+        },
+        {
+          "term": "Pro Video",
+          "detail": "4K Dolby Vision up to 120 fps, ProRes RAW, Apple Log 2, Genlock support, Cinematic mode and four studio-quality mics."
+        },
+        {
+          "term": "18MP Center Stage Front Camera",
+          "detail": "Auto-framing selfies and video calls, plus Dual Capture to record front and back at once."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 39 hours of video playback, up to 35 hours streamed."
+        },
+        {
+          "term": "Fastest Charging",
+          "detail": "Up to 50% in 20 minutes with a 40W adapter or higher (sold separately). MagSafe and Qi2 wireless charging up to 25W."
+        },
+        {
+          "term": "Aluminium Unibody + Ceramic Shield 2",
+          "detail": "Aluminium unibody with vapour chamber cooling. Ceramic Shield 2 front with 3x better scratch resistance; Ceramic Shield back. IP68 water and dust resistant."
+        },
+        {
+          "term": "Camera Control + Action Button",
+          "detail": "Instant camera access and a customisable shortcut button."
+        },
+        {
+          "term": "USB 3 + DisplayPort",
+          "detail": "USB-C with up to 10Gb/s transfer and 4K HDR video out."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G, Apple N1 chip with Wi-Fi 7 and Bluetooth 6, second-generation Ultra Wideband, LiDAR Scanner. Dual eSIM."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS 26 + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 17 Pro Max, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 17 Pro Max with 6.9-inch display, A19 Pro chip and 8x zoom, 256GB to 2TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 40,
+          "hover_image": "iphone-17-pro-max-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 40,
+          "hover_image": "iphone-17-pro-max-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-17e",
+      "name": "iPhone 17e",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Black",
+          "hex": "#4a4e4f",
+          "image": "iphone-17e-color-black"
+        },
+        {
+          "name": "White",
+          "hex": "#fafafa",
+          "image": "iphone-17e-color-white"
+        },
+        {
+          "name": "Soft Pink",
+          "hex": "#fce7e6",
+          "image": "iphone-17e"
+        }
+      ],
+      "default_colour": "Soft Pink",
+      "capacities": [
+        "256GB",
+        "512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Chip",
+          "text": "6-core CPU, 4-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Fast and fluid for years, including AAA games and Apple Intelligence."
+        },
+        {
+          "icon": "mobile",
+          "title": "48MP Fusion Camera",
+          "text": "26mm ƒ/1.6 main with optical image stabilisation, plus 12MP 2x Telephoto (52mm). 48MP super-high-resolution photos and 10x digital zoom."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "26-Hour Battery",
+          "text": "Up to 26 hours of video playback, up to 21 hours streamed."
+        }
+      ],
+      "description": "Feature stacked, value packed: the A19 chip, a 6.1-inch Super Retina XDR display, a 48MP Fusion camera with 2x Telephoto, Face ID, and up to 26 hours of video playback &mdash; starting at 256GB.",
+      "box": {
+        "image": "iphone-17e",
+        "items": [
+          "iPhone 17e",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Chip",
+          "detail": "6-core CPU, 4-core GPU with Neural Accelerators, 16-core Neural Engine and hardware ray tracing. Fast and fluid for years, including AAA games and Apple Intelligence."
+        },
+        {
+          "term": "6.1-inch Super Retina XDR",
+          "detail": "OLED, 2532×1170 at 460 ppi, HDR, True Tone, up to 1200 nits peak brightness."
+        },
+        {
+          "term": "48MP Fusion Camera",
+          "detail": "26mm ƒ/1.6 main with optical image stabilisation, plus 12MP 2x Telephoto (52mm). 48MP super-high-resolution photos and 10x digital zoom."
+        },
+        {
+          "term": "12MP TrueDepth Front Camera",
+          "detail": "Autofocus selfies, Portrait mode and Night mode. Powers Face ID."
+        },
+        {
+          "term": "4K Dolby Vision Video",
+          "detail": "4K at up to 60 fps, 1080p slo-mo at 240 fps, Cinematic video stabilisation."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 26 hours of video playback, up to 21 hours streamed."
+        },
+        {
+          "term": "Fast Charging",
+          "detail": "Up to 50% in 30 minutes with a 20W adapter or higher (sold separately). MagSafe and Qi2 wireless charging up to 15W."
+        },
+        {
+          "term": "Ceramic Shield 2",
+          "detail": "Front glass with 3x better scratch resistance. Aluminium design with glass back. IP68 water and dust resistant."
+        },
+        {
+          "term": "Action Button",
+          "detail": "A customisable shortcut for Silent mode, Camera, Flashlight, Translate and more."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "Apple C1X modem with 5G, Wi-Fi 6, Bluetooth 5.3, USB-C. Dual SIM (nano-SIM and eSIM) with Dual eSIM support."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS 27 + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone 17e, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 17e with 6.1-inch display, A19 chip and 2x Telephoto, 256GB or 512GB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 70,
+          "hover_image": "iphone-17e-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 70,
+          "hover_image": "iphone-17e-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-18-pro",
+      "name": "iPhone 18 Pro",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Black",
+          "hex": "#3c3c3c",
+          "image": "iphone-18-pro-4"
+        },
+        {
+          "name": "Silver",
+          "hex": "#f7f7f7",
+          "image": "iphone-18-pro-3"
+        },
+        {
+          "name": "Glacier",
+          "hex": "#e8f2ff",
+          "image": "iphone-18-pro"
+        },
+        {
+          "name": "Burgundy",
+          "hex": "#4d1821",
+          "image": "iphone-18-pro-2"
+        }
+      ],
+      "default_colour": "Glacier",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "gallery": [
+        {
+          "colour": "Glacier"
+        },
+        {
+          "colour": "Burgundy"
+        },
+        {
+          "colour": "Silver"
+        },
+        {
+          "colour": "Black"
+        }
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A20 Pro Chip",
+          "text": "6-core CPU with 2 super cores and 4 efficiency cores, a 7-core GPU with Neural Accelerators and a dual 16-core Neural Engine, cooled by a next-generation vapor chamber."
+        },
+        {
+          "icon": "mobile",
+          "title": "Variable Aperture Camera",
+          "text": "The 48MP Fusion Main camera adjusts between f/1.48, f/1.8, f/2.8 and f/4.0. A 48MP Ultra Wide and a 48MP 4x Telephoto complete the system, with 8x optical-quality zoom."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 34 Hours Video",
+          "text": "Up to 34 hours of video playback and up to 23 hours of typical use. Charges to 50% in around 15 minutes with a 60W-capable adapter."
+        }
+      ],
+      "heading": "iPhone 18<br />Pro",
+      "description": "Pro further: the A20 Pro chip, a 6.3-inch Super Retina XDR display with ProMotion up to 120Hz, a 48MP Fusion Main camera with variable aperture from f/1.48 to f/4.0, a 4x Telephoto with 8x optical-quality zoom, and up to 34 hours of video playback in an aluminum unibody design.",
+      "box": {
+        "image": "iphone-18-pro",
+        "items": [
+          "iPhone 18 Pro",
+          "USB-C Charge Cable (1 m)"
+        ],
+        "note": "Power adapter is not included."
+      },
+      "specs": [
+        {
+          "term": "Finish",
+          "detail": "Black, Silver, Glacier, Burgundy; aluminum unibody design, Ceramic Shield 2 front, Ceramic Shield back"
+        },
+        {
+          "term": "Capacity",
+          "detail": "256GB, 512GB, 1TB, 2TB"
+        },
+        {
+          "term": "Size and weight",
+          "detail": "150.0 x 71.9 x 8.75 mm; 211 g"
+        },
+        {
+          "term": "Display",
+          "detail": "6.3-inch Super Retina XDR OLED, 2622 x 1206 at 460 ppi, ProMotion up to 120Hz, Always-On, Dynamic Island; 1,000 nits typical, 1,600 nits HDR peak, 3,000 nits outdoor peak"
+        },
+        {
+          "term": "Battery",
+          "detail": "Up to 23 hours typical use; up to 34 hours video playback; up to 31 hours streamed"
+        },
+        {
+          "term": "Chip",
+          "detail": "A20 Pro chip with 6-core CPU (2 super cores, 4 efficiency cores), 7-core GPU with Neural Accelerators, dual 16-core Neural Engine"
+        },
+        {
+          "term": "Rear cameras",
+          "detail": "48MP Pro Fusion camera system: 48MP Fusion Main with variable aperture (f/1.48, f/1.8, f/2.8, f/4.0), 48MP Fusion Ultra Wide, 48MP Fusion Telephoto (100mm, 4x); 8x optical-quality zoom, digital zoom up to 40x"
+        },
+        {
+          "term": "Front camera",
+          "detail": "18MP Center Stage camera, f/1.9, autofocus"
+        },
+        {
+          "term": "Video",
+          "detail": "4K Dolby Vision up to 120 fps (Fusion Main); ProRes up to 4K 120 fps with external recording; ProRes RAW, Apple Log 2, Genlock support"
+        },
+        {
+          "term": "Water and dust",
+          "detail": "IP68 (maximum depth of 6 meters up to 30 minutes) under IEC 60529"
+        },
+        {
+          "term": "Security",
+          "detail": "Face ID"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G (sub-6 GHz), Apple C2 cellular modem, Apple N1 chip with Wi-Fi 7, Bluetooth 6, Thread, second-generation Ultra Wideband, NFC; dual SIM (nano-SIM and eSIM) with dual eSIM support"
+        },
+        {
+          "term": "Charging",
+          "detail": "USB-C (USB 3, up to 10Gb/s); 50% in around 15 minutes with a 60W-capable adapter; MagSafe and Qi2 wireless charging up to 25W"
+        },
+        {
+          "term": "Operating system",
+          "detail": "iOS 27"
+        }
+      ],
+      "seo": {
+        "title": "iPhone 18 Pro, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 18 Pro with 6.3-inch display, A20 Pro chip, variable aperture, 256GB to 2TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 30,
+          "hover_image": "iphone-18-pro-2"
+        },
+        {
+          "listing": "iphone",
+          "order": 30,
+          "hover_image": "iphone-18-pro-2"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-18-pro-max",
+      "name": "iPhone 18 Pro Max",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Black",
+          "hex": "#3c3c3c",
+          "image": "iphone-18-pro-max-4"
+        },
+        {
+          "name": "Silver",
+          "hex": "#f7f7f7",
+          "image": "iphone-18-pro-max-3"
+        },
+        {
+          "name": "Glacier",
+          "hex": "#e8f2ff",
+          "image": "iphone-18-pro-max-2"
+        },
+        {
+          "name": "Burgundy",
+          "hex": "#4d1821",
+          "image": "iphone-18-pro-max"
+        }
+      ],
+      "default_colour": "Burgundy",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "gallery": [
+        {
+          "colour": "Burgundy"
+        },
+        {
+          "colour": "Glacier"
+        },
+        {
+          "colour": "Silver"
+        },
+        {
+          "colour": "Black"
+        }
+      ],
+      "features": [
+        {
+          "icon": "battery-charging",
+          "title": "Up to 43 Hours Video",
+          "text": "Up to 43 hours of video playback and up to 29 hours of typical use."
+        },
+        {
+          "icon": "microchip",
+          "title": "A20 Pro Chip",
+          "text": "6-core CPU with 2 super cores and 4 efficiency cores, a 7-core GPU with Neural Accelerators and a dual 16-core Neural Engine, cooled by a next-generation vapor chamber."
+        },
+        {
+          "icon": "mobile",
+          "title": "6.9-inch ProMotion Display",
+          "text": "Super Retina XDR OLED at 2868 x 1320 pixels and 460 ppi, up to 120Hz, with 3,000 nits outdoor peak brightness."
+        }
+      ],
+      "heading": "iPhone 18 Pro<br />Max",
+      "description": "The largest Pro: a 6.9-inch Super Retina XDR display with ProMotion up to 120Hz, the A20 Pro chip, a 48MP Fusion Main camera with variable aperture from f/1.48 to f/4.0, 8x optical-quality zoom, and up to 43 hours of video playback.",
+      "box": {
+        "image": "iphone-18-pro-max",
+        "items": [
+          "iPhone 18 Pro Max",
+          "USB-C Charge Cable (1 m)"
+        ],
+        "note": "Power adapter is not included."
+      },
+      "specs": [
+        {
+          "term": "Finish",
+          "detail": "Black, Silver, Glacier, Burgundy; aluminum unibody design, Ceramic Shield 2 front, Ceramic Shield back"
+        },
+        {
+          "term": "Capacity",
+          "detail": "256GB, 512GB, 1TB, 2TB"
+        },
+        {
+          "term": "Size and weight",
+          "detail": "163.4 x 78.0 x 8.75 mm; 249 g"
+        },
+        {
+          "term": "Display",
+          "detail": "6.9-inch Super Retina XDR OLED, 2868 x 1320 at 460 ppi, ProMotion up to 120Hz, Always-On, Dynamic Island; 1,000 nits typical, 1,600 nits HDR peak, 3,000 nits outdoor peak"
+        },
+        {
+          "term": "Battery",
+          "detail": "Up to 29 hours typical use; up to 43 hours video playback; up to 38 hours streamed"
+        },
+        {
+          "term": "Chip",
+          "detail": "A20 Pro chip with 6-core CPU (2 super cores, 4 efficiency cores), 7-core GPU with Neural Accelerators, dual 16-core Neural Engine"
+        },
+        {
+          "term": "Rear cameras",
+          "detail": "48MP Pro Fusion camera system: 48MP Fusion Main with variable aperture (f/1.48, f/1.8, f/2.8, f/4.0), 48MP Fusion Ultra Wide, 48MP Fusion Telephoto (100mm, 4x); 8x optical-quality zoom, digital zoom up to 40x"
+        },
+        {
+          "term": "Front camera",
+          "detail": "18MP Center Stage camera, f/1.9, autofocus"
+        },
+        {
+          "term": "Video",
+          "detail": "4K Dolby Vision up to 120 fps (Fusion Main); ProRes up to 4K 120 fps with external recording; ProRes RAW, Apple Log 2, Genlock support"
+        },
+        {
+          "term": "Water and dust",
+          "detail": "IP68 (maximum depth of 6 meters up to 30 minutes) under IEC 60529"
+        },
+        {
+          "term": "Security",
+          "detail": "Face ID"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G (sub-6 GHz), Apple C2 cellular modem, Apple N1 chip with Wi-Fi 7, Bluetooth 6, Thread, second-generation Ultra Wideband, NFC; dual SIM (nano-SIM and eSIM) with dual eSIM support"
+        },
+        {
+          "term": "Charging",
+          "detail": "USB-C (USB 3, up to 10Gb/s); 50% in around 15 minutes with a 60W-capable adapter; MagSafe and Qi2 wireless charging up to 25W"
+        },
+        {
+          "term": "Operating system",
+          "detail": "iOS 27"
+        }
+      ],
+      "seo": {
+        "title": "iPhone 18 Pro Max, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone 18 Pro Max with A20 Pro chip and up to 43 hours of video, 256GB to 2TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 20,
+          "hover_image": "iphone-18-pro-max-2"
+        },
+        {
+          "listing": "iphone",
+          "order": 20,
+          "hover_image": "iphone-18-pro-max-2"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-air",
+      "name": "iPhone Air",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [],
+      "colours": [
+        {
+          "name": "Sky Blue",
+          "hex": "#e5f2fa",
+          "image": "iphone-air"
+        },
+        {
+          "name": "Light Gold",
+          "hex": "#faf3e5",
+          "image": "iphone-air-color-light-gold"
+        },
+        {
+          "name": "Cloud White",
+          "hex": "#fcfcfc",
+          "image": "iphone-air-color-cloud-white"
+        },
+        {
+          "name": "Space Black",
+          "hex": "#121212",
+          "image": "iphone-air-color-space-black"
+        }
+      ],
+      "default_colour": "Sky Blue",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A19 Pro Chip",
+          "text": "6-core CPU, 5-core GPU with Neural Accelerators and hardware ray tracing. Pro-level speed for games, video and Apple Intelligence."
+        },
+        {
+          "icon": "ruler",
+          "title": "5.6mm Titanium Design",
+          "text": "5.64mm thin and 165g light, with a Grade 5 titanium frame."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "27-Hour Battery",
+          "text": "Up to 27 hours of video playback; up to 40 hours with the iPhone Air MagSafe Battery (sold separately)."
+        }
+      ],
+      "description": "The thinnest iPhone ever with the power of pro inside: A19 Pro chip, 6.5-inch Super Retina XDR display with ProMotion up to 120Hz, 48MP Fusion camera and up to 27 hours of video playback &mdash; in a 5.6mm titanium body.",
+      "box": {
+        "image": "iphone-air",
+        "items": [
+          "iPhone Air",
+          "USB-C Charge Cable (1 m)",
+          "Documentation"
+        ],
+        "note": "Power adapter and EarPods are not included."
+      },
+      "specs": [
+        {
+          "term": "A19 Pro Chip",
+          "detail": "6-core CPU, 5-core GPU with Neural Accelerators and hardware ray tracing. Pro-level speed for games, video and Apple Intelligence."
+        },
+        {
+          "term": "Thinnest iPhone Ever",
+          "detail": "5.64mm thin and 165g light, with a Grade 5 titanium frame."
+        },
+        {
+          "term": "6.5-inch Super Retina XDR",
+          "detail": "OLED, 2736×1260 at 460 ppi, ProMotion up to 120Hz, Always-On display, up to 3000 nits outdoors."
+        },
+        {
+          "term": "48MP Fusion Camera",
+          "detail": "26mm ƒ/1.6 main with sensor-shift stabilisation, plus optical-quality 2x telephoto. 4K Dolby Vision video up to 60 fps."
+        },
+        {
+          "term": "18MP Center Stage Front Camera",
+          "detail": "Auto-framing selfies and video calls, plus Dual Capture to record front and back at once."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 27 hours of video playback; up to 40 hours with the iPhone Air MagSafe Battery (sold separately)."
+        },
+        {
+          "term": "Fast Charging",
+          "detail": "Up to 50% in 30 minutes with a 20W adapter or higher (sold separately). MagSafe and Qi2 wireless charging up to 20W."
+        },
+        {
+          "term": "Ceramic Shield 2",
+          "detail": "Front glass with 3x better scratch resistance; Ceramic Shield back with 4x better crack resistance. IP68 water and dust resistant."
+        },
+        {
+          "term": "Camera Control + Action Button",
+          "detail": "Instant camera access and a customisable shortcut button."
+        },
+        {
+          "term": "Connectivity",
+          "detail": "Apple C1X modem with 5G, Apple N1 chip with Wi-Fi 7 and Bluetooth 6, USB-C. Dual eSIM only &mdash; no physical SIM slot."
+        },
+        {
+          "term": "Safety",
+          "detail": "Emergency SOS, Messages, Find My and Roadside Assistance via satellite. Crash Detection."
+        },
+        {
+          "term": "iOS 27 + Face ID",
+          "detail": "Apple Intelligence built in, secured by Face ID."
+        }
+      ],
+      "seo": {
+        "title": "iPhone Air, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone Air with 5.6mm titanium body and 6.5-inch display, 256GB to 1TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 80,
+          "hover_image": "iphone-air-alt"
+        },
+        {
+          "listing": "iphone",
+          "order": 80,
+          "hover_image": "iphone-air-alt"
+        }
+      ]
+    },
+    {
+      "slug": "iphone-duo",
+      "name": "iPhone Duo",
+      "brand": "Apple",
+      "category": "iphone",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Night Sky",
+          "hex": "#394452",
+          "image": "iphone-duo"
+        },
+        {
+          "name": "Star White",
+          "hex": "#f7f6f5",
+          "image": "iphone-duo-color-star-white"
+        }
+      ],
+      "default_colour": "Night Sky",
+      "capacities": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "features": [
+        {
+          "icon": "mobile",
+          "title": "Two Displays",
+          "text": "A 7.6-inch inner folding display with a nano-texture finish and a 5.4-inch outer display. Both are Super Retina XDR OLED with ProMotion up to 120Hz."
+        },
+        {
+          "icon": "ruler",
+          "title": "5.2 mm Thin Open",
+          "text": "5.2 mm thick when open and 11.3 mm closed, at 254 g. Grade 5 titanium frame with a mirror-polished finish, rated IP68."
+        },
+        {
+          "icon": "microchip",
+          "title": "A20 Pro Chip",
+          "text": "The same A20 Pro chip as iPhone 18 Pro: 6-core CPU, 7-core GPU with Neural Accelerators and a dual 16-core Neural Engine. Dual-battery system with up to 24 hours of typical use."
+        }
+      ],
+      "heading": "iPhone<br />Duo",
+      "description": "The first foldable iPhone: a 7.6-inch inner display that is 5.2 mm thin when open, a 5.4-inch outer display when closed, a grade 5 titanium design, the A20 Pro chip, a 48MP Dual Fusion camera system, Touch ID in the side button, and up to 24 hours of typical use.",
+      "box": {
+        "image": "iphone-duo",
+        "items": [
+          "iPhone Duo",
+          "USB-C Charge Cable (1 m)"
+        ],
+        "note": "Power adapter is not included."
+      },
+      "specs": [
+        {
+          "term": "Finish",
+          "detail": "Night Sky, Star White; titanium foldable design, Ceramic Shield 2 front, Ceramic Shield back"
+        },
+        {
+          "term": "Capacity",
+          "detail": "256GB, 512GB, 1TB, 2TB"
+        },
+        {
+          "term": "Size and weight",
+          "detail": "Open: 164.6 mm wide, 117.8 mm tall, 5.2 mm deep. Closed: 84.1 mm wide, 117.8 mm tall, 11.3 mm deep. Weight 254 g"
+        },
+        {
+          "term": "Inner display",
+          "detail": "7.6-inch Super Retina XDR OLED folding display, 1878 x 2670 at 430 ppi, nano-texture finish"
+        },
+        {
+          "term": "Outer display",
+          "detail": "5.4-inch Super Retina XDR OLED, 1398 x 2034 at 460 ppi"
+        },
+        {
+          "term": "Both displays",
+          "detail": "ProMotion up to 120Hz, Always-On, Dynamic Island; 1,000 nits typical, 1,600 nits HDR peak, 3,000 nits outdoor peak; support Apple Pencil (USB-C)"
+        },
+        {
+          "term": "Chip",
+          "detail": "A20 Pro chip with 6-core CPU, 7-core GPU with Neural Accelerators, dual 16-core Neural Engine"
+        },
+        {
+          "term": "Rear cameras",
+          "detail": "48MP Dual Fusion system: 48MP Fusion Main (26mm, f/1.6) with 2x optical-quality Telephoto, 48MP Fusion Ultra Wide (13mm, f/2.2); digital zoom up to 10x"
+        },
+        {
+          "term": "Front cameras",
+          "detail": "Outer: 12MP Center Stage camera, f/2.2. Inner: under-display FaceTime camera, f/1.8"
+        },
+        {
+          "term": "Battery",
+          "detail": "Dual batteries; up to 24 hours typical use; video playback up to 44 hours (outer display) or 31 hours (inner display)"
+        },
+        {
+          "term": "Security",
+          "detail": "Touch ID in the side button"
+        },
+        {
+          "term": "Water and dust",
+          "detail": "IP68 (maximum depth of 6 meters up to 30 minutes) under IEC 60529"
+        },
+        {
+          "term": "Connectivity",
+          "detail": "5G (sub-6 GHz), Apple C2 modem, Apple N1 chip with Wi-Fi 7, Bluetooth 6, second-generation Ultra Wideband; USB-C (USB 3), MagSafe and Qi2 up to 25W"
+        },
+        {
+          "term": "SIM",
+          "detail": "Dual eSIM only (no physical SIM)"
+        }
+      ],
+      "seo": {
+        "title": "iPhone Duo, Brand New in Quezon City | MobileCart PH",
+        "description": "iPhone Duo with 7.6-inch folding display and A20 Pro chip, 256GB to 2TB. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-iphone",
+          "order": 10,
+          "hover_image": "iphone-duo-2"
+        },
+        {
+          "listing": "iphone",
+          "order": 10,
+          "hover_image": "iphone-duo-2"
+        }
+      ]
+    },
+    {
+      "slug": "mac-mini-m4",
+      "name": "Mac mini (M4 / M4 Pro)",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [],
+      "default_colour": null,
+      "capacity_label": "Storage",
+      "capacities": [
+        "M4 &middot; 16GB &middot; 256GB",
+        "M4 &middot; 16GB &middot; 512GB",
+        "M4 &middot; 24GB &middot; 512GB",
+        "M4 Pro &middot; 24GB &middot; 512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M4 / M4 Pro Chip",
+          "text": "12-core CPU with 8 performance and 4 efficiency cores, 16-core GPU with hardware ray tracing, 16-core Neural Engine, 273GB/s memory bandwidth."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Thunderbolt 4 / 5",
+          "text": "M4: three Thunderbolt 4 / USB 4 ports (up to 40Gb/s). M4 Pro: three Thunderbolt 5 / USB 4 ports (up to 120Gb/s). Both add HDMI and Gigabit Ethernet."
+        },
+        {
+          "icon": "ruler",
+          "title": "Up to 3 Displays",
+          "text": "M4: two 6K displays plus one 5K over Thunderbolt or 4K over HDMI. M4 Pro: three 6K displays. HDMI supports one display up to 8K at 60Hz or 4K at 240Hz on both."
+        }
+      ],
+      "heading": "Mac mini (M4 / M4<br />Pro)",
+      "description": "Looks small, lives large: Mac mini with the M4 or M4 Pro chip, up to 24GB unified memory, five USB-C ports including Thunderbolt, HDMI, Gigabit Ethernet and support for up to three displays &mdash; in a 12.7cm-square box.",
+      "box": {
+        "image": null,
+        "items": [
+          "Mac mini",
+          "Power cord (1.8 m)"
+        ],
+        "note": "Display, keyboard and mouse are not included."
+      },
+      "specs": [
+        {
+          "term": "Apple M4 Chip",
+          "detail": "10-core CPU with 4 performance and 6 efficiency cores, 10-core GPU with hardware ray tracing, 16-core Neural Engine, 120GB/s memory bandwidth."
+        },
+        {
+          "term": "Apple M4 Pro Chip",
+          "detail": "12-core CPU with 8 performance and 4 efficiency cores, 16-core GPU with hardware ray tracing, 16-core Neural Engine, 273GB/s memory bandwidth."
+        },
+        {
+          "term": "Unified Memory",
+          "detail": "16GB or 24GB on M4; 24GB on M4 Pro. Memory and storage are set at purchase and cannot be upgraded later."
+        },
+        {
+          "term": "SSD Storage",
+          "detail": "256GB or 512GB on M4; 512GB on M4 Pro."
+        },
+        {
+          "term": "Thunderbolt on the Back",
+          "detail": "M4: three Thunderbolt 4 / USB 4 ports (up to 40Gb/s). M4 Pro: three Thunderbolt 5 / USB 4 ports (up to 120Gb/s). Both add HDMI and Gigabit Ethernet."
+        },
+        {
+          "term": "USB-C on the Front",
+          "detail": "Two USB 3 ports (up to 10Gb/s) and a 3.5mm headphone jack with high-impedance support, right where you can reach them."
+        },
+        {
+          "term": "Up to Three Displays",
+          "detail": "M4: two 6K displays plus one 5K over Thunderbolt or 4K over HDMI. M4 Pro: three 6K displays. HDMI supports one display up to 8K at 60Hz or 4K at 240Hz on both."
+        },
+        {
+          "term": "Wi-Fi 6E + Bluetooth 5.3",
+          "detail": "Wi-Fi 6E, Bluetooth 5.3 and 10/100/1000BASE-T Gigabit Ethernet."
+        },
+        {
+          "term": "Media Engine",
+          "detail": "Hardware-accelerated H.264, HEVC, ProRes and ProRes RAW, plus AV1 decode."
+        },
+        {
+          "term": "Built-in Speaker",
+          "detail": "For alerts and casual playback; HDMI carries multichannel audio out."
+        },
+        {
+          "term": "Compact",
+          "detail": "12.7cm × 12.7cm × 5.0cm. 0.67kg (M4) or 0.73kg (M4 Pro). Apple&#x27;s first carbon-neutral Mac."
+        },
+        {
+          "term": "macOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with iPhone Mirroring and Continuity across Apple devices."
+        }
+      ],
+      "seo": {
+        "title": "Mac mini (M4 / M4 Pro), Brand New | MobileCart PH",
+        "description": "Mac mini (M4 / M4 Pro) with five USB-C ports and support for up to three displays. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    },
+    {
+      "slug": "macbook-air-13-m5-2026",
+      "name": "M5 MacBook Air 13\" 2026",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Sky Blue",
+          "hex": "#b9d3e8",
+          "image": "macbook-air-13-inch-m5"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "macbook-air-13-inch-m5-color-silver"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f0e6d8",
+          "image": "macbook-air-13-inch-m5-color-starlight"
+        },
+        {
+          "name": "Midnight",
+          "hex": "#3a414b",
+          "image": "macbook-air-13-inch-m5-color-midnight"
+        }
+      ],
+      "default_colour": "Sky Blue",
+      "capacity_label": "Storage",
+      "capacities": [
+        "16GB &middot; 512GB",
+        "16GB &middot; 1TB",
+        "24GB &middot; 1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M5 Chip",
+          "text": "10-core CPU with 4 super cores and 6 efficiency cores, 8-core or 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine. 153GB/s memory bandwidth."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "18-Hour Battery",
+          "text": "Up to 18 hours video streaming, up to 15 hours wireless web. Fast-charge capable with a 70W or higher adapter (sold separately)."
+        },
+        {
+          "icon": "mobile",
+          "title": "Center Stage Camera",
+          "text": "1080p HD video with Desk View support and computational video for sharper calls."
+        }
+      ],
+      "heading": "M5 MacBook Air 13&quot;<br />2026",
+      "description": "Might takes flight: the Apple M5 chip with 10-core CPU, a 13.6-inch Liquid Retina display, a 12MP Center Stage camera, up to 18 hours of battery life, Wi-Fi 7 and MagSafe 3 &mdash; in a 1.13cm fanless design.",
+      "box": {
+        "image": "macbook-air-13-m5-2026",
+        "items": [
+          "13-inch MacBook Air",
+          "40W Dynamic Power Adapter with 60W Max",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "A power adapter is included with this Mac."
+      },
+      "specs": [
+        {
+          "term": "Apple M5 Chip",
+          "detail": "10-core CPU with 4 super cores and 6 efficiency cores, 8-core or 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine. 153GB/s memory bandwidth."
+        },
+        {
+          "term": "Unified Memory",
+          "detail": "16GB or 24GB depending on configuration. Memory and storage are set at purchase and cannot be upgraded later."
+        },
+        {
+          "term": "SSD Storage",
+          "detail": "512GB or 1TB depending on configuration."
+        },
+        {
+          "term": "13.6-inch Liquid Retina",
+          "detail": "2560×1664 at 224 ppi, 500 nits, P3 wide color, True Tone, 1 billion colors."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 18 hours video streaming, up to 15 hours wireless web. Fast-charge capable with a 70W or higher adapter (sold separately)."
+        },
+        {
+          "term": "12MP Center Stage Camera",
+          "detail": "1080p HD video with Desk View support and computational video for sharper calls."
+        },
+        {
+          "term": "Four-Speaker Sound",
+          "detail": "Spatial Audio with Dolby Atmos on the built-in speakers, three-mic array with Voice Isolation."
+        },
+        {
+          "term": "MagSafe 3 + Two Thunderbolt 4",
+          "detail": "MagSafe 3 charging, two Thunderbolt 4 / USB 4 ports (up to 40Gb/s) and a 3.5mm headphone jack with high-impedance support."
+        },
+        {
+          "term": "Up to Two External Displays",
+          "detail": "Two displays up to 6K at 60Hz, or one up to 8K at 60Hz, while the built-in display stays on."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Apple N1 wireless chip with Wi-Fi 7, Bluetooth 6 and Thread."
+        },
+        {
+          "term": "Magic Keyboard + Touch ID",
+          "detail": "Backlit keyboard with 12 full-height function keys, Touch ID and a Force Touch trackpad."
+        },
+        {
+          "term": "Thin and Light",
+          "detail": "1.13cm thin, 1.23kg, 100% recycled aluminium enclosure, fanless design."
+        },
+        {
+          "term": "macOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with iPhone Mirroring and Continuity across Apple devices."
+        }
+      ],
+      "seo": {
+        "title": "M5 MacBook Air 13\" 2026, Brand New | MobileCart PH",
+        "description": "M5 MacBook Air 13\" 2026 with 13.6-inch display and up to 18 hours of battery. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    },
+    {
+      "slug": "macbook-air-15-m5-2026",
+      "name": "M5 MacBook Air 15\" 2026",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Midnight",
+          "hex": "#3a414b",
+          "image": "macbook-air-15-inch-m5-color-midnight"
+        },
+        {
+          "name": "Sky Blue",
+          "hex": "#b9d3e8",
+          "image": "macbook-air-15-inch-m5"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "macbook-air-15-inch-m5-color-silver"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f0e6d8",
+          "image": "macbook-air-15-inch-m5-color-starlight"
+        }
+      ],
+      "default_colour": "Sky Blue",
+      "capacity_label": "Storage",
+      "capacities": [
+        "16GB &middot; 512GB",
+        "16GB &middot; 1TB",
+        "24GB &middot; 1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M5 Chip",
+          "text": "10-core CPU with 4 super cores and 6 efficiency cores, 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine. 153GB/s memory bandwidth."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "18-Hour Battery",
+          "text": "Up to 18 hours video streaming, up to 15 hours wireless web on a 66.5-watt-hour battery. Fast-charge capable with a 70W or higher adapter (sold separately)."
+        },
+        {
+          "icon": "mobile",
+          "title": "Center Stage Camera",
+          "text": "1080p HD video with Desk View support and computational video for sharper calls."
+        }
+      ],
+      "heading": "M5 MacBook Air 15&quot;<br />2026",
+      "description": "M5, the chip that zips: the Apple M5 chip with 10-core CPU and 10-core GPU, a 15.3-inch Liquid Retina display, six-speaker sound, a 12MP Center Stage camera and up to 18 hours of battery life &mdash; in a 1.15cm fanless design.",
+      "box": {
+        "image": "macbook-air-15-m5-2026",
+        "items": [
+          "15-inch MacBook Air",
+          "40W Dynamic Power Adapter with 60W Max",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "A power adapter is included with this Mac."
+      },
+      "specs": [
+        {
+          "term": "Apple M5 Chip",
+          "detail": "10-core CPU with 4 super cores and 6 efficiency cores, 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine. 153GB/s memory bandwidth."
+        },
+        {
+          "term": "Unified Memory",
+          "detail": "16GB or 24GB depending on configuration. Memory and storage are set at purchase and cannot be upgraded later."
+        },
+        {
+          "term": "SSD Storage",
+          "detail": "512GB or 1TB depending on configuration."
+        },
+        {
+          "term": "15.3-inch Liquid Retina",
+          "detail": "2880×1864 at 224 ppi, 500 nits, P3 wide color, True Tone, 1 billion colors."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 18 hours video streaming, up to 15 hours wireless web on a 66.5-watt-hour battery. Fast-charge capable with a 70W or higher adapter (sold separately)."
+        },
+        {
+          "term": "12MP Center Stage Camera",
+          "detail": "1080p HD video with Desk View support and computational video for sharper calls."
+        },
+        {
+          "term": "Six-Speaker Sound",
+          "detail": "Force-cancelling woofers, Spatial Audio with Dolby Atmos on the built-in speakers, three-mic array with Voice Isolation."
+        },
+        {
+          "term": "MagSafe 3 + Two Thunderbolt 4",
+          "detail": "MagSafe 3 charging, two Thunderbolt 4 / USB 4 ports (up to 40Gb/s) and a 3.5mm headphone jack with high-impedance support."
+        },
+        {
+          "term": "Up to Two External Displays",
+          "detail": "Two displays up to 6K at 60Hz, or one up to 8K at 60Hz, while the built-in display stays on."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Apple N1 wireless chip with Wi-Fi 7, Bluetooth 6 and Thread."
+        },
+        {
+          "term": "Magic Keyboard + Touch ID",
+          "detail": "Backlit keyboard with 12 full-height function keys, Touch ID and a Force Touch trackpad."
+        },
+        {
+          "term": "Thin and Light",
+          "detail": "1.15cm thin, 1.51kg, 100% recycled aluminium enclosure, fanless design."
+        },
+        {
+          "term": "macOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with iPhone Mirroring and Continuity across Apple devices."
+        }
+      ],
+      "seo": {
+        "title": "M5 MacBook Air 15\" 2026, Brand New | MobileCart PH",
+        "description": "M5 MacBook Air 15\" 2026 with 15.3-inch display and up to 18 hours of battery. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-mac",
+          "order": 50,
+          "name": "MacBook Air 15-inch M5",
+          "alt": "MacBook Air 15-inch M5 in Sky Blue"
+        },
+        {
+          "listing": "mac",
+          "order": 50,
+          "name": "MacBook Air 15-inch M5",
+          "alt": "MacBook Air 15-inch M5 in Sky Blue"
+        }
+      ]
+    },
+    {
+      "slug": "macbook-neo",
+      "name": "MacBook Neo",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "macbook-neo-13-inch-a18-pro-color-silver"
+        },
+        {
+          "name": "Blush",
+          "hex": "#e9c4c0",
+          "image": "macbook-neo-13-inch-a18-pro-color-blush"
+        },
+        {
+          "name": "Citrus",
+          "hex": "#dddc8d",
+          "image": "macbook-neo-13-inch-a18-pro"
+        },
+        {
+          "name": "Indigo",
+          "hex": "#657189",
+          "image": "macbook-neo-13-inch-a18-pro-color-indigo"
+        }
+      ],
+      "default_colour": "Citrus",
+      "capacity_label": "Storage",
+      "capacities": [
+        "8GB &middot; 256GB",
+        "8GB &middot; 512GB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "A18 Pro Chip",
+          "text": "6-core CPU with 2 performance and 4 efficiency cores, 5-core GPU with hardware ray tracing, 16-core Neural Engine. The same chip family as iPhone 16 Pro, now in a Mac."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "16-Hour Battery",
+          "text": "Up to 16 hours video streaming, up to 11 hours wireless web on a 36.5-watt-hour battery."
+        },
+        {
+          "icon": "ruler",
+          "title": "13-inch Liquid Retina",
+          "text": "2408×1506 at 219 ppi, 500 nits, 1 billion colors, sRGB."
+        }
+      ],
+      "description": "Hello, Neo: Apple&#x27;s most affordable MacBook, with the A18 Pro chip, a 13-inch Liquid Retina display, up to 16 hours of battery life, a 1080p FaceTime HD camera and macOS with Apple Intelligence &mdash; in four colors.",
+      "box": {
+        "image": "macbook-neo",
+        "items": [
+          "MacBook Neo",
+          "20W USB-C Power Adapter",
+          "USB-C Charge Cable (1.5 m)"
+        ],
+        "note": "A power adapter is included with this Mac."
+      },
+      "specs": [
+        {
+          "term": "A18 Pro Chip",
+          "detail": "6-core CPU with 2 performance and 4 efficiency cores, 5-core GPU with hardware ray tracing, 16-core Neural Engine. The same chip family as iPhone 16 Pro, now in a Mac."
+        },
+        {
+          "term": "8GB Unified Memory",
+          "detail": "On both configurations. Memory and storage are set at purchase and cannot be upgraded later."
+        },
+        {
+          "term": "SSD Storage",
+          "detail": "256GB or 512GB depending on configuration."
+        },
+        {
+          "term": "13-inch Liquid Retina",
+          "detail": "2408×1506 at 219 ppi, 500 nits, 1 billion colors, sRGB."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "Up to 16 hours video streaming, up to 11 hours wireless web on a 36.5-watt-hour battery."
+        },
+        {
+          "term": "Magic Keyboard",
+          "detail": "Full-size keyboard with 12 function keys and a Multi-Touch trackpad. The 512GB configuration adds Touch ID for unlocking, Apple Pay and password autofill."
+        },
+        {
+          "term": "1080p FaceTime HD Camera",
+          "detail": "1080p video with computational video for sharper calls, plus a dual-mic array with Voice Isolation."
+        },
+        {
+          "term": "Dual-Speaker Sound",
+          "detail": "Spatial Audio with Dolby Atmos on the built-in speakers, and a 3.5mm headphone jack."
+        },
+        {
+          "term": "USB-C Ports",
+          "detail": "One USB 3 port (up to 10Gb/s, DisplayPort) and one USB 2 port, both with charging."
+        },
+        {
+          "term": "One External Display",
+          "detail": "Up to 4K at 60Hz while the built-in display stays on."
+        },
+        {
+          "term": "Wi-Fi 6E + Bluetooth 6",
+          "detail": "Wi-Fi 6E and Bluetooth 6."
+        },
+        {
+          "term": "Thin and Light",
+          "detail": "1.27cm thin, 1.23kg, 90% recycled aluminium, in Silver, Blush, Citrus or Indigo."
+        },
+        {
+          "term": "macOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with iPhone Mirroring and Continuity across Apple devices."
+        }
+      ],
+      "seo": {
+        "title": "MacBook Neo, Brand New in Quezon City | MobileCart PH",
+        "description": "MacBook Neo with 13-inch display, A18 Pro chip and up to 16 hours of battery. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-mac",
+          "order": 70,
+          "name": "MacBook Neo 13-inch A18 Pro",
+          "alt": "MacBook Neo 13-inch A18 Pro in Citrus"
+        },
+        {
+          "listing": "mac",
+          "order": 70,
+          "name": "MacBook Neo 13-inch A18 Pro",
+          "alt": "MacBook Neo 13-inch A18 Pro in Citrus"
+        }
+      ]
+    },
+    {
+      "slug": "macbook-pro-14-m5",
+      "name": "M5 MacBook Pro 14\"",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2b2b2e",
+          "image": "macbook-pro-14-inch-m5-color-space-black"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "macbook-pro-14-inch-m5"
+        }
+      ],
+      "default_colour": "Silver",
+      "capacity_label": "Storage",
+      "capacities": [
+        "16GB &middot; 1TB",
+        "24GB &middot; 1TB"
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M5 Chip",
+          "text": "10-core CPU with 4 super cores and 6 efficiency cores, 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine. 153GB/s memory bandwidth and a media engine with ProRes and ProRes RAW acceleration."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "24-Hour Battery",
+          "text": "Up to 24 hours video streaming, up to 16 hours wireless web on a 72.4-watt-hour battery. Fast-charge capable with a 96W or higher adapter (sold separately)."
+        },
+        {
+          "icon": "mobile",
+          "title": "Center Stage Camera",
+          "text": "1080p HD video with Desk View support and computational video for sharper calls."
+        }
+      ],
+      "heading": "M5 MacBook Pro<br />14&quot;",
+      "description": "14-inch model, now supercharged by M5: the Apple M5 chip with 10-core CPU and 10-core GPU, a 14.2-inch Liquid Retina XDR display with ProMotion, six-speaker sound, HDMI and SDXC ports, and up to 24 hours of battery life.",
+      "box": {
+        "image": "macbook-pro-14-m5",
+        "items": [
+          "14-inch MacBook Pro",
+          "70W USB-C Power Adapter",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "A power adapter is included with this Mac."
+      },
+      "specs": [
+        {
+          "term": "Apple M5 Chip",
+          "detail": "10-core CPU with 4 super cores and 6 efficiency cores, 10-core GPU with Neural Accelerators and hardware ray tracing, 16-core Neural Engine. 153GB/s memory bandwidth and a media engine with ProRes and ProRes RAW acceleration."
+        },
+        {
+          "term": "Unified Memory",
+          "detail": "16GB or 24GB depending on configuration. Memory and storage are set at purchase and cannot be upgraded later."
+        },
+        {
+          "term": "1TB SSD Storage",
+          "detail": "On both configurations."
+        },
+        {
+          "term": "14.2-inch Liquid Retina XDR",
+          "detail": "3024×1964 at 254 ppi, ProMotion up to 120Hz, 1000 nits sustained and 1600 nits peak HDR brightness, up to 1000 nits SDR outdoors, P3 wide Color, True Tone."
+        },
+        {
+          "term": "Longest Battery on a MacBook Pro M5",
+          "detail": "Up to 24 hours video streaming, up to 16 hours wireless web on a 72.4-watt-hour battery. Fast-charge capable with a 96W or higher adapter (sold separately)."
+        },
+        {
+          "term": "Pro Ports",
+          "detail": "Three Thunderbolt 4 / USB 4 ports (up to 40Gb/s), HDMI, SDXC card slot, MagSafe 3 and a 3.5mm headphone jack with high-impedance support."
+        },
+        {
+          "term": "Up to Two External Displays",
+          "detail": "Two displays up to 6K at 60Hz, or one up to 8K at 60Hz, over Thunderbolt or HDMI, while the built-in display stays on."
+        },
+        {
+          "term": "12MP Center Stage Camera",
+          "detail": "1080p HD video with Desk View support and computational video for sharper calls."
+        },
+        {
+          "term": "Six-Speaker Sound",
+          "detail": "High-fidelity speakers with force-cancelling woofers, Spatial Audio with Dolby Atmos, studio-quality three-mic array with Voice Isolation."
+        },
+        {
+          "term": "Wi-Fi 6E + Bluetooth 5.3",
+          "detail": "Wi-Fi 6E and Bluetooth 5.3."
+        },
+        {
+          "term": "Magic Keyboard + Touch ID",
+          "detail": "Backlit keyboard with 12 full-height function keys, Touch ID and a Force Touch trackpad."
+        },
+        {
+          "term": "Built to Last",
+          "detail": "1.55cm thin, 1.55kg, 100% recycled aluminium enclosure."
+        },
+        {
+          "term": "macOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with iPhone Mirroring and Continuity across Apple devices."
+        }
+      ],
+      "seo": {
+        "title": "M5 MacBook Pro 14\", Brand New in Quezon City | MobileCart PH",
+        "description": "M5 MacBook Pro 14\" with 14.2-inch XDR display and up to 24 hours of battery. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-mac",
+          "order": 60,
+          "name": "MacBook Pro 14-inch M5",
+          "alt": "MacBook Pro 14-inch M5 in Silver"
+        },
+        {
+          "listing": "mac",
+          "order": 60,
+          "name": "MacBook Pro 14-inch M5",
+          "alt": "MacBook Pro 14-inch M5 in Silver"
+        }
+      ]
+    },
+    {
+      "slug": "macbook-pro-14-m5-pro-max",
+      "name": "MacBook Pro 14\" M5 Pro / M5 Max",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2b2b2e",
+          "image": "macbook-pro-14-inch-m5-color-space-black"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "macbook-pro-14-inch-m5"
+        }
+      ],
+      "default_colour": "Silver",
+      "capacity_label": "Storage",
+      "capacities": [
+        "M5 Pro &middot; 24GB &middot; 1TB",
+        "M5 Pro &middot; 24GB &middot; 1TB",
+        "M5 Max &middot; 36GB &middot; 2TB"
+      ],
+      "features": [
+        {
+          "icon": "shield-check",
+          "title": "M5 Pro / M5 Max",
+          "text": "15-core CPU / 16-core GPU or 18-core CPU / 20-core GPU, with Neural Accelerators, hardware ray tracing and a 16-core Neural Engine. 307GB/s memory bandwidth and a media engine with ProRes and ProRes RAW acceleration."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Thunderbolt 5",
+          "text": "Three Thunderbolt 5 / USB 4 ports (up to 120Gb/s), HDMI, SDXC card slot, MagSafe 3 and a 3.5mm headphone jack with high-impedance support."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "22-Hour Battery",
+          "text": "M5 Pro: up to 22 hours video streaming, 14 hours wireless web. M5 Max: up to 20 hours video streaming, 13 hours wireless web. 72.4-watt-hour battery, fast-charge capable with a 96W or higher adapter."
+        }
+      ],
+      "heading": "MacBook Pro 14&quot; M5 Pro / M5<br />Max",
+      "description": "Fast runs in the family: the 14-inch MacBook Pro with M5 Pro or M5 Max, a 14.2-inch Liquid Retina XDR display with ProMotion, three Thunderbolt 5 ports, six-speaker sound and up to 22 hours of battery life.",
+      "box": {
+        "image": "macbook-pro-14-m5-pro-max",
+        "items": [
+          "14-inch MacBook Pro",
+          "70W USB-C Power Adapter (M5 Pro 15-core) or 96W USB-C Power Adapter (M5 Pro 18-core and M5 Max)",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "A power adapter is included with this Mac."
+      },
+      "specs": [
+        {
+          "term": "Apple M5 Pro Chip",
+          "detail": "15-core CPU / 16-core GPU or 18-core CPU / 20-core GPU, with Neural Accelerators, hardware ray tracing and a 16-core Neural Engine. 307GB/s memory bandwidth and a media engine with ProRes and ProRes RAW acceleration."
+        },
+        {
+          "term": "Apple M5 Max Chip",
+          "detail": "18-core CPU / 32-core GPU with Neural Accelerators, hardware ray tracing and a 16-core Neural Engine. 460GB/s memory bandwidth and two video encode and two ProRes engines for heavy video work."
+        },
+        {
+          "term": "Unified Memory",
+          "detail": "24GB on M5 Pro, 36GB on M5 Max. Memory and storage are set at purchase and cannot be upgraded later."
+        },
+        {
+          "term": "SSD Storage",
+          "detail": "1TB on M5 Pro, 2TB on M5 Max."
+        },
+        {
+          "term": "14.2-inch Liquid Retina XDR",
+          "detail": "3024×1964 at 254 ppi, ProMotion up to 120Hz, 1000 nits sustained and 1600 nits peak HDR brightness, up to 1000 nits SDR outdoors, P3 wide color, True Tone."
+        },
+        {
+          "term": "All-Day Battery",
+          "detail": "M5 Pro: up to 22 hours video streaming, 14 hours wireless web. M5 Max: up to 20 hours video streaming, 13 hours wireless web. 72.4-watt-hour battery, fast-charge capable with a 96W or higher adapter."
+        },
+        {
+          "term": "Thunderbolt 5",
+          "detail": "Three Thunderbolt 5 / USB 4 ports (up to 120Gb/s), HDMI, SDXC card slot, MagSafe 3 and a 3.5mm headphone jack with high-impedance support."
+        },
+        {
+          "term": "External Displays",
+          "detail": "M5 Pro drives up to three external displays; M5 Max drives up to four, over Thunderbolt or HDMI, while the built-in display stays on."
+        },
+        {
+          "term": "12MP Center Stage Camera",
+          "detail": "1080p HD video with Desk View support and computational video for sharper calls."
+        },
+        {
+          "term": "Six-Speaker Sound",
+          "detail": "High-fidelity speakers with force-cancelling woofers, Spatial Audio with Dolby Atmos, studio-quality three-mic array with Voice Isolation."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Apple N1 wireless chip with Wi-Fi 7, Bluetooth 6 and Thread."
+        },
+        {
+          "term": "Magic Keyboard + Touch ID",
+          "detail": "Backlit keyboard with 12 full-height function keys, Touch ID and a Force Touch trackpad."
+        },
+        {
+          "term": "Built to Last",
+          "detail": "1.55cm thin, 1.60kg (M5 Pro) or 1.62kg (M5 Max), 100% recycled aluminium enclosure."
+        },
+        {
+          "term": "macOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with iPhone Mirroring and Continuity across Apple devices."
+        }
+      ],
+      "seo": {
+        "title": "MacBook Pro 14\" M5 Pro / M5 Max, Brand New | MobileCart PH",
+        "description": "MacBook Pro 14\" M5 Pro / M5 Max with 14.2-inch XDR display and Thunderbolt 5. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    },
+    {
+      "slug": "macbook-pro-14-m6",
+      "name": "MacBook Pro 14-inch M6",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2e2c2f",
+          "image": "macbook-pro-14-m6"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e5",
+          "image": "macbook-pro-14-m6-2"
+        }
+      ],
+      "default_colour": "Space Black",
+      "capacity_label": "Configuration",
+      "capacities": [
+        "M6 12-core CPU, 12-core GPU · 16GB · 1TB",
+        "M6 12-core CPU, 12-core GPU · 24GB · 1TB",
+        "M6 12-core CPU, 12-core GPU · 32GB · 1TB"
+      ],
+      "gallery": [
+        {
+          "image": "macbook-pro-14-m6",
+          "alt": "MacBook Pro 14-inch M6 in Space Black"
+        },
+        {
+          "image": "macbook-pro-14-m6-2",
+          "alt": "MacBook Pro 14-inch M6 in Silver"
+        },
+        {
+          "image": "macbook-pro-14-m6-3",
+          "alt": "MacBook Pro 14-inch M6 opened, side view"
+        }
+      ],
+      "features": [
+        {
+          "icon": "microchip",
+          "title": "M6 Chip",
+          "text": "12-core CPU (2 super, 4 performance, 6 efficiency cores) and 12-core GPU with Neural Accelerators. More CPU and GPU cores than M5, additional Neural Accelerators and Apple's first Dual 16-core Neural Engine."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 24 Hours",
+          "text": "72.4Wh battery rated for up to 24 hours of video streaming and 16 hours of wireless web. A 70W USB-C Power Adapter is in the box."
+        },
+        {
+          "icon": "ruler",
+          "title": "14.2-inch Liquid Retina XDR",
+          "text": "3024 x 1964 at 254 ppi, 1,000 nits sustained and 1,600 nits peak HDR, ProMotion up to 120Hz. Nano-texture display is a build-to-order option."
+        }
+      ],
+      "heading": "MacBook Pro<br />14-inch M6",
+      "description": "More power for the 14-inch MacBook Pro: the M6 chip with a 12-core CPU and 12-core GPU, 16GB to 32GB of unified memory, a 14.2-inch Liquid Retina XDR display with up to 1,600 nits peak HDR brightness, Wi-Fi 7, and up to 24 hours of battery life.",
+      "box": {
+        "image": "macbook-pro-14-m6",
+        "items": [
+          "14-inch MacBook Pro",
+          "70W USB-C Power Adapter",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "A polishing cloth is included only with the nano-texture display option."
+      },
+      "specs": [
+        {
+          "term": "Chip",
+          "detail": "Apple M6: 12-core CPU (2 super, 4 performance, 6 efficiency cores), 12-core GPU, Dual 16-core Neural Engine"
+        },
+        {
+          "term": "Memory",
+          "detail": "16GB (153GB/s), 24GB or 32GB (170GB/s) unified memory"
+        },
+        {
+          "term": "Storage",
+          "detail": "1TB, 2TB or 4TB SSD"
+        },
+        {
+          "term": "Display",
+          "detail": "14.2-inch Liquid Retina XDR, 3024 x 1964 at 254 ppi; 1,000 nits sustained, 1,600 nits peak (HDR); ProMotion up to 120Hz; nano-texture option"
+        },
+        {
+          "term": "Battery",
+          "detail": "72.4Wh; up to 24 hours video streaming, up to 16 hours wireless web"
+        },
+        {
+          "term": "Charging",
+          "detail": "70W USB-C Power Adapter included; fast charge with 96W or higher"
+        },
+        {
+          "term": "Ports",
+          "detail": "Three Thunderbolt 4 (USB-C), HDMI, SDXC card slot, MagSafe 3, 3.5mm headphone jack"
+        },
+        {
+          "term": "External displays",
+          "detail": "Up to two external displays"
+        },
+        {
+          "term": "Camera",
+          "detail": "12MP Center Stage camera with Desk View, 1080p video"
+        },
+        {
+          "term": "Audio",
+          "detail": "Six-speaker sound system with force-cancelling woofers; three-mic array"
+        },
+        {
+          "term": "Wireless",
+          "detail": "Apple N1 chip: Wi-Fi 7, Bluetooth 6, Thread"
+        },
+        {
+          "term": "Keyboard",
+          "detail": "Backlit Magic Keyboard with Touch ID; Force Touch trackpad"
+        },
+        {
+          "term": "Size and weight",
+          "detail": "1.55 x 31.26 x 22.12 cm; 1.55 kg"
+        }
+      ],
+      "seo": {
+        "title": "MacBook Pro 14-inch M6, Brand New | MobileCart PH",
+        "description": "MacBook Pro 14-inch M6 with 14.2-inch XDR display and 16GB to 32GB of memory. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-mac",
+          "order": 10
+        },
+        {
+          "listing": "mac",
+          "order": 10
+        }
+      ]
+    },
+    {
+      "slug": "macbook-pro-14-proled-xdr",
+      "name": "MacBook Pro 14-inch PROLED XDR",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2e2c2f",
+          "image": "macbook-pro-14-proled-xdr-color-space-black"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e5",
+          "image": "macbook-pro-14-proled-xdr-color-silver"
+        }
+      ],
+      "default_colour": "Space Black",
+      "capacity_label": "Configuration",
+      "capacities": [
+        "M5 Pro 15-core CPU, 16-core GPU · 24GB · 1TB",
+        "M5 Pro 18-core CPU, 20-core GPU · 48GB · 1TB",
+        "M5 Max 18-core CPU, 32-core GPU · 36GB · 2TB"
+      ],
+      "gallery": [
+        {
+          "colour": "Space Black"
+        },
+        {
+          "colour": "Silver"
+        },
+        {
+          "image": "macbook-pro-14-proled-xdr",
+          "alt": "Two MacBook Pro PROLED XDR laptops, front view"
+        },
+        {
+          "image": "macbook-pro-14-proled-xdr-2",
+          "alt": "Two MacBook Pro PROLED XDR laptops, side view"
+        }
+      ],
+      "features": [
+        {
+          "icon": "mobile",
+          "title": "Tandem OLED with Touch",
+          "text": "14.2-inch PROLED XDR tandem OLED, 3024 x 1986 at 254 ppi, 10,000,000:1 contrast and 2,000 nits peak. First Mac with Multi-Touch on the display and a Dynamic Island."
+        },
+        {
+          "icon": "microchip",
+          "title": "M5 Pro or M5 Max",
+          "text": "Up to an 18-core CPU and 40-core GPU with M5 Max, up to 128GB of unified memory and up to 16TB of storage. Three Thunderbolt 5 ports."
+        },
+        {
+          "icon": "ruler",
+          "title": "Thinner and Lighter",
+          "text": "1.50 cm thin and 1.38 kg with M5 Pro (1.40 kg with M5 Max). Up to 22 hours of video streaming on a 72.6Wh battery."
+        }
+      ],
+      "heading": "MacBook Pro<br />14-inch PROLED XDR",
+      "description": "A new kind of MacBook Pro: a 14.2-inch PROLED XDR tandem OLED display with Touch, up to 2,000 nits peak brightness and a 10,000,000:1 contrast ratio, M5 Pro or M5 Max, Thunderbolt 5, and up to 22 hours of battery life in a 1.38 kg design.",
+      "box": {
+        "image": "macbook-pro-14-proled-xdr",
+        "items": [
+          "14-inch MacBook Pro with PROLED XDR Display",
+          "70W or 96W USB-C Power Adapter (depends on chip)",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "70W adapter with M5 Pro 15-core CPU; 96W adapter with M5 Pro 18-core CPU or M5 Max. A polishing cloth is included only with the nano-texture glass option."
+      },
+      "specs": [
+        {
+          "term": "Chip",
+          "detail": "M5 Pro (15-core CPU/16-core GPU or 18-core CPU/20-core GPU) or M5 Max (18-core CPU with 32-core or 40-core GPU)"
+        },
+        {
+          "term": "Memory",
+          "detail": "24GB, 48GB or 64GB (M5 Pro); 36GB, 48GB, 64GB or 128GB (M5 Max)"
+        },
+        {
+          "term": "Storage",
+          "detail": "1TB to 4TB (M5 Pro); 2TB to 16TB (M5 Max)"
+        },
+        {
+          "term": "Display",
+          "detail": "14.2-inch PROLED XDR tandem OLED, 3024 x 1986 at 254 ppi; 10,000,000:1 contrast; 1,000 nits sustained, 2,000 nits peak (HDR and SDR outdoor); P3 + Adobe RGB"
+        },
+        {
+          "term": "Refresh rate",
+          "detail": "ProMotion adaptive 10Hz to 120Hz"
+        },
+        {
+          "term": "Touch",
+          "detail": "Multi-Touch gestures on the display; Dynamic Island; nano-texture glass option"
+        },
+        {
+          "term": "Battery",
+          "detail": "72.6Wh; up to 22 hours video streaming (M5 Pro), 20 hours (M5 Max)"
+        },
+        {
+          "term": "Ports",
+          "detail": "Three Thunderbolt 5 (USB-C), HDMI, SDXC card slot, MagSafe 3, 3.5mm headphone jack"
+        },
+        {
+          "term": "External displays",
+          "detail": "Up to three (M5 Pro) or four (M5 Max)"
+        },
+        {
+          "term": "Camera",
+          "detail": "12MP Center Stage camera with Desk View, 1080p video"
+        },
+        {
+          "term": "Wireless",
+          "detail": "Apple N1 chip: Wi-Fi 7, Bluetooth 6, Thread"
+        },
+        {
+          "term": "Size and weight",
+          "detail": "1.50 x 31.08 x 21.63 cm; 1.38 kg (M5 Pro), 1.40 kg (M5 Max)"
+        }
+      ],
+      "seo": {
+        "title": "MacBook Pro 14-inch PROLED XDR, Brand New | MobileCart PH",
+        "description": "MacBook Pro 14-inch PROLED XDR with 14.2-inch touch OLED, M5 Pro or M5 Max. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-mac",
+          "order": 20,
+          "image": "macbook-pro-14-proled-xdr",
+          "alt": "Two MacBook Pro PROLED XDR laptops, front view"
+        },
+        {
+          "listing": "mac",
+          "order": 20,
+          "image": "macbook-pro-14-proled-xdr",
+          "alt": "Two MacBook Pro PROLED XDR laptops, front view"
+        }
+      ]
+    },
+    {
+      "slug": "macbook-pro-16-m5-pro-max",
+      "name": "MacBook Pro 16\" (M5 Pro / M5 Max)",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2b2b2e",
+          "image": "macbook-pro-16-inch-m5-pro-color-space-black"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6e8",
+          "image": "macbook-pro-16-inch-m5-pro"
+        }
+      ],
+      "default_colour": "Silver",
+      "capacity_label": "Storage",
+      "capacities": [
+        "M5 Pro &middot; 24GB &middot; 1TB",
+        "M5 Pro &middot; 48GB &middot; 1TB",
+        "M5 Max &middot; 36GB &middot; 2TB",
+        "M5 Max &middot; 48GB &middot; 2TB"
+      ],
+      "features": [
+        {
+          "icon": "shield-check",
+          "title": "M5 Pro / M5 Max",
+          "text": "18-core CPU with 6 super cores and 12 performance cores, 20-core GPU with Neural Accelerators, hardware ray tracing and a 16-core Neural Engine. 307GB/s memory bandwidth and a media engine with ProRes and ProRes RAW acceleration."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Thunderbolt 5",
+          "text": "Three Thunderbolt 5 / USB 4 ports (up to 120Gb/s), HDMI, SDXC card slot, MagSafe 3 and a 3.5mm headphone jack with high-impedance support."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "24-Hour Battery",
+          "text": "M5 Pro: up to 24 hours video streaming, 17 hours wireless web. M5 Max: up to 22 hours video streaming, 16 hours wireless web. 100-watt-hour battery, fast-charge capable with the included 140W adapter."
+        }
+      ],
+      "heading": "MacBook Pro 16&quot; (M5 Pro / M5<br />Max)",
+      "description": "Fast runs in the family: the 16-inch MacBook Pro with M5 Pro or M5 Max, a 16.2-inch Liquid Retina XDR display with ProMotion, three Thunderbolt 5 ports, six-speaker sound and up to 24 hours of battery life.",
+      "box": {
+        "image": "macbook-pro-16-m5-pro-max",
+        "items": [
+          "16-inch MacBook Pro",
+          "140W USB-C Power Adapter",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "A power adapter is included with this Mac."
+      },
+      "specs": [
+        {
+          "term": "Apple M5 Pro Chip",
+          "detail": "18-core CPU with 6 super cores and 12 performance cores, 20-core GPU with Neural Accelerators, hardware ray tracing and a 16-core Neural Engine. 307GB/s memory bandwidth and a media engine with ProRes and ProRes RAW acceleration."
+        },
+        {
+          "term": "Apple M5 Max Chip",
+          "detail": "18-core CPU with 32-core or 40-core GPU, Neural Accelerators, hardware ray tracing and a 16-core Neural Engine. 460GB/s (32-core) or 614GB/s (40-core) memory bandwidth, with two video encode and two ProRes engines for heavy video work."
+        },
+        {
+          "term": "Unified Memory",
+          "detail": "24GB or 48GB on M5 Pro; 36GB or 48GB on M5 Max. Memory and storage are set at purchase and cannot be upgraded later."
+        },
+        {
+          "term": "SSD Storage",
+          "detail": "1TB on M5 Pro, 2TB on M5 Max."
+        },
+        {
+          "term": "16.2-inch Liquid Retina XDR",
+          "detail": "3456×2234 at 254 ppi, ProMotion up to 120Hz, 1000 nits sustained and 1600 nits peak HDR brightness, up to 1000 nits SDR outdoors, P3 wide color, True Tone."
+        },
+        {
+          "term": "Longest MacBook Pro Battery",
+          "detail": "M5 Pro: up to 24 hours video streaming, 17 hours wireless web. M5 Max: up to 22 hours video streaming, 16 hours wireless web. 100-watt-hour battery, fast-charge capable with the included 140W adapter."
+        },
+        {
+          "term": "Thunderbolt 5",
+          "detail": "Three Thunderbolt 5 / USB 4 ports (up to 120Gb/s), HDMI, SDXC card slot, MagSafe 3 and a 3.5mm headphone jack with high-impedance support."
+        },
+        {
+          "term": "External Displays",
+          "detail": "M5 Pro drives up to three external displays; M5 Max drives up to four, over Thunderbolt or HDMI, while the built-in display stays on."
+        },
+        {
+          "term": "12MP Center Stage Camera",
+          "detail": "1080p HD video with Desk View support and computational video for sharper calls."
+        },
+        {
+          "term": "Six-Speaker Sound",
+          "detail": "High-fidelity speakers with force-cancelling woofers, Spatial Audio with Dolby Atmos, studio-quality three-mic array with Voice Isolation."
+        },
+        {
+          "term": "Wi-Fi 7 + Bluetooth 6",
+          "detail": "Apple N1 wireless chip with Wi-Fi 7, Bluetooth 6 and Thread."
+        },
+        {
+          "term": "Magic Keyboard + Touch ID",
+          "detail": "Backlit keyboard with 12 full-height function keys, Touch ID and a Force Touch trackpad."
+        },
+        {
+          "term": "Built to Last",
+          "detail": "1.68cm thin, 2.14kg (M5 Pro) or 2.15kg (M5 Max), 100% recycled aluminium enclosure."
+        },
+        {
+          "term": "macOS + Apple Intelligence",
+          "detail": "Apple Intelligence built in, with iPhone Mirroring and Continuity across Apple devices."
+        }
+      ],
+      "seo": {
+        "title": "MacBook Pro 16\" (M5 Pro / M5 Max), Brand New | MobileCart PH",
+        "description": "MacBook Pro 16\" (M5 Pro / M5 Max) with 16.2-inch XDR display and Thunderbolt 5. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-mac",
+          "order": 40,
+          "name": "MacBook Pro 16-inch M5 Pro",
+          "alt": "MacBook Pro 16-inch M5 Pro in Silver"
+        },
+        {
+          "listing": "mac",
+          "order": 40,
+          "name": "MacBook Pro 16-inch M5 Pro",
+          "alt": "MacBook Pro 16-inch M5 Pro in Silver"
+        }
+      ]
+    },
+    {
+      "slug": "macbook-pro-16-proled-xdr",
+      "name": "MacBook Pro 16-inch PROLED XDR",
+      "brand": "Apple",
+      "category": "mac",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year Apple warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [
+        {
+          "name": "Space Black",
+          "hex": "#2e2c2f",
+          "image": "macbook-pro-16-proled-xdr-color-space-black"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e5",
+          "image": "macbook-pro-16-proled-xdr-color-silver"
+        }
+      ],
+      "default_colour": "Space Black",
+      "capacity_label": "Configuration",
+      "capacities": [
+        "M5 Pro 18-core CPU, 20-core GPU · 24GB · 1TB",
+        "M5 Pro 18-core CPU, 20-core GPU · 48GB · 1TB",
+        "M5 Max 18-core CPU, 32-core GPU · 36GB · 2TB",
+        "M5 Max 18-core CPU, 40-core GPU · 48GB · 2TB"
+      ],
+      "gallery": [
+        {
+          "colour": "Space Black"
+        },
+        {
+          "colour": "Silver"
+        },
+        {
+          "image": "macbook-pro-16-proled-xdr",
+          "alt": "Two MacBook Pro PROLED XDR laptops, front view"
+        },
+        {
+          "image": "macbook-pro-16-proled-xdr-2",
+          "alt": "Two MacBook Pro PROLED XDR laptops, side view"
+        }
+      ],
+      "features": [
+        {
+          "icon": "mobile",
+          "title": "Tandem OLED with Touch",
+          "text": "16.3-inch PROLED XDR tandem OLED, 3472 x 2266 at 254 ppi, 10,000,000:1 contrast and 2,000 nits peak. Multi-Touch on the display and a Dynamic Island."
+        },
+        {
+          "icon": "microchip",
+          "title": "M5 Pro or M5 Max",
+          "text": "18-core CPU with up to a 40-core GPU, up to 128GB of unified memory and up to 16TB of storage. Three Thunderbolt 5 ports."
+        },
+        {
+          "icon": "battery-charging",
+          "title": "Up to 24 Hours",
+          "text": "100Wh battery rated for up to 24 hours of video streaming with M5 Pro. A 140W USB-C Power Adapter is in the box."
+        }
+      ],
+      "heading": "MacBook Pro<br />16-inch PROLED XDR",
+      "description": "The largest PROLED XDR display: a 16.3-inch tandem OLED with Touch, up to 2,000 nits peak brightness and a 10,000,000:1 contrast ratio, M5 Pro or M5 Max with up to 128GB of memory, Thunderbolt 5, and up to 24 hours of battery life in a 1.82 kg design.",
+      "box": {
+        "image": "macbook-pro-16-proled-xdr",
+        "items": [
+          "16-inch MacBook Pro with PROLED XDR Display",
+          "140W USB-C Power Adapter",
+          "USB-C to MagSafe 3 Cable (2 m)"
+        ],
+        "note": "A polishing cloth is included only with the nano-texture glass option."
+      },
+      "specs": [
+        {
+          "term": "Chip",
+          "detail": "M5 Pro (18-core CPU, 20-core GPU) or M5 Max (18-core CPU with 32-core or 40-core GPU)"
+        },
+        {
+          "term": "Memory",
+          "detail": "24GB, 48GB or 64GB (M5 Pro); 36GB, 48GB, 64GB or 128GB (M5 Max)"
+        },
+        {
+          "term": "Storage",
+          "detail": "1TB to 4TB (M5 Pro); 2TB to 16TB (M5 Max)"
+        },
+        {
+          "term": "Display",
+          "detail": "16.3-inch PROLED XDR tandem OLED, 3472 x 2266 at 254 ppi; 10,000,000:1 contrast; 1,000 nits sustained, 2,000 nits peak (HDR and SDR outdoor); P3 + Adobe RGB"
+        },
+        {
+          "term": "Refresh rate",
+          "detail": "ProMotion adaptive 10Hz to 120Hz"
+        },
+        {
+          "term": "Touch",
+          "detail": "Multi-Touch gestures on the display; Dynamic Island; nano-texture glass option"
+        },
+        {
+          "term": "Battery",
+          "detail": "100Wh; up to 24 hours video streaming (M5 Pro), 22 hours (M5 Max)"
+        },
+        {
+          "term": "Ports",
+          "detail": "Three Thunderbolt 5 (USB-C), HDMI, SDXC card slot, MagSafe 3, 3.5mm headphone jack"
+        },
+        {
+          "term": "External displays",
+          "detail": "Up to three (M5 Pro) or four (M5 Max)"
+        },
+        {
+          "term": "Camera",
+          "detail": "12MP Center Stage camera with Desk View, 1080p video"
+        },
+        {
+          "term": "Wireless",
+          "detail": "Apple N1 chip: Wi-Fi 7, Bluetooth 6, Thread"
+        },
+        {
+          "term": "Size and weight",
+          "detail": "1.60 x 35.55 x 24.42 cm; 1.82 kg (M5 Pro), 1.84 kg (M5 Max)"
+        }
+      ],
+      "seo": {
+        "title": "MacBook Pro 16-inch PROLED XDR, Brand New | MobileCart PH",
+        "description": "MacBook Pro 16-inch PROLED XDR with 16.3-inch touch OLED, M5 Pro or M5 Max. Brand new, sealed, with 1-year Apple warranty at MobileCart PH, Quezon City."
+      },
+      "listings": [
+        {
+          "listing": "products-mac",
+          "order": 30,
+          "image": "macbook-pro-16-proled-xdr",
+          "alt": "Two MacBook Pro PROLED XDR laptops, front view"
+        },
+        {
+          "listing": "mac",
+          "order": 30,
+          "image": "macbook-pro-16-proled-xdr",
+          "alt": "Two MacBook Pro PROLED XDR laptops, front view"
+        }
+      ]
+    },
+    {
+      "slug": "whoop-peak-5-0",
+      "name": "WHOOP Peak on 5.0 — 12-Month Membership",
+      "brand": "WHOOP",
+      "category": "accessories",
+      "breadcrumb_label": "Accessories",
+      "status": "in_stock",
+      "stock_note": "Brand new, sealed, with 1 year WHOOP warranty",
+      "lastmod": "2026-12-28",
+      "badges": [
+        "NEW RELEASE"
+      ],
+      "colours": [],
+      "default_colour": null,
+      "capacity_label": "Storage",
+      "capacities": [
+        "WHOOP Peak on 5.0 &middot; 12-Month Membership"
+      ],
+      "features": [
+        {
+          "icon": "battery-charging",
+          "title": "14+ Day Battery",
+          "text": "More than two weeks per charge; with the included Wireless PowerPack, up to a month of tracking without plugging in."
+        },
+        {
+          "icon": "shield-check",
+          "title": "7% Smaller",
+          "text": "Next-generation screenless wearable, 7% smaller than WHOOP 4.0, with sensors that sample 26 times per second and a processor with 10x the power efficiency."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Wireless PowerPack",
+          "text": "Waterproof on-the-go charger that slides over the band, so you never take WHOOP off."
+        }
+      ],
+      "heading": "WHOOP Peak on 5.0 &mdash; 12-Month<br />Membership",
+      "description": "Join the next generation: WHOOP 5.0 with a 12-month Peak membership &mdash; 14+ day battery, a 7% smaller screenless band that tracks sleep, recovery and strain 24/7, plus Healthspan, Stress Monitor and Health Monitor in the WHOOP app.",
+      "box": {
+        "image": null,
+        "items": [
+          "WHOOP 5.0 device",
+          "Onyx SuperKnit band",
+          "Wireless PowerPack",
+          "12-month WHOOP Peak membership"
+        ],
+        "note": "A phone with the WHOOP app is required for setup."
+      },
+      "specs": [
+        {
+          "term": "WHOOP 5.0 Hardware",
+          "detail": "Next-generation screenless wearable, 7% smaller than WHOOP 4.0, with sensors that sample 26 times per second and a processor with 10x the power efficiency."
+        },
+        {
+          "term": "14+ Day Battery",
+          "detail": "More than two weeks per charge; with the included Wireless PowerPack, up to a month of tracking without plugging in."
+        },
+        {
+          "term": "Wireless PowerPack",
+          "detail": "Waterproof on-the-go charger that slides over the band, so you never take WHOOP off."
+        },
+        {
+          "term": "12-Month Peak Membership",
+          "detail": "Full access to the WHOOP app for 12 months from activation. Renewal after that is handled by WHOOP in the app."
+        },
+        {
+          "term": "Sleep, Recovery, Strain",
+          "detail": "Daily Sleep Performance, Recovery score and Strain targets from heart rate, HRV, respiratory rate and skin temperature, tracked 24/7."
+        },
+        {
+          "term": "Healthspan",
+          "detail": "WHOOP Age and Pace of Aging, showing how daily habits affect long-term health."
+        },
+        {
+          "term": "Health Monitor",
+          "detail": "Baseline vitals including heart rate, blood oxygen and skin temperature, with alerts when metrics deviate."
+        },
+        {
+          "term": "Stress Monitor",
+          "detail": "Real-time stress tracking with guided breathwork to bring it down."
+        },
+        {
+          "term": "Fitness Tracking",
+          "detail": "Steps, VO₂ Max, Muscular Strain during strength training and 145+ supported activities."
+        },
+        {
+          "term": "Onyx SuperKnit Band",
+          "detail": "Included. WHOOP 4.0 bands and chargers are not compatible with 5.0."
+        },
+        {
+          "term": "Not Included",
+          "detail": "Heart Screener with ECG and Blood Pressure Insights are WHOOP MG / Life features and are not part of Peak."
+        },
+        {
+          "term": "Works with iPhone and Android",
+          "detail": "Requires the WHOOP app and a WHOOP account."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is the unit brand new?",
+          "a": "Yes. Every unit ships factory-sealed with 1-year Apple warranty.",
+          "in_schema": false
+        },
+        {
+          "q": "Can I trade in my old device?",
+          "a": "Yes. Bring your old iPhone, iPad or MacBook; we assess it on the spot and deduct its value from your new device."
+        },
+        {
+          "q": "Will you help me set it up?",
+          "a": "Walk in and we&rsquo;ll help you transfer, sign in and check everything works before you leave."
+        }
+      ],
+      "seo": {
+        "title": "WHOOP Peak on 5.0 12-Month Membership | MobileCart PH",
+        "description": "WHOOP Peak on 5.0 12-Month Membership with 14+ day battery and sleep tracking. Brand new, sealed, with 1-year WHOOP warranty at MobileCart PH, Quezon City."
+      },
+      "listings": []
+    }
+  ],
+  "extra_tiles": [
+    {
+      "listing": "products-iphone",
+      "order": 100,
+      "href": "products/iphone-17-pro/",
+      "name": "iPhone 16 Pro",
+      "image": "iphone-16-pro",
+      "alt": "iPhone 16 Pro, front and back",
+      "hover_image": "iphone-16-pro-alt"
+    },
+    {
+      "listing": "products-ipad",
+      "order": 30,
+      "href": "products/iphone-17-pro/",
+      "name": "iPad Air 13-inch Wi-Fi M3",
+      "image": "ipad-air-13-inch-wi-fi-m3",
+      "alt": "iPad Air 13-inch Wi-Fi M3, front and back"
+    },
+    {
+      "listing": "products-accessories",
+      "order": 60,
+      "href": "products/iphone-17-pro/",
+      "name": "AirPods 4 with ANC",
+      "image": "airpods-4-with-anc",
+      "alt": "AirPods 4 with ANC earbuds, front and side view"
+    },
+    {
+      "listing": "products-accessories",
+      "order": 70,
+      "href": "products/iphone-17-pro/",
+      "name": "Watch Ultra 3 GPS + Cellular Titanium Case Ocean Band 49mm",
+      "image": "watch-ultra-3-gps-cellular-titanium-case-ocean-band-49mm",
+      "alt": "Apple Watch Ultra 3 with a blue Ocean Band"
+    },
+    {
+      "listing": "products-accessories",
+      "order": 80,
+      "href": "products/iphone-17-pro/",
+      "name": "AirPods Max",
+      "image": "airpods-max",
+      "alt": "AirPods Max headphones"
+    },
+    {
+      "listing": "products-accessories",
+      "order": 90,
+      "href": "products/iphone-17-pro/",
+      "name": "Clear Case with MagSafe for iPhone 17e",
+      "image": "clear-case-with-magsafe-for-iphone-17e",
+      "alt": "Clear Case with MagSafe on an iPhone 17e"
+    },
+    {
+      "listing": "accessories",
+      "order": 60,
+      "href": "products/iphone-17-pro/",
+      "name": "AirPods 4 with ANC",
+      "image": "airpods-4-with-anc",
+      "alt": "AirPods 4 with ANC earbuds, front and side view"
+    },
+    {
+      "listing": "accessories",
+      "order": 70,
+      "href": "products/iphone-17-pro/",
+      "name": "Watch Ultra 3 GPS + Cellular Titanium Case Ocean Band 49mm",
+      "image": "watch-ultra-3-gps-cellular-titanium-case-ocean-band-49mm",
+      "alt": "Apple Watch Ultra 3 with a blue Ocean Band"
+    },
+    {
+      "listing": "accessories",
+      "order": 80,
+      "href": "products/iphone-17-pro/",
+      "name": "AirPods Max",
+      "image": "airpods-max",
+      "alt": "AirPods Max headphones"
+    },
+    {
+      "listing": "accessories",
+      "order": 90,
+      "href": "products/iphone-17-pro/",
+      "name": "Clear Case with MagSafe for iPhone 17e",
+      "image": "clear-case-with-magsafe-for-iphone-17e",
+      "alt": "Clear Case with MagSafe on an iPhone 17e"
+    },
+    {
+      "listing": "iphone",
+      "order": 100,
+      "href": "products/iphone-17-pro/",
+      "name": "iPhone 16 Pro",
+      "image": "iphone-16-pro",
+      "alt": "iPhone 16 Pro, front and back",
+      "hover_image": "iphone-16-pro-alt"
+    }
+  ],
+  "reviews": {
+    "summary": {
+      "source": "google",
+      "rating": 5,
+      "count": 253,
+      "as_of": "2026-12",
+      "read_url": "https://search.google.com/local/reviews?placeid=ChIJKRPqCsvJlzMR75Beab261f8",
+      "write_url": "https://search.google.com/local/writereview?placeid=ChIJKRPqCsvJlzMR75Beab261f8"
+    },
+    "reviews": [
+      {
+        "id": "google-1",
+        "source": "google",
+        "author": "gnocchi b33",
+        "rating": 5,
+        "recommends": null,
+        "date": "2025-11",
+        "text": "First of all, I’d like to thank the staff who has the calmest personality and very accommodating ! I forgot her name pero thank you for being patient since I was quite nervous and shaky  ☹️Also, they gave me a free ipad pouch  ^^\n\nSuperb customer service. I wasn’t informed you can do reservations for quick transactions but they welcome walk ins. Definitely will be a regular customer here when I have the money to purchase other apple products.",
+        "source_url": null,
+        "hidden": false,
+        "order": 1,
+        "pages": [
+          "*"
+        ]
+      },
+      {
+        "id": "google-2",
+        "source": "google",
+        "author": "Chuck P.",
+        "rating": 5,
+        "recommends": null,
+        "date": "2025-10",
+        "text": "Highly recommend MobiteCartPH! The staff were super accommodating and helped me find exactly what I needed. The prices are very reasonable, and the quality of their products is excellent and legit. Fast transaction and smooth communication. I’ll definitely order here again! They also gave me a free case!",
+        "source_url": null,
+        "hidden": false,
+        "order": 2,
+        "pages": [
+          "*"
+        ]
+      },
+      {
+        "id": "google-3",
+        "source": "google",
+        "author": "Angelica P.",
+        "rating": 5,
+        "recommends": null,
+        "date": "2025-09",
+        "text": "I had a really smooth transaction when I bought my iPad in-store. The staff were accommodating, explained the features clearly, and assisted me with the setup. The process was quick and hassle-free, and they made sure everything was working before I left. Overall, I’m very satisfied with the service and my purchase—highly recommend buying here! 🫶🏼",
+        "source_url": null,
+        "hidden": false,
+        "order": 3,
+        "pages": [
+          "*"
+        ]
+      },
+      {
+        "id": "google-4",
+        "source": "google",
+        "author": "Angelica B.",
+        "rating": 5,
+        "recommends": null,
+        "date": "2025-08",
+        "text": "I'm impressed with Mobile Cart PH! The seller is very responsive, and the transaction was seamless. The product quality exceeded my expectations. Legit Apple products even their pre-loved items. I ordered from Calapan City, Oriental Mindoro and I received the product after 2 days.\n\nI'd give it a perfect score of 100/10 and would definitely order again.",
+        "source_url": null,
+        "hidden": false,
+        "order": 4,
+        "pages": [
+          "*"
+        ]
+      },
+      {
+        "id": "google-5",
+        "source": "google",
+        "author": "Jamila F.",
+        "rating": 5,
+        "recommends": null,
+        "date": "2025-08",
+        "text": "I ordered a pair of wired Apple earphones and I'm super satisfied! The product is 100% original, the sound quality is crisp and clear, and the mic works perfectly for calls. It was well-packaged and arrived earlier than expected. Definitely a great deal for the price. Will order again in the future!",
+        "source_url": null,
+        "hidden": false,
+        "order": 5,
+        "pages": [
+          "*"
+        ]
+      }
+    ]
+  }
+}

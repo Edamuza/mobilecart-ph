@@ -1,0 +1,46 @@
+{
+  "origin": "https://mobilecart.ph",
+  "static_pages": [
+    { "path": "", "lastmod": "2026-12-28" },
+    { "path": "about/", "lastmod": "2026-12-28" },
+    { "path": "contact/", "lastmod": "2026-12-28" },
+    { "path": "privacy/", "lastmod": "2026-12-28" }
+  ],
+  "listing_pages": [
+    {
+      "path": "products/",
+      "lastmod": "2026-12-28",
+      "layout": "shelf",
+      "listings": ["products-iphone", "products-mac", "products-ipad", "products-accessories"],
+      "eager_first_tile": true
+    },
+    { "path": "products/accessories/", "lastmod": "2026-12-28", "layout": "grid", "listings": ["accessories"] },
+    { "path": "products/ipad/", "lastmod": "2026-12-28", "layout": "grid", "listings": ["ipad"] },
+    { "path": "products/iphone/", "lastmod": "2026-12-28", "layout": "grid", "listings": ["iphone"] },
+    { "path": "products/mac/", "lastmod": "2026-12-28", "layout": "grid", "listings": ["mac"] }
+  ],
+  "review_pages": ["about"],
+  "categories": {
+    "iphone": { "label": "iPhone", "path": "products/iphone/" },
+    "mac": { "label": "Mac", "path": "products/mac/" },
+    "ipad": { "label": "iPad", "path": "products/ipad/" },
+    "accessories": { "label": "Accessories & Wearables", "path": "products/accessories/" },
+    "other": { "label": "All Products", "path": "products/" }
+  },
+  "statuses": {
+    "in_stock": "In Stock",
+    "pre_order": "Pre-order",
+    "coming_soon": "Coming Soon",
+    "out_of_stock": "Out of Stock"
+  },
+  "placeholder_image": {
+    "path": "assets/images/products/placeholder.svg",
+    "alt": "Product photo coming soon",
+    "width": 700,
+    "height": 684
+  },
+  "fallback_share_image": {
+    "path": "assets/images/about/store.webp",
+    "alt": "The MobileCart store on Katipunan Avenue"
+  }
+}

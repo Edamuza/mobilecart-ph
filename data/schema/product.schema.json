@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mobilecart.ph/data/schema/product.schema.json",
+  "title": "data/products.json",
+  "description": "Everything the site generator needs to write the product pages, the tiles on the listing pages and the products in sitemap.xml. To check a single product, use #/$defs/product. Strings are plain text unless their format is inline-html: plain text is escaped by the generator, inline HTML goes into the page as written.",
+  "type": "object",
+  "required": ["version", "defaults", "products", "extra_tiles", "reviews"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "defaults": {
+      "description": "Text shared by every product page that does not set its own. reviews.limit also applies to the About page.",
+      "type": "object",
+      "required": ["delivery", "faq", "reviews"],
+      "additionalProperties": false,
+      "properties": {
+        "delivery": { "$ref": "#/$defs/delivery" },
+        "faq": { "$ref": "#/$defs/faq" },
+        "reviews": { "$ref": "#/$defs/reviewSettings", "required": ["show", "limit"] }
+      }
+    },
+    "products": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/product" } },
+    "extra_tiles": {
+      "description": "Listing tiles for things that have no page of their own and link to another product's page.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/extraTile" }
+    },
+    "reviews": {
+      "description": "The reviews the pages show while data/reviews.json does not exist. Ignored once it does. Same shape as that file.",
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "product": {
+      "title": "Product",
+      "type": "object",
+      "required": [
+        "slug", "name", "brand", "category", "status", "stock_note", "lastmod", "badges",
+        "colours", "default_colour", "capacities", "features", "description", "box", "specs", "seo", "listings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "description": "Folder name and address of the page: products/<slug>/. Never change it after publishing, old links would break.",
+          "$ref": "#/$defs/slug"
+        },
+        "name": { "description": "Product name, as in the page heading. Inch marks are typed as \".", "$ref": "#/$defs/text" },
+        "brand": { "description": "Brand in the page's Product structured data.", "$ref": "#/$defs/text", "examples": ["Apple", "WHOOP"] },
+        "category": {
+          "description": "Decides the breadcrumb. It does not put the product on a listing page: `listings` does.",
+          "enum": ["iphone", "mac", "ipad", "accessories", "other"]
+        },
+        "breadcrumb_label": { "description": "Breadcrumb text when it differs from the category's name.", "$ref": "#/$defs/text" },
+        "status": { "description": "Availability shown above the options.", "enum": ["in_stock", "pre_order", "coming_soon", "out_of_stock"] },
+        "stock_note": { "description": "Line under the availability.", "$ref": "#/$defs/html", "examples": ["Brand new, sealed, with 1 year Apple warranty"] },
+        "lastmod": { "description": "Day the product was last edited, for sitemap.xml. Set it to today on every save.", "type": "string", "format": "date" },
+        "badges": { "description": "Chips beside the name, or [].", "type": "array", "items": { "$ref": "#/$defs/text" }, "examples": [["NEW RELEASE"]] },
+        "colours": {
+          "description": "Colour swatches in display order, or [].",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "hex", "image"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "$ref": "#/$defs/text" },
+              "hex": { "description": "Swatch colour.", "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+              "image": { "description": "Photo in this colour, or null when there is none.", "anyOf": [{ "$ref": "#/$defs/imageBase" }, { "type": "null" }] }
+            }
+          }
+        },
+        "default_colour": {
+          "description": "Name of the colour selected when the page opens; its photo is the main photo and the share image. null when there are no colours.",
+          "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }]
+        },
+        "capacity_label": { "description": "Heading over the options in `capacities`. Default: Capacity, or Quantity when there are none.", "$ref": "#/$defs/text", "examples": ["Capacity", "Storage", "Configuration", "Case size"] },
+        "capacities": { "description": "Options in display order; the first one is preselected. [] when there is no choice.", "type": "array", "items": { "$ref": "#/$defs/html" } },
+        "gallery": {
+          "description": "Gallery pictures in order. Leave it out to show the photo of every colour, the default colour first. Needed for a product that has photos but no colours; its first picture is then the main photo.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "description": "The photo of one of the colours.",
+                "type": "object",
+                "required": ["colour"],
+                "additionalProperties": false,
+                "properties": { "colour": { "$ref": "#/$defs/text" } }
+              },
+              {
+                "description": "Any other photo.",
+                "type": "object",
+                "required": ["image", "alt"],
+                "additionalProperties": false,
+                "properties": { "image": { "$ref": "#/$defs/imageBase" }, "alt": { "$ref": "#/$defs/text" } }
+              }
+            ]
+          }
+        },
+        "features": {
+          "description": "The feature bar. The design is made for three.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["icon", "title", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "icon": { "description": "An SVG in assets/images/icons, without .svg.", "$ref": "#/$defs/slug", "examples": ["microchip", "mobile", "battery-charging", "shield-check", "ruler", "delivery", "clock"] },
+              "title": { "$ref": "#/$defs/html" },
+              "text": { "$ref": "#/$defs/html" }
+            }
+          }
+        },
+        "heading": { "description": "Large heading over the description, when it needs a <br />. Default: the name.", "$ref": "#/$defs/html" },
+        "description": { "description": "Paragraph under that heading, also the description in the page's structured data.", "$ref": "#/$defs/html" },
+        "box": {
+          "type": "object",
+          "required": ["image", "items", "note"],
+          "additionalProperties": false,
+          "properties": {
+            "image": { "description": "Box photo in assets/images/pdp/box, or null for the placeholder.", "anyOf": [{ "$ref": "#/$defs/imageBase" }, { "type": "null" }] },
+            "items": { "description": "What is in the box.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/html" } },
+            "note": { "description": "Line under the list, or null.", "anyOf": [{ "$ref": "#/$defs/html" }, { "type": "null" }] }
+          }
+        },
+        "specs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["term", "detail"],
+            "additionalProperties": false,
+            "properties": { "term": { "$ref": "#/$defs/html" }, "detail": { "$ref": "#/$defs/html" } }
+          }
+        },
+        "delivery": { "description": "Delivery and payment paragraphs. Leave it out to use defaults.delivery.", "$ref": "#/$defs/delivery" },
+        "faq": { "description": "Questions and answers. Leave it out to use defaults.faq.", "$ref": "#/$defs/faq" },
+        "reviews": { "description": "Overrides of defaults.reviews. Which reviews a page may show is decided in data/reviews.json (hidden, pages, order).", "$ref": "#/$defs/reviewSettings" },
+        "seo": {
+          "type": "object",
+          "required": ["title", "description"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "description": "Browser and search result title. Must be unique on the site.", "$ref": "#/$defs/text" },
+            "description": { "description": "Search result description, about 150 characters.", "$ref": "#/$defs/text" },
+            "share_image": {
+              "description": "Picture for link previews. Default: the main photo, or the store photo when there is none.",
+              "type": "object",
+              "required": ["image", "alt"],
+              "additionalProperties": false,
+              "properties": { "image": { "$ref": "#/$defs/imageBase" }, "alt": { "$ref": "#/$defs/text" } }
+            }
+          }
+        },
+        "listings": {
+          "description": "The listing pages that show a tile for this product, or [].",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["listing", "order"],
+            "additionalProperties": false,
+            "properties": {
+              "listing": { "$ref": "#/$defs/listing" },
+              "order": { "$ref": "#/$defs/order" },
+              "name": { "description": "Default: the product's name.", "$ref": "#/$defs/text" },
+              "image": { "description": "Default: the main photo.", "$ref": "#/$defs/imageBase" },
+              "alt": { "description": "Default: the product's name, with \"in <default colour>\" when it has colours.", "$ref": "#/$defs/text" },
+              "hover_image": { "description": "Second photo, shown on hover.", "$ref": "#/$defs/imageBase" },
+              "gap_before": { "$ref": "#/$defs/gapBefore" }
+            }
+          }
+        }
+      }
+    },
+    "extraTile": {
+      "type": "object",
+      "required": ["listing", "order", "href", "name", "image", "alt"],
+      "additionalProperties": false,
+      "properties": {
+        "listing": { "$ref": "#/$defs/listing" },
+        "order": { "$ref": "#/$defs/order" },
+        "href": { "description": "Page the tile opens, from the site root.", "type": "string", "pattern": "^products/([a-z0-9]+(-[a-z0-9]+)*/)?$" },
+        "name": { "$ref": "#/$defs/text" },
+        "image": { "$ref": "#/$defs/imageBase" },
+        "alt": { "$ref": "#/$defs/text" },
+        "hover_image": { "$ref": "#/$defs/imageBase" },
+        "gap_before": { "$ref": "#/$defs/gapBefore" }
+      }
+    },
+    "listing": {
+      "description": "products-* are the four shelves of /products/; the others are the category pages.",
+      "enum": ["products-iphone", "products-mac", "products-ipad", "products-accessories", "iphone", "mac", "ipad", "accessories"]
+    },
+    "order": { "description": "Position in the listing, low to high. Existing tiles are 10 apart so one fits in between.", "type": "number" },
+    "gapBefore": { "description": "Keeps an empty line the hand-written page had before this tile. Never set it on a new tile.", "const": true },
+    "delivery": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/html" } },
+    "faq": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "additionalProperties": false,
+        "properties": {
+          "q": { "$ref": "#/$defs/html" },
+          "a": { "$ref": "#/$defs/html" },
+          "in_schema": { "description": "false shows the question on the page but leaves it out of the FAQ structured data.", "const": false }
+        }
+      }
+    },
+    "reviewSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "show": { "description": "Whether the page has the reviews section.", "type": "boolean" },
+        "limit": { "description": "Most reviews to show.", "type": "integer", "minimum": 1 }
+      }
+    },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "imageBase": {
+      "description": "File name without folder, size suffix or .webp: iphone-17-color-sage stands for iphone-17-color-sage.webp and iphone-17-color-sage-680.webp (-560 for box photos). Both files must exist.",
+      "$ref": "#/$defs/slug"
+    },
+    "text": { "description": "Plain text on one line. HTML in it is shown, not interpreted.", "type": "string", "minLength": 1, "pattern": "^[^\\n\\r]*$" },
+    "html": {
+      "description": "One line of text with HTML entities (a bare & is written &amp;), <br /> and plain b, strong, i, em, small, sub and sup tags. No other tags and no attributes.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\n\\r]*$",
+      "format": "inline-html"
+    }
+  }
+}

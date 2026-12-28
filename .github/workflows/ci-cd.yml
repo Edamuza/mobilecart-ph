@@ -33,14 +33,32 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
       - name: Check links and assets
         run: python3 .github/scripts/check_site.py
+
+      - name: Check generated pages match the data
+        run: node tools/site-build/build.mjs --check --prune
+
+      - name: Test the site generator
+        run: node --test tools/site-build/test/*.test.mjs
+
+      - name: Test the admin app
+        working-directory: admin
+        run: npm test
 
       - name: Check JavaScript syntax
         run: find assets/js -name '*.js' -print0 | xargs -0 -r -n1 node --check
 
-      - name: Check deploy script syntax
-        run: bash -n deploy/mobilecart-deploy.sh
+      - name: Check deploy scripts
+        run: |
+          bash -n deploy/mobilecart-deploy.sh
+          for f in deploy/hostinger/*.sh; do bash -n "$f"; done
+          shellcheck deploy/hostinger/*.sh
 
   promote:
     name: Promote to production

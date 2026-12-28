@@ -1,0 +1,10 @@
+[Unit]
+Description=Restart the mobilecart.ph admin app if a deploy changed its code
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mobilecart-admin-update
+StateDirectory=mobilecart-admin-update
+# Longer than mobilecart-admin may take to finish a save and stop.
+TimeoutStartSec=8min
+SyslogIdentifier=mobilecart-admin-update

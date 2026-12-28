@@ -1,0 +1,13 @@
+{
+  "name": "mobilecart-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Admin dashboard and click analytics for mobilecart.ph. No runtime or dev dependencies.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development ADMIN_DEV_LOGIN=1 node dev.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

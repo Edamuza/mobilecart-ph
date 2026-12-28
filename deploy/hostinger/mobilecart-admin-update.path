@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for a new live commit of mobilecart.ph
+
+[Path]
+# Written by mobilecart-deploy after every successful deploy or rollback.
+PathChanged=/var/lib/mobilecart-deploy/deployed-sha
+
+[Install]
+WantedBy=multi-user.target

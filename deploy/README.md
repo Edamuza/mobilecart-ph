@@ -1,5 +1,7 @@
 # Deploying mobilecart.ph
 
+Moving to, or running on, the Hostinger server: see `hostinger/RUNBOOK.md`.
+
 Pushing to `main` deploys the site. Nothing else to do.
 
 1. CI runs the site checks (links, assets, script syntax).
