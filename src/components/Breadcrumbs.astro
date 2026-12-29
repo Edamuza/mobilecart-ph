@@ -1,0 +1,12 @@
+---
+interface Props {
+  items: { label: string; path: string }[];
+  fade?: boolean;
+}
+const { items, fade = true } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb" data-reveal={fade ? "fade" : undefined}>{items.map(({ label, path }, index) =>
+  index === items.length - 1
+    ? <span aria-current="page">{label}</span>
+    : <><a href={path}>{label}</a><span aria-hidden="true">/</span></>
+)}</nav>

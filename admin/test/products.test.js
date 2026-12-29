@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { productProblems, readProductForm } from "../src/product-form.js";
 import { readIcons, readSchema } from "../src/products.js";
 import { productPage } from "../src/views/products.js";
-import { catalogue, CODE_ROOT, formFields, git, pageHtml, startApp, webp } from "./helpers.js";
+import { catalogue, CODE_ROOT, formFields, git, startApp, webp } from "./helpers.js";
 
 const today = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
 
@@ -68,7 +68,7 @@ test("creates a product with photos, edits it, hides it, shows it and deletes it
   assert.match(page, /assets\/images\/products\/testphone-1-680\.webp/);
   assert.match(repos.page("sitemap.xml"), /products\/testphone-1\//);
   const shelf = repos.page("products/iphone/index.html");
-  assert.ok(shelf.indexOf("testphone-1/") > 0 && shelf.indexOf('href="../../products/testphone-1/') < shelf.indexOf('href="../../products/iphone-18-pro/'), "a new tile goes first");
+  assert.ok(shelf.indexOf("testphone-1/") > 0 && shelf.indexOf('href="/products/testphone-1/') < shelf.indexOf('href="/products/iphone-18-pro/'), "a new tile goes first");
 
   const fields = await open("/admin/products/testphone-1");
   fields.set("status", "pre_order");
@@ -87,7 +87,7 @@ test("creates a product with photos, edits it, hides it, shows it and deletes it
   assert.equal((await user.save("/admin/products/testphone-1/hide")).status, "deploying");
   assert.deepEqual(repos.product("testphone-1").listings, []);
   assert.doesNotMatch(repos.page("products/iphone/index.html"), /testphone-1/);
-  assert.ok(repos.files().includes("products/testphone-1/index.html"), "its own page stays");
+  assert.match(repos.page("products/testphone-1/index.html"), /testphone-1/, "its own page stays");
   assert.match(await (await user.get("/admin/products/testphone-1")).text(), /Show it again/);
   assert.equal((await user.save("/admin/products/testphone-1/show")).status, "deploying");
   assert.deepEqual(repos.product("testphone-1").listings, after.listings);
@@ -95,7 +95,8 @@ test("creates a product with photos, edits it, hides it, shows it and deletes it
   assert.equal((await user.post("/admin/products/testphone-1/delete")).status, 400, "needs the tick");
   const deleted = await user.save("/admin/products/testphone-1/delete", [["sure", "yes"]]);
   assert.equal(deleted.status, "deploying", deleted.error);
-  assert.deepEqual(repos.files(), before, "page and photos are gone, everything else is still there");
+  assert.deepEqual(repos.files(), before, "its photos are gone, everything else is still there");
+  assert.throws(() => repos.page("products/testphone-1/index.html"), /ENOENT/);
   assert.equal((await user.get("/admin/products/testphone-1")).status, 404);
 });
 
@@ -112,8 +113,8 @@ test("a photo nothing shows any more is deleted, a shared one is kept", async (t
   const job = await user.save("/admin/products/iphone-18-pro", send(fields));
   assert.equal(job.status, "deploying", job.error);
   const files = repos.files();
-  assert.ok(!files.includes("assets/images/products/iphone-18-pro-3.webp") && !files.includes("assets/images/products/iphone-18-pro-3-680.webp"));
-  assert.ok(files.includes("assets/images/products/iphone-18-pro-2.webp"));
+  assert.ok(!files.includes("public/assets/images/products/iphone-18-pro-3.webp") && !files.includes("public/assets/images/products/iphone-18-pro-3-680.webp"));
+  assert.ok(files.includes("public/assets/images/products/iphone-18-pro-2.webp"));
 });
 
 test("refuses to delete a product that other tiles or the home page open", async (t) => {
@@ -345,7 +346,7 @@ test("placement: ticking adds a tile, and the order page moves them", async (t) 
 
 test("a hand-written page with the same address blocks a new product", async (t) => {
   const kit = await setUp(t);
-  kit.repos.pushFromElsewhere("products/testphone-1/index.html", pageHtml("Special"));
+  kit.repos.pushFromElsewhere("src/pages/products/testphone-1.astro", "<h1>Special</h1>");
   const job = await kit.user.save("/admin/products/new", send(await newPhone(kit)));
   assert.match(job.error, /already uses that address/);
   assert.match(await (await kit.user.get(`/admin/saves/${job.id}`)).text(), new RegExp(`/admin/products/new\\?draft=${job.id}`));

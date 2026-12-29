@@ -1,0 +1,21 @@
+---
+const { path } = Astro.props;
+const links = [["/", "Home"], ["/about/", "About"], ["/products/", "Shop"], ["/contact/", "Contact"]];
+const current = path.startsWith("/products/") ? "/products/" : path;
+---
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__logo" href="/" aria-label="MobileCart PH home">
+      <img src="/assets/images/brand/logo-nav.webp" alt="MobileCart" width="520" height="102" />
+    </a>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      {links.map(([href, label]) => <a href={href} aria-current={href === current ? "page" : undefined}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="https://ig.me/m/mobilecart.ph" aria-label="Message us on Instagram to order"><img src="/assets/images/icons/cart.svg" alt="" width="24" height="24" /></a>
+      <button class="nav-toggle" aria-controls="primary-nav" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

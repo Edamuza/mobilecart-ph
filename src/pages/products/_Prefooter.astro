@@ -1,0 +1,9 @@
+---
+const { dark = false } = Astro.props;
+---
+<section class:list={["prefooter", { "prefooter--dark": dark }]}>
+  <div class="prefooter__inner">
+    <h2 class="prefooter__title" data-reveal-text>Need help? Let us know how.</h2>
+    <a class="btn btn--bold" href="/contact/" data-reveal="scale" data-reveal-delay="200">Contact Us</a>
+  </div>
+</section>

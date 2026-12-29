@@ -1,4 +1,4 @@
-import { config } from "./data.mjs";
+import config from "../config.json" with { type: "json" };
 import { productPath } from "./product-model.mjs";
 
 /** Static pages, listing pages, then products by address. A listing page is as new as the newest product on it. */

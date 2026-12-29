@@ -1,6 +1,6 @@
 /* Turns the product form into a product and says what is wrong with it. The
    rules themselves live in data/schema/product.schema.json and in the
-   generator, whose own validator is used here so the two cannot disagree. */
+   build, whose own validator is used here so the two cannot disagree. */
 import { decodeEntities, inlineHtmlProblem } from "../../tools/site-build/lib/html.mjs";
 import { mainImage } from "../../tools/site-build/lib/product-model.mjs";
 import { schemaProblems } from "../../tools/site-build/lib/schema.mjs";

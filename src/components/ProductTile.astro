@@ -1,0 +1,23 @@
+---
+import { images, srcset } from "../lib/catalog.mjs";
+
+const { tile, layout } = Astro.props;
+const Wrapper = layout === "shelf" ? "div" : "li";
+const image = images.get("product", tile.image);
+const hover = tile.hover_image && images.get("product", tile.hover_image);
+const sizes = layout === "shelf"
+  ? "(max-width: 640px) min(78vw - 31.2px, 70.2vw), (max-width: 1000px) calc(50vw - min(5vw, 48px) - 10px), (max-width: 1024px) calc(25vw - 39px), (max-width: 1280px) calc(217px + (100vw - 1024px) * 0.018), min(18.49vw - 15px, 340px)"
+  : "(max-width: 1000px) calc(50vw - clamp(20px, 5vw, 48px) - 8px), (max-width: 1024px) calc(25vw - 36px), (max-width: 1280px) calc(220px + (100vw - 1024px) * 0.018), min(18.49vw - 12px, 343px)";
+---
+<Wrapper data-reveal={layout === "grid" ? "" : undefined}>
+  <a class="tile" href={"/" + tile.href}>
+    <div class="tile__media">
+      <img width={image.width} height={image.height} src={"/" + image.path} srcset={srcset(image)}
+        sizes={tile.eager ? sizes : "auto, " + sizes} alt={tile.alt} loading={tile.eager ? "eager" : "lazy"}
+        fetchpriority={tile.eager ? "high" : undefined} decoding="async" />
+      {hover && <img width={hover.width} height={hover.height} class="tile__alt" data-src={"/" + hover.path}
+        data-srcset={srcset(hover)} sizes={"auto, " + sizes} alt="" loading="lazy" decoding="async" />}
+    </div>
+    <p class="tile__name">{tile.name}</p>
+  </a>
+</Wrapper>

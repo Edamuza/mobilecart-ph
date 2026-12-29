@@ -1,0 +1,5 @@
+---
+const data = { "@context": "https://schema.org", "@graph": Astro.props.graph };
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+<script is:inline type="application/ld+json" set:html={json}></script>

@@ -1,39 +1,49 @@
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { HttpError } from "./http.js";
 
 const BRANCH = "main";
 const REMOTE_REF = `refs/remotes/origin/${BRANCH}`;
-// A save edits data and the pages built from it, never the code that runs or deploys them.
-const PROTECTED = /^(admin|deploy|tools|\.github)\//;
+// All that a save may change. The pages are built from it in dist/, which git ignores.
+const CONTENT = /^(data\/(products|reviews)\.json|public\/assets\/images\/(products|pdp\/box)\/[^/]+\.webp)$/;
+// Run in the clone, to see that the site still builds. The public site itself is built elsewhere, from main.
+const COMMANDS = { install: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], build: ["npm", "run", "build"] };
 const AUTHOR = ["-c", "user.name=MobileCart Admin", "-c", "user.email=admin@mobilecart.ph"];
 const LIVE_CHECK_MS = 4000;
 
 /**
  * Publishing: one save at a time becomes one commit on main.
  * After any failure the clone goes back to origin/main, so a bad save leaves nothing behind.
+ * commands: { install, build } to use instead of npm, each a program and its arguments. For tests.
  */
-export function createPublisher({ config, db, site, fetch = globalThis.fetch, now = Date.now, log = console.error }) {
+export function createPublisher({ config, db, site, commands, fetch = globalThis.fetch, now = Date.now, log = console.error }) {
+  const { install = COMMANDS.install, build = COMMANDS.build } = commands ?? {};
   const repo = config.repoDir;
   const quote = (text) => `'${text.replaceAll("'", "'\\''")}'`;
-  // Only what git, node and python need: no secret from our own environment is passed on.
+  // Only what git, npm and python need: no secret from our own environment is passed on.
   const env = {
     PATH: process.env.PATH,
     HOME: process.env.HOME || path.dirname(config.dbPath),
     LANG: "C.UTF-8",
     GIT_TERMINAL_PROMPT: "0",
     PYTHONDONTWRITEBYTECODE: "1",
+    NO_COLOR: "1",
+    ASTRO_TELEMETRY_DISABLED: "1",
+    npm_config_update_notifier: "false",
   };
   if (config.sshKeyPath) {
     const knownHosts = path.join(path.dirname(config.dbPath), "known_hosts");
     env.GIT_SSH_COMMAND = `ssh -i ${quote(config.sshKeyPath)} -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=${quote(knownHosts)}`;
   }
 
+  const tail = (text) => text.trim().slice(-1500);
   const run = (command, args, timeout = 90_000) => new Promise((resolve, reject) => {
     execFile(command, args, { cwd: repo, env, timeout, maxBuffer: 10 * 1024 * 1024 }, (error, stdout, stderr) => {
       if (!error) return resolve(stdout.trim());
-      const output = `${stdout}\n${stderr}`.replace(/\/\/[^/@\s]+@/g, "//").trim().slice(-1500);
-      reject(Object.assign(new Error(error.killed ? "It took too long and was stopped." : output || error.message), { stdout }));
+      const output = `${stdout}\n${stderr}`.replace(/\/\/[^/@\s]+@/g, "//");
+      reject(Object.assign(new Error(error.killed ? "It took too long and was stopped." : tail(output) || error.message), { killed: error.killed, output }));
     });
   });
   // Hooks are off: nothing in the clone gets to run just because git did.
@@ -95,17 +105,29 @@ export function createPublisher({ config, db, site, fetch = globalThis.fetch, no
     site.refresh();
   }
 
-  /** Writes every page from the data. Its own list of problems is shown when the data is refused. */
-  async function build() {
-    try {
-      const result = JSON.parse(await run(process.execPath, ["tools/site-build/build.mjs", "--prune"], 180_000) || "{}");
-      for (const warning of result.warnings ?? []) log(`build: ${warning}`);
-    } catch (error) {
-      let problems;
-      try { problems = JSON.parse(error.stdout).errors; } catch { /* not its list of problems */ }
-      if (!problems) throw error;
-      throw new HttpError(422, problems.join("\n"));
-    }
+  /** Installs what the build needs, when package-lock.json is not the one that was installed last. */
+  async function installTools(step) {
+    // npm empties node_modules first, so the note is gone unless the install finished.
+    const note = path.join(repo, "node_modules/.installed-lock");
+    const lock = createHash("sha256").update(readFileSync(path.join(repo, "package-lock.json"))).digest("hex");
+    try { if (readFileSync(note, "utf8") === lock) return; } catch { /* nothing installed yet */ }
+    step("Updating the site's tools");
+    rmSync(note, { force: true });
+    const [command, ...args] = install;
+    await run(command, args, 300_000).catch((error) => { throw new Error(`The tools that build the site could not be installed. Try again later.\n${error.message}`); });
+    writeFileSync(note, lock);
+  }
+
+  /** Builds the site from the data into dist/. When the data is refused, only the list of problems is shown. */
+  async function buildSite() {
+    rmSync(path.join(repo, "dist"), { recursive: true, force: true });
+    const [command, ...args] = build;
+    await run(command, args, 300_000).catch((error) => {
+      if (error.killed || !error.output) throw error;
+      // Astro writes each one as "**where**: what", with nothing between the stars when it is about the whole file.
+      const problems = [...error.output.matchAll(/^\s*\*\*(.*?)\*\*: (.+)$/gm)].map(([, where, what]) => (where ? `${where}: ${what}` : what));
+      throw problems.length ? new HttpError(422, problems.join("\n")) : new Error(tail(error.output.split(/\n\s*Stack trace:/)[0]) || error.message);
+    });
   }
 
   async function work(id, { what, change, done, explain }) {
@@ -117,21 +139,22 @@ export function createPublisher({ config, db, site, fetch = globalThis.fetch, no
       touched = true;
       step("Saving your changes");
       const afterBuild = await change(repo);
-      step("Building the pages");
-      await build();
-      afterBuild?.();
-      step("Checking the site");
-      await run("python3", [".github/scripts/check_site.py"]).catch((error) => {
-        throw explain?.(error.message) ?? error;
-      });
-      await git("add", "--all");
-      const files = (await git("diff", "--cached", "--name-only", "-z")).split("\0").filter(Boolean);
-      if (!files.length) {
+      if (!(await git("status", "--porcelain"))) {
         done?.();
         update(id, { status: "unchanged", step: null });
         return;
       }
-      if (files.some((file) => PROTECTED.test(file))) throw new Error("The save tried to change files outside the site's content.");
+      await installTools(step);
+      step("Building the pages");
+      await buildSite();
+      afterBuild?.();
+      step("Checking the site");
+      await run("python3", [".github/scripts/check_site.py", "dist"]).catch((error) => {
+        throw explain?.(error.message) ?? error;
+      });
+      await git("add", "--all");
+      const files = (await git("diff", "--cached", "--no-renames", "--name-only", "-z")).split("\0").filter(Boolean);
+      if (!files.every((file) => CONTENT.test(file))) throw new Error("The save tried to change files outside the site's content.");
       step("Sending to the site");
       // The repository is public: who did it stays in our own database (the Saves page).
       await git(...AUTHOR, "commit", "--quiet", "-m", `Admin: ${what.replace(/\s+/g, " ")}`);
@@ -195,7 +218,7 @@ export function createPublisher({ config, db, site, fetch = globalThis.fetch, no
   return {
     /**
      * Queues a save and returns its id at once.
-     * change(repoDir): edits files, and may return a function to run once the pages are rebuilt.
+     * change(repoDir): edits files, and may return a function to run once the site is built in dist/.
      * done(): runs only after the push worked. explain(message): may turn a failed site check into a clearer error.
      * draft: what was submitted, kept so that a failed save can be reopened.
      */

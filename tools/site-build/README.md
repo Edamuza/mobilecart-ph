@@ -1,74 +1,40 @@
-# Site generator
+# Site data
 
-Turns `data/products.json` and `data/reviews.json` into the static pages. Node 24, no dependencies.
+The rules and helpers behind `data/products.json` and `data/reviews.json`. The
+pages themselves are written by Astro (`npm run build`, see `src/README.md`).
+What is here is shared by that build and the admin app, so both apply the same
+rules. Node 24, no dependencies.
 
-    data/products.json ──┐
-    data/reviews.json ───┼─> products/<slug>/index.html       whole file
-    images in assets/ ───┘   products/index.html              tiles and ItemList data only
-                             products/{iphone,mac,ipad,accessories}/index.html   same
-                             about/index.html                 reviews block only
-                             sitemap.xml                      whole file
+| File | What it holds | Used by |
+| --- | --- | --- |
+| `config.json` | Static pages, listing pages, pages with a reviews block, category and status names, stand-in pictures | Astro, admin |
+| `lib/product-model.mjs` | What a product implies: main photo, gallery, tile defaults, page path | Astro, admin |
+| `lib/listing-page.mjs` | `listingTiles`: the tiles of a listing, in order | Astro, admin |
+| `lib/schema.mjs` | `schemaProblems`: checks data against `data/schema/product.schema.json` | Astro, admin |
+| `lib/html.mjs` | Entities, and which HTML a data field may hold | Astro, admin |
+| `lib/images.mjs` | Picture files and their sizes, from the base name | Astro |
+| `lib/sitemap.mjs` | `renderSitemap`: `sitemap.xml` from the data and `config.json` | Astro |
 
-Do not edit a generated file by hand: the next build overwrites it. Change the
-data, or the template when every product page should change.
+The admin loads these files once, so it must be restarted after a change here.
 
-**Not generated:** the home page. Its product cards are written by hand, and so
-are `contact/`, `privacy/`, the text around the tiles on the listing pages and
-the rest of `about/`.
-
-In hand-written pages the generated parts sit between two comments, such as
-`<!-- site-build:tiles:mac -->` and `<!-- /site-build:tiles -->`, or
-`<!-- site-build:reviews:about -->` and `<!-- /site-build:reviews -->`. Keep both
-comments and edit only outside them.
-
-## Commands
-
-    node tools/site-build/build.mjs [--only <slug>] [--prune] [--check]
-
-| Option | Effect |
-| --- | --- |
-| none | Writes every product page, the listing tiles, the About reviews and the sitemap. Files that would not change are left alone. |
-| `--only <slug>` | Writes that product page and nothing else. For a preview; run a full build before committing, or the other files go stale. |
-| `--prune` | Also deletes `products/<slug>/` for products no longer in the data. Without it they are only reported. |
-| `--check` | Writes nothing and reports what the same command without `--check` would do. |
-
-| Exit code | Meaning |
-| --- | --- |
-| 0 | Done. With `--check`: nothing to do. |
-| 1 | `--check` found files to write or delete, or has a warning. |
-| 2 | Wrong usage or bad data. Nothing was written. Everything is checked and rendered before the first write. |
-
-Standard output is one line of JSON; messages for people go to standard error.
-
-    {"written":["products/iphone-17/index.html"],"deleted":[],"unchanged":39,"orphaned":[],"warnings":[]}
-    {"errors":["products/iphone-17: there is no icon assets/images/icons/rocket.svg"]}
-
-`deleted` and `orphaned` are folders such as `products/iphone-17/`. `orphaned`
-lists the pages `--prune` would delete. `warnings` says when `about/index.html`
-has lost its reviews block: the build goes on, but its reviews are not updated.
-Wrong usage prints no JSON.
-
-From Node, `import { build } from "./tools/site-build/build.mjs"` and call
-`build({ root, only, prune, check })`: same result object, and bad data throws
-an error with a `problems` list.
-
-Tests:
+Tests, on frozen data in `test/fixtures/` and never on the live `data/` (an admin
+save would then fail CI and block every deploy):
 
     node --test tools/site-build/test/*.test.mjs
 
-They run on a small frozen site in `test/fixtures/`, in a temp folder. Do not make
-them read the live `data/`: an admin save would then fail CI and block every
-deploy. For the live data, CI runs `build.mjs --check --prune`.
+They also cover `.github/scripts/check_site.py`, which checks the built site.
 
-## Saving from the admin
+## Changing the data by hand
 
 1. Change `data/products.json` and write it with `JSON.stringify(data, null, 2) + "\n"`.
    Set the product's `lastmod` to today.
-2. Run `build.mjs --prune`. On exit code 2, show `errors` and restore the files.
-3. Run `python3 .github/scripts/check_site.py`. It catches what the generator
-   does not look at: two pages with the same title, and links from hand-written
-   pages (the home page) to a deleted product.
-4. Commit `data/`, `products/`, `about/index.html`, `sitemap.xml` and any new images together.
+2. `npm run build`. Bad data stops it, with a list of what is wrong.
+3. `python3 .github/scripts/check_site.py dist`. It catches what the build does
+   not look at: two pages with the same title, and links from the home page to a
+   deleted product.
+4. Commit the data and any new images together. `dist/` is never committed.
+
+The admin does the same for every save: see `admin/README.md`.
 
 ## The data
 
@@ -77,7 +43,7 @@ checks against, so it is always the truth. `#/$defs/product` is a single
 product, and its `required` list is what a new product needs.
 
 - **Plain text or HTML.** Names, alt texts and SEO fields are plain text: type
-  `iPad Air 11" (M4)`, the generator escapes it. Fields with format `inline-html`
+  `iPad Air 11" (M4)`, the page escapes it. Fields with format `inline-html`
   (description, specs, features, capacities, FAQ, delivery, box) go into the page
   as written: `&` is `&amp;`, and only `<br />` and plain `b strong i em small
   sub sup` tags are allowed.
@@ -91,8 +57,8 @@ product, and its `required` list is what a new product needs.
   listing page when `listings` says so; most need two entries, a shelf of
   `/products/` (`products-iphone`) and the category page (`iphone`).
 - **Extra tiles.** `extra_tiles` are tiles for things without a page, linking to
-  another product's page through `href`. Deleting that product is refused until
-  the tile is changed or removed.
+  another product's page through `href`. The build fails when that product is gone,
+  until the tile is changed or removed.
 - **Reviews.** The product pages and the About page show the reviews in
   `data/reviews.json` that are not `hidden` and whose `pages` fits: `"*"` is every
   page with reviews, a slug is that product's page, and `"about"` is the About
@@ -109,14 +75,16 @@ product, and its `required` list is what a new product needs.
 
 ## Image names
 
-All WebP. The data holds the name without folder, size and extension, and the
-build reads the real width and height from the files. Both sizes must exist.
+All WebP, in `public/`, which the site serves without that prefix:
+`public/assets/x.webp` is `/assets/x.webp`. The data holds the name without
+folder, size and extension, and the build reads the real width and height from
+the files. Both sizes must exist.
 
 | Picture | Files | In the data |
 | --- | --- | --- |
-| Main photo | `assets/images/products/<slug>.webp` (1360 px) and `<slug>-680.webp` | `<slug>` |
+| Main photo | `public/assets/images/products/<slug>.webp` (1360 px) and `<slug>-680.webp` | `<slug>` |
 | Colour | `<slug>-color-<colour-slug>.webp` and `<slug>-color-<colour-slug>-680.webp` | `<slug>-color-<colour-slug>` |
-| Box photo | `assets/images/pdp/box/<slug>.webp` (1120 px) and `<slug>-560.webp` | `<slug>` |
+| Box photo | `public/assets/images/pdp/box/<slug>.webp` (1120 px) and `<slug>-560.webp` | `<slug>` |
 
 The default colour normally uses the main photo. Some older products use other
 names, which is why the data names each file.
@@ -151,20 +119,6 @@ names, which is why the data names each file.
    }
    ```
 
-3. Run the build, then `python3 .github/scripts/check_site.py`.
+3. Build and check, as above.
 
-To delete one, remove its entry and run the build with `--prune`.
-
-## Files here
-
-- `build.mjs`: the command. `lib/`: one module per output, plus data checks.
-- `templates/product.html.tmpl`: the whole product page. A change here (a script
-  tag, the footer) reaches all product pages; make the same change by hand in
-  the other pages. `reviews.html.tmpl` is the reviews section of a product page,
-  `reviews-block.html.tmpl` the block on the About page with its heading, and
-  `fragments.mjs` the repeated pieces. The files are not named `.html` because
-  `check_site.py` would read them as pages.
-- `config.json`: static pages, listing pages, pages with a reviews block,
-  category and status names.
-- `extract.mjs`: the one-off migration from the hand-written pages. It refuses to
-  run once `data/products.json` exists.
+To delete one, remove its entry and its images.

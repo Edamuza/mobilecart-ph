@@ -11,7 +11,7 @@ set -Eeuo pipefail
 DOMAIN=${DOMAIN:-mobilecart.ph}
 IP=127.0.0.1
 SKIP_ADMIN=0
-readonly WEB_ROOT=/var/www/mobilecart-preview
+readonly SITE_DIR=/var/www/mobilecart-site
 # Named as a bot so the admin app does not count these requests as visits.
 readonly AGENT="Mozilla/5.0 (compatible; mobilecart-verify-bot/1.0)"
 
@@ -60,7 +60,7 @@ for unit in "${units[@]}"; do
   check "$unit starts after a reboot" systemctl is-enabled --quiet "$unit"
 done
 expect "Node.js is version 24" 'v24\..*' "$(/usr/bin/node --version 2>/dev/null || true)"
-for tool in git ssh python3 cwebp; do check "$tool is installed" command -v "$tool"; done
+for tool in git ssh python3 cwebp npm; do check "$tool is installed" command -v "$tool"; done
 
 echo "== Network"
 listening=$(ss -Hltn | awk '{print $4}')
@@ -94,11 +94,14 @@ expect "http goes to https" "https://$DOMAIN/" "$(location "http://$DOMAIN/")"
 expect "www goes to the main address" "https://$DOMAIN/about/" "$(location "https://www.$DOMAIN/about/")"
 live=$(request "https://$DOMAIN/deploy/version")
 expect "/deploy/version is a commit" '[0-9a-f]{40}' "$live"
-expect "/deploy/version is what is checked out" "$live" "$(runuser -u www-data -- git -C "$WEB_ROOT" rev-parse HEAD 2>/dev/null || echo none)"
-expect "the site folder has no local changes" '' "$(runuser -u www-data -- git -C "$WEB_ROOT" status --porcelain 2>&1 | head -n 3)"
-for path in /.git/config /.github/workflows/ci-cd.yml /README.md /serve.py /deploy/README.md \
-  /deploy/hostinger/provision.sh /data/reviews.json /tools/ /package.json /package-lock.json \
-  /node_modules/ /assets/node_modules/x.js; do
+site_git() { runuser -u www-data -- env HOME=/nonexistent git -C "$SITE_DIR" "$@"; }
+expect "/deploy/version is the commit this build came from" "$live" "$(site_git show HEAD:SOURCE_SHA 2>/dev/null || echo none)"
+expect "the site folder is on branch site-dist" site-dist "$(site_git branch --show-current 2>/dev/null || true)"
+expect "the site folder has no local changes" '' "$(site_git status --porcelain 2>&1 | head -n 3)"
+served_page() { cmp -s "$SITE_DIR/site/index.html" <(request "https://$DOMAIN/"); }
+check "nginx serves the built site" served_page
+for path in /SOURCE_SHA /.git/config /.git/HEAD /README.md /deploy/README.md /deploy/ /data/reviews.json \
+  /src/ /package.json /node_modules/; do
   expect "$path is hidden" 404 "$(status "https://$DOMAIN$path")"
 done
 
@@ -116,6 +119,9 @@ else
   check "/admin/ is never cached" grep -qi '^cache-control: no-store' <<<"$(request "https://$DOMAIN/admin/" -o /dev/null -D -)"
   expect "/api/collect accepts a page view" 204 "$(status "https://$DOMAIN/api/collect" \
     -X POST -H 'Content-Type: application/json' -H "Origin: https://$DOMAIN" --data '{"t":"view","p":"/"}')"
+  check "the admin can write its npm cache" runuser -u mobilecart-admin -- test -w /var/lib/mobilecart-admin
+  check "the npm registry can be reached (saves install packages from it)" \
+    curl -fsS --max-time 15 -o /dev/null https://registry.npmjs.org/astro/latest
   expect "the settings file is private" 'root:mobilecart-admin 640' "$(stat -c '%U:%G %a' /etc/mobilecart-admin.env 2>/dev/null || true)"
 fi
 

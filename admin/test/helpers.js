@@ -5,12 +5,16 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import config from "../../tools/site-build/config.json" with { type: "json" };
 import { createApp } from "../src/app.js";
 import { loadConfig } from "../src/config.js";
 import { openDb } from "../src/db.js";
 import { KINDS, photoFiles } from "../src/photos.js";
+import { pageHtml } from "./fixtures/page-html.js";
 
-/** The checkout, for its code: the generator, the schema, styles and icons. Never for data/, products/ or product photos, which admin saves change. */
+export { pageHtml };
+
+/** The checkout, for its code: shared rules, schema, layout, styles and icons. Never for data/, src/pages/ or product photos, which change with the site. */
 export const CODE_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 /** All products as they were on 2026-12-28. Frozen: a test that read the live data would fail CI after an ordinary save. */
 export const catalogue = () => JSON.parse(readFileSync(new URL("fixtures/catalogue.json", import.meta.url), "utf8"));
@@ -28,7 +32,7 @@ export const seedReviews = () => ({
   })),
 });
 
-/** The start of a WebP file of this size: all that the generator and the admin ever read of one. */
+/** The start of a WebP file of this size: all that the build and the admin ever read of one. */
 export function webp(width, height) {
   const bytes = Buffer.alloc(30);
   bytes.write("RIFF\0\0\0\0WEBPVP8X", "latin1");
@@ -39,19 +43,15 @@ export function webp(width, height) {
 /** Stands in for cwebp. */
 export const fakeEncode = async (input, output, [width, height]) => writeFileSync(output, webp(width, height));
 
-/** A hand-written page with everything check_site.py asks for. */
-export const pageHtml = (title, body = "") => `<!doctype html>
-<html><head><title>${title}</title><meta name="description" content="About ${title}"><link rel="canonical" href="${ORIGIN}/">
-<script type="application/ld+json">
-{"@graph": [
-  {"@type": "ItemList", "name": "${title}"}
-]}
-</script></head><body><h1>${title}</h1>${body}</body></html>
-`;
+/** Builds in milliseconds instead of with npm and Astro. Nothing is installed, so npm is never called. */
+export const STUB_COMMANDS = {
+  install: [process.execPath, "-e", 'require("node:fs").mkdirSync("node_modules", { recursive: true })'],
+  build: [process.execPath, path.join(import.meta.dirname, "fixtures/stub-build.js")],
+};
 
 /**
- * The real generator, schema and site check with three products of the frozen catalogue, on hand-written
- * pages cut down to what those tools need. Built once per test file.
+ * A small site: the real layout, data rules and site check, with three products of the frozen catalogue
+ * and pages of its own. Both the stub and Astro can build it. Made once per test file.
  */
 function makeSeed() {
   const seed = mkdtempSync(path.join(os.tmpdir(), "mc-admin-seed-"));
@@ -60,10 +60,12 @@ function makeSeed() {
     mkdirSync(path.dirname(path.join(seed, file)), { recursive: true });
     writeFileSync(path.join(seed, file), content);
   };
-  for (const part of ["tools/site-build", "data/schema", ".github/scripts/check_site.py", "assets/css", "assets/js", "assets/images/icons", "assets/images/brand", "assets/images/about",
-    "assets/images/products/placeholder.svg", "assets/images/pdp/why-store.webp"]) {
+  for (const part of [".gitignore", "package.json", "package-lock.json", "astro.config.mjs", "tsconfig.json", "tools/site-build", "data/schema", ".github/scripts/check_site.py",
+    "src/content.config.ts", "src/lib", "src/layouts", "src/components", "public/robots.txt", "public/assets/css", "public/assets/js",
+    "public/assets/images/icons", "public/assets/images/brand", "public/assets/images/about", "public/assets/images/products/placeholder.svg", "public/assets/images/pdp/why-store.webp"]) {
     cpSync(path.join(CODE_ROOT, part), path.join(seed, part), { recursive: true });
   }
+  cpSync(path.join(import.meta.dirname, "fixtures/pages"), path.join(seed, "src/pages"), { recursive: true });
 
   const data = catalogue();
   data.products = data.products.filter((p) => ["iphone-18-pro", "iphone-17-pro", "ipad-mini-7"].includes(p.slug));
@@ -76,16 +78,10 @@ function makeSeed() {
     if (item.box?.image) photo("box", item.box.image);
   }
 
-  const config = JSON.parse(readFileSync(path.join(seed, "tools/site-build/config.json"), "utf8"));
-  for (const page of config.static_pages) put(`${page.path}index.html`, pageHtml(page.path || "Home", [
-    page.path ? "" : '<a href="/products/iphone-18-pro/">iPhone 18 Pro</a>',
-    ...config.review_pages.filter((name) => page.path === `${name}/`).map((name) => `\n<!-- site-build:reviews:${name} -->\n<!-- /site-build:reviews -->\n`),
-  ].join("")));
-  for (const page of config.listing_pages) {
-    put(`${page.path}index.html`, pageHtml(page.path, page.listings.map((name) => `\n<!-- site-build:tiles:${name} -->\n<!-- /site-build:tiles -->\n`).join("")));
-  }
-  execFileSync(process.execPath, ["tools/site-build/build.mjs"], { cwd: seed });
-  execFileSync("python3", [".github/scripts/check_site.py"], { cwd: seed }); // a failure here is about this fixture, not about a test
+  for (const page of config.static_pages) put(`src/pages/${page.path}index.html`, pageHtml(page.path, page.path ? "" : '<a href="/products/iphone-18-pro/">iPhone 18 Pro</a>'));
+  execFileSync(...STUB_COMMANDS.build.reduce((program, script) => [program, [script]]), { cwd: seed });
+  execFileSync("python3", [".github/scripts/check_site.py", "dist"], { cwd: seed }); // a failure here is about this fixture, not about a test
+  rmSync(path.join(seed, "dist"), { recursive: true });
   return seed;
 }
 let builtSeed;
@@ -114,7 +110,10 @@ export function makeRepos(t) {
     reviews: () => JSON.parse(git(origin, "show", "main:data/reviews.json")),
     products: () => JSON.parse(git(origin, "show", "main:data/products.json")).products,
     product: (slug) => JSON.parse(git(origin, "show", "main:data/products.json")).products.find((p) => p.slug === slug),
-    page: (file) => git(origin, "show", `main:${file}`),
+    /** A file on main. */
+    file: (name) => git(origin, "show", `main:${name}`),
+    /** A page of the site as the last save built it. */
+    page: (file) => readFileSync(path.join(repo, "dist", file), "utf8"),
     files: () => git(origin, "ls-tree", "-r", "--name-only", "main").split("\n"),
     head: () => git(origin, "rev-parse", "main"),
     /** A commit pushed by someone else. */
@@ -128,7 +127,7 @@ export function makeRepos(t) {
   };
 }
 
-export async function startApp(t, { env = {}, fetch, now, encode = fakeEncode, limits } = {}) {
+export async function startApp(t, { env = {}, fetch, now, encode = fakeEncode, limits, commands = STUB_COMMANDS } = {}) {
   const repos = makeRepos(t);
   const config = loadConfig({
     ADMIN_EMAILS: "Owner@Example.com", GOOGLE_CLIENT_ID: "client-1", GOOGLE_CLIENT_SECRET: "secret-1", SESSION_SECRET: "x".repeat(40),
@@ -136,7 +135,7 @@ export async function startApp(t, { env = {}, fetch, now, encode = fakeEncode, l
   });
   const db = openDb(config.dbPath);
   const logs = [];
-  const app = createApp({ config, db, now, encode, limits, log: (line) => logs.push(line), fetch: fetch || (async () => { throw new Error("no network in tests"); }) });
+  const app = createApp({ config, db, now, encode, limits, commands, log: (line) => logs.push(line), fetch: fetch || (async () => { throw new Error("no network in tests"); }) });
   const server = http.createServer(app.handle);
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   t.after(async () => { await app.publisher.idle(); server.closeAllConnections(); server.close(); db.close(); });

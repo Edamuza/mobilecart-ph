@@ -9,10 +9,10 @@ export const MAX_PHOTO = 15 * 1024 * 1024;
 const MAX_PIXELS = 60_000_000; // a small file can still unpack into a huge picture
 const KEEP_DAYS = 7;
 
-/** Sizes and names from tools/site-build/README.md, "Image names". */
+/** Folders in the repository, sizes and names from tools/site-build/README.md, "Image names". The site serves public/ as its root. */
 export const KINDS = {
-  product: { folder: "assets/images/products", large: [1360, 1360], small: [680, 680] },
-  box: { folder: "assets/images/pdp/box", large: [1120, 1352], small: [560, 676] },
+  product: { folder: "public/assets/images/products", large: [1360, 1360], small: [680, 680] },
+  box: { folder: "public/assets/images/pdp/box", large: [1120, 1352], small: [560, 676] },
 };
 const UPLOAD = /^(product|box)-[0-9a-f]{32}$/;
 

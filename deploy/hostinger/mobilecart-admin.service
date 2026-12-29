@@ -10,17 +10,23 @@ User=mobilecart-admin
 Group=mobilecart-admin
 WorkingDirectory=/var/lib/mobilecart-admin/repo
 EnvironmentFile=/etc/mobilecart-admin.env
+# A save may run `npm ci`, and always runs `npm run build`. Both need a HOME they can write to: npm keeps
+# its download cache in $HOME/.npm. ProtectHome hides /home, so it must be this folder.
+Environment=HOME=/var/lib/mobilecart-admin ASTRO_TELEMETRY_DISABLED=1
 # Run the newest code from main at every start. If GitHub is unreachable, start anyway.
 ExecStartPre=-/usr/bin/timeout 45 /usr/bin/git -c core.hooksPath=/dev/null pull --quiet --ff-only origin main
 ExecStart=/usr/bin/node /var/lib/mobilecart-admin/repo/admin/src/server.js
 Restart=always
 RestartSec=5
-# The app finishes a save that is under way before it stops; building may take 3 minutes.
-TimeoutStopSec=300
+# The app finishes a save that is under way before it stops; installing packages and
+# building may take 5 minutes each. "mixed" tells only the app to stop, not the npm or
+# git it is waiting for.
+KillMode=mixed
+TimeoutStopSec=900
 SyslogIdentifier=mobilecart-admin
 
-# Everything is read-only except /var/lib/mobilecart-admin (its clone, SQLite file, uploads)
-# and a private /tmp. The web root and the deploy key cannot be changed from here.
+# Everything is read-only except /var/lib/mobilecart-admin (its clone, SQLite file, uploads,
+# npm cache) and a private /tmp. The web root and the deploy key cannot be changed from here.
 UMask=0027
 ProtectSystem=strict
 StateDirectory=mobilecart-admin
@@ -51,7 +57,10 @@ SystemCallFilter=@system-service
 SystemCallErrorNumber=EPERM
 # MemoryDenyWriteExecute is left out on purpose: Node's JIT compiler needs it off.
 
-MemoryMax=1G
+# Building the site was measured at up to 700 MB, on top of the app itself. If it ever needs
+# more than this, only the build is stopped: that save fails and the app keeps running.
+MemoryMax=1536M
+OOMPolicy=continue
 TasksMax=256
 
 [Install]

@@ -35,7 +35,7 @@ const ASSETS = new Map([
   ["/admin/assets/admin.js", asset("admin.js", "text/javascript; charset=utf-8")],
 ]);
 
-export function createApp({ config, db, fetch = globalThis.fetch, now = Date.now, log = console.error, encode = cwebp, limits = {} }) {
+export function createApp({ config, db, fetch = globalThis.fetch, now = Date.now, log = console.error, encode = cwebp, limits = {}, commands }) {
   const site = createSite(config.repoDir);
   const vault = createVault(config.sessionSecret);
   const sessions = createSessions({ db, vault, config, now });
@@ -43,7 +43,7 @@ export function createApp({ config, db, fetch = globalThis.fetch, now = Date.now
   const googleReviews = createGoogleReviews({ config, db, google, vault, fetch });
   const facebookReviews = createFacebookReviews({ config, fetch });
   const queue = createQueue(db, now);
-  const publisher = createPublisher({ config, db, site, fetch, now, log });
+  const publisher = createPublisher({ config, db, site, commands, fetch, now, log });
   const photos = createPhotos({ dir: join(dirname(config.dbPath), "uploads"), encode, now });
   const collect = createCollector({ db, site, config, maxPerDay: limits.maxPerDay ?? MAX_PER_DAY, now, log });
   const headers = securityHeaders(config);

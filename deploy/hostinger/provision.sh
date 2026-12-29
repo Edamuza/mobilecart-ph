@@ -25,7 +25,11 @@ DRY_RUN=0
 
 # Fixed by files this script installs unchanged: deploy/mobilecart-deploy.sh,
 # mobilecart-admin.service and nginx-mobilecart.ph.conf. Not options on purpose.
-readonly WEB_ROOT=/var/www/mobilecart-preview
+readonly SITE_DIR=/var/www/mobilecart-site
+readonly SITE_BRANCH=site-dist
+# Where the site lived before it was built with Astro: a checkout of the source, branch
+# production. Never changed here; ASTRO-CUTOVER.md uses it to go back.
+readonly STATIC_DIR=/var/www/mobilecart-preview
 readonly DEPLOY_STATE=/var/lib/mobilecart-deploy
 readonly ADMIN_SVC=mobilecart-admin
 readonly ADMIN_HOME=/var/lib/mobilecart-admin
@@ -182,9 +186,23 @@ preflight() {
     *) die "this is '$os'; only Ubuntu 24.04 and 26.04 LTS are supported" ;;
   esac
   [ -d /run/systemd/system ] || die "systemd is not running here"
-  # Contabo has the web root but none of this kit's keys.
-  [ ! -e "$WEB_ROOT" ] || [ -d "$KEY_DIR" ] ||
-    die "$WEB_ROOT exists but this kit did not create it. Is this the CURRENT live server? Nothing was changed."
+  # Contabo has the site's folder but none of this kit's keys.
+  local dir
+  for dir in "$STATIC_DIR" "$SITE_DIR"; do
+    [ ! -e "$dir" ] || [ -d "$KEY_DIR" ] ||
+      die "$dir exists but this kit did not create it. Is this the CURRENT live server? Nothing was changed."
+  done
+  # Moving a live server from the static site to the built one needs a build to serve.
+  if [ -d "$STATIC_DIR/.git" ] && [ ! -d "$SITE_DIR/.git" ]; then
+    can_read www-data "$SITE_KEY" "$SITE_BRANCH" ||
+      die "this server still serves the static site, and the branch $SITE_BRANCH cannot be read.
+  Follow deploy/ASTRO-CUTOVER.md: the branch appears after the first CI run of the Astro site on main. Nothing was changed."
+    # Without it nginx could not be switched, and the server would stop half-way.
+    local problem
+    problem=$(certificate_problem "/etc/nginx/ssl/$DOMAIN")
+    [ -z "$problem" ] || die "fix the TLS certificate first: $problem. Nothing was changed."
+    note "moving this server from the static site to the built one"
+  fi
   # Settle every lock-out risk before anything changes.
   [ -s "/home/$ADMIN_USER/.ssh/authorized_keys" ] || [ -n "$(public_keys)" ] ||
     die "no SSH public key in $SSH_KEY_FILE. Add yours in Hostinger's panel, or pass --ssh-key-file."
@@ -525,26 +543,35 @@ can_read() {
 }
 
 site_checkout() {
-  step "Check out the live site (branch production) at $WEB_ROOT"
+  step "Check out the built site (branch $SITE_BRANCH) at $SITE_DIR"
   run install -d -m 0755 "$DEPLOY_STATE"
-  if have test -d "$WEB_ROOT/.git"; then
+  if have test -d "$SITE_DIR/.git"; then
     note "already there; the deploy agent keeps it up to date"
-  elif can_read www-data "$SITE_KEY" production; then
-    run install -d -m 0755 -o www-data -g www-data "$WEB_ROOT"
-    git_as www-data "$SITE_KEY" clone --quiet --branch production "$REPO_URL" "$WEB_ROOT"
-  else
+  elif ! can_read www-data "$SITE_KEY" main; then
     pending "add the READ-ONLY deploy key on GitHub: $(cat "$SITE_KEY.pub")"
     return 0
+  elif ! can_read www-data "$SITE_KEY" "$SITE_BRANCH"; then
+    pending "the branch $SITE_BRANCH does not exist yet: CI creates it after a green run on main"
+    return 0
+  else
+    run install -d -m 0755 -o www-data -g www-data "$SITE_DIR"
+    git_as www-data "$SITE_KEY" clone --quiet --branch "$SITE_BRANCH" "$REPO_URL" "$SITE_DIR"
   fi
-  # The unchanged deploy script runs plain `git fetch` here; this gives it the key.
-  git_as www-data "$SITE_KEY" -C "$WEB_ROOT" config core.sshCommand "$(ssh_command "$SITE_KEY")"
-  if have git_as www-data "$SITE_KEY" -C "$WEB_ROOT" push --quiet --dry-run "$REPO_URL" HEAD:refs/heads/production; then
+  # The deploy script runs plain `git fetch` here; this gives it the key.
+  git_as www-data "$SITE_KEY" -C "$SITE_DIR" config core.sshCommand "$(ssh_command "$SITE_KEY")"
+  if have git_as www-data "$SITE_KEY" -C "$SITE_DIR" push --quiet --dry-run "$REPO_URL" "HEAD:refs/heads/$SITE_BRANCH"; then
     warn "the site key can write to GitHub. Delete it there and add it again WITHOUT write access."
   fi
 }
 
+nginx_serves_site() { grep -qF "$SITE_DIR/site;" "/etc/nginx/sites-available/$DOMAIN" 2>/dev/null; }
+
 deploy_agent() {
-  step "Install the existing deploy agent, unchanged"
+  step "Install the deploy agent"
+  # No deploys between here and the nginx switch; start_deploys starts them again.
+  if [ "$DRY_RUN" = 1 ] || { systemctl is-active --quiet mobilecart-deploy.timer && ! nginx_serves_site; }; then
+    run systemctl stop mobilecart-deploy.timer
+  fi
   run install -m 0755 "$KIT/../mobilecart-deploy.sh" /usr/local/sbin/mobilecart-deploy
   run install -m 0644 "$KIT/../mobilecart-deploy.service" "$KIT/../mobilecart-deploy.timer" /etc/systemd/system/
   run systemctl daemon-reload
@@ -593,7 +620,7 @@ start_deploys() {
   step "Start automatic deploys (every minute)"
   if [ "$DOMAIN" != mobilecart.ph ]; then
     warn "mobilecart-deploy only knows mobilecart.ph; automatic deploys stay off for $DOMAIN"
-  elif [ "$SITE_ENABLED" = 1 ] && { [ "$DRY_RUN" = 1 ] || [ -d "$WEB_ROOT/.git" ]; }; then
+  elif [ "$SITE_ENABLED" = 1 ] && { [ "$DRY_RUN" = 1 ] || [ -d "$SITE_DIR/.git" ]; }; then
     run systemctl start mobilecart-deploy.service
     run systemctl enable --now mobilecart-deploy.timer
   else
@@ -669,6 +696,20 @@ admin_env() {
   if [ -n "$missing" ]; then
     ADMIN_READY=0
     pending "fill in$missing: nano $ADMIN_ENV"
+  fi
+}
+
+# Saves install the site's packages and build it. Tried as the app's own user, in a
+# throwaway folder, so a problem shows here and not at the first save.
+admin_npm() {
+  step "Check that the admin app can install packages from npm"
+  if [ "$DRY_RUN" = 1 ]; then
+    note "+ as $ADMIN_SVC: ask registry.npmjs.org for one package, with its cache in $ADMIN_HOME/.npm"
+    return
+  fi
+  if ! (cd "$ADMIN_HOME" && runuser -u "$ADMIN_SVC" -- env -i PATH=/usr/bin:/bin HOME="$ADMIN_HOME" \
+    npm view astro name >/dev/null); then
+    pending "the admin user cannot reach registry.npmjs.org, so saves would fail while building"
   fi
 }
 
@@ -759,6 +800,7 @@ main() {
   start_deploys
   admin_checkout
   admin_env
+  admin_npm
   admin_service
   lock_ssh
   summary
