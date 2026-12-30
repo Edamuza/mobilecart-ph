@@ -1,0 +1,205 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Reviews from "../../../components/Reviews.astro";
+import { config, getProducts, productPage, srcset } from "../../../lib/site.mjs";
+import Prefooter from "../_Prefooter.astro";
+
+export async function getStaticPaths() {
+  const { products, defaults } = await getProducts();
+  return products.map(product => ({
+    params: { slug: product.slug },
+    props: { product, defaults },
+  }));
+}
+
+const { product, defaults } = Astro.props;
+const page = productPage(product, defaults);
+const { hero, pictures, colours, boxImage } = page;
+const placeholder = config.placeholder_image;
+const hasThumbnails = pictures.length > 1;
+---
+<BaseLayout {...page.layout}>
+  <div class="breadcrumbs-bar">
+    <Breadcrumbs items={page.crumbs} fade={false} />
+  </div>
+
+  <section class="buy" aria-labelledby="product-name">
+    <div class="buy__info" data-reveal-group="80">
+      <div class="buy__title-row" data-reveal>
+        <h1 class="buy__title" id="product-name">{product.name}</h1>
+        {product.badges.length > 0 && (
+          <div class="buy__badges">
+            {product.badges.map(label => <span class="chip">{label}</span>)}
+          </div>
+        )}
+      </div>
+
+      <div class="stock" data-reveal>
+        <p class={page.stockClass}>{page.stockState}</p>
+        <p class="stock__note" set:html={product.stock_note} />
+      </div>
+
+      {colours.length > 0 && (
+        <fieldset class="option" data-reveal>
+          <legend class="option__label">Color <span data-colour-name>{product.default_colour}</span></legend>
+          <div class="swatches" data-swatches>
+            {colours.map(({ name, hex, image, selected }) => (
+              <button class="swatch" type="button" style={`--swatch:${hex}`} aria-pressed={selected}
+                data-colour={name} data-image={image ? "/" + image.path : undefined}
+                data-srcset={image ? srcset(image) : undefined} aria-label={name}></button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      <fieldset class="option" data-reveal>
+        <legend class="option__label">{page.capacityLabel}</legend>
+        <div class="option__row">
+          {product.capacities.length > 0 && (
+            <div class="capacities" data-capacities>
+              {product.capacities.map((capacity, index) => (
+                <button class="capacity" type="button" aria-pressed={index === 0}><span set:html={capacity} /></button>
+              ))}
+            </div>
+          )}
+          <span class="option__divider" aria-hidden="true"></span>
+          <div class="qty" data-qty>
+            <button type="button" data-qty-step="-1" aria-label="Decrease quantity">-</button>
+            <output aria-label="Quantity" aria-live="polite">1</output>
+            <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="buy__actions" data-reveal>
+        <a class="btn" href="https://ig.me/m/mobilecart.ph">Message to order</a>
+        <a class="btn btn--outline" href="https://www.instagram.com/mobilecart.ph/">Send a message</a>
+      </div>
+    </div>
+
+    <div class="gallery" data-reveal="zoom" data-reveal-delay="150">
+      <div class="gallery__main" data-gallery-main>
+        {hero ? (
+          <img width={hero.width} height={hero.height} class="pdp-hero__art" src={"/" + hero.path} srcset={srcset(hero)}
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1024px) calc(50vw - 64px), min(calc(35vw - 52px), 612px)"
+            alt={product.name} loading="eager" fetchpriority="high" />
+        ) : (
+          <img width={placeholder.width} height={placeholder.height} class="pdp-hero__art"
+            src={"/" + placeholder.path} alt={placeholder.alt} fetchpriority="high" />
+        )}
+        {hasThumbnails && (
+          <>
+            <button class="round-btn gallery__prev" type="button" data-gallery-prev aria-label="Previous image"><img src="/assets/images/icons/arrow-left.svg" alt="" /></button>
+            <button class="round-btn gallery__next" type="button" data-gallery-next aria-label="Next image"><img src="/assets/images/icons/arrow-right.svg" alt="" /></button>
+          </>
+        )}
+      </div>
+      {hasThumbnails && (
+        <ul class="pdp-thumbs">
+          {pictures.map(({ image, label, alt }) => (
+            <li>
+              <button class="pdp-thumb" type="button" data-full={"/" + image.path} data-srcset={srcset(image)} aria-label={label}>
+                <img width={image.width} height={image.height} src={"/" + image.path} srcset={srcset(image)}
+                  sizes="auto, (max-width: 767px) calc(20vw - 14px), min(7vw, 116px)" alt={alt} loading="lazy" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <ul class="features" data-reveal-group="120">
+    {product.features.map(({ icon, title, text }) => (
+      <li class="feature" data-reveal>
+        <img src={`/assets/images/icons/${icon}.svg`} alt="" />
+        <div><b set:html={title} /><small set:html={text} /></div>
+      </li>
+    ))}
+  </ul>
+
+  <section class="combined">
+    <div class="combined__inner">
+      <div class="combined__desc">
+        <h2 class="feature-dark__title" data-reveal-text>{product.heading ? <Fragment set:html={product.heading} /> : product.name}</h2>
+        <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="10" set:html={product.description} />
+      </div>
+      <div class="layer combined__art" data-parallax="-0.1" data-parallax-max="70">
+        <div data-reveal="rise" data-reveal-delay="250" data-reveal-duration="1900">
+          {boxImage ? (
+            <img width={boxImage.width} height={boxImage.height} src={"/" + boxImage.path} srcset={srcset(boxImage)}
+              sizes="auto, clamp(240px, 26vw, 500px)" alt={product.name} decoding="async" loading="lazy" />
+          ) : (
+            <img width={placeholder.width} height={placeholder.height} src={"/" + placeholder.path}
+              alt={placeholder.alt} decoding="async" loading="lazy" />
+          )}
+        </div>
+      </div>
+      <div class="combined__box" data-reveal-group="90">
+        <h2 data-reveal-text>What&rsquo;s in the box</h2>
+        <ul>
+          {product.box.items.map(item => <li data-reveal set:html={item} />)}
+        </ul>
+        {product.box.note && <p data-reveal set:html={product.box.note} />}
+        <a class="see-more" href="/products/accessories/" data-reveal>See accessories <img src="/assets/images/icons/arrow-right-accent.svg" alt="" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="accordions" data-reveal-group="100">
+    <details class="accordion" data-reveal>
+      <summary>Specifications <img src="/assets/images/icons/chevron-down.svg" alt="" /></summary>
+      <div class="accordion__body">
+        <dl>
+          {product.specs.map(({ term, detail }) => (
+            <><dt set:html={term} /><dd set:html={detail} /></>
+          ))}
+        </dl>
+      </div>
+    </details>
+    <details class="accordion" data-reveal>
+      <summary>Delivery &amp; Payment Options <img src="/assets/images/icons/chevron-down.svg" alt="" /></summary>
+      <div class="accordion__body">
+        {page.delivery.map(paragraph => <p set:html={paragraph} />)}
+      </div>
+    </details>
+    <details class="accordion" data-reveal>
+      <summary>Frequently Asked Questions <img src="/assets/images/icons/chevron-down.svg" alt="" /></summary>
+      <div class="accordion__body">
+        {page.faq.map(({ q, a }) => (
+          <><h3 set:html={q} /><p set:html={a} /></>
+        ))}
+      </div>
+    </details>
+  </section>
+
+  <Reviews page={product.slug} settings={page.reviewSettings} />
+
+  <section class="why-shop">
+    <div class="why-shop__inner">
+      <h2 class="why-shop__title" data-reveal-text>Why shop at MobileCart PH?</h2>
+      <div class="why-shop__photo" data-reveal="wipe" data-reveal-duration="1700">
+        <div class="frame-fill" data-parallax="0.12" data-parallax-max="60">
+          <img width="1024" height="405" src="/assets/images/pdp/why-store.webp" alt="Inside the MobileCart store" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <ul class="shop-cards" data-reveal-group="140">
+        <li class="shop-card" data-reveal="rise">
+          <div class="shop-card__top"><img src="/assets/images/icons/shield-check.svg" alt="" /><b>Brand new, sealed, 1 year Apple warranty</b><p>Every unit ships factory-sealed. Send a message for orders or inquiries.</p></div>
+          <a class="see-more" href="https://www.instagram.com/mobilecart.ph/">Learn more <img src="/assets/images/icons/chevron-right.svg" alt="" /></a>
+        </li>
+        <li class="shop-card" data-reveal="rise">
+          <div class="shop-card__top"><img src="/assets/images/icons/wallet-cards.svg" alt="" /><b>Pay your way</b><p>Cash, online transfer, or COD via our personal rider in Metro Manila. Provincial orders ship via LBC. Installments via credit card, Billease or Skyro.</p></div>
+          <a class="see-more" href="https://www.instagram.com/mobilecart.ph/">Learn more <img src="/assets/images/icons/chevron-right.svg" alt="" /></a>
+        </li>
+        <li class="shop-card" data-reveal="rise">
+          <div class="shop-card__top"><img src="/assets/images/icons/arrows-up-from-line.svg" alt="" /><b>Trade in and upgrade</b><p>Swap your current device for a new model and have the appraisal value deducted from the price.</p></div>
+          <a class="see-more" href="https://www.instagram.com/mobilecart.ph/">Learn more <img src="/assets/images/icons/chevron-right.svg" alt="" /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Prefooter />
+</BaseLayout>

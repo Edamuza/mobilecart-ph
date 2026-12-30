@@ -33,7 +33,7 @@ export class Images {
     this.#root = root;
   }
 
-  /** Size of a WebP at a path relative to the repo root. Throws a readable error when it is missing or not WebP. */
+  /** Size of a WebP at a path relative to the web root this was made for. Throws a readable error when it is missing or not WebP. */
   size(path) {
     if (!this.#sizes.has(path)) {
       try {

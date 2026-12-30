@@ -1,6 +1,6 @@
 [Unit]
-Description=Deploy the production branch of mobilecart.ph
-Documentation=file:///var/www/mobilecart-preview/deploy/README.md
+Description=Deploy the built site (branch site-dist) of mobilecart.ph
+Documentation=https://github.com/Edamuza/mobilecart-ph/blob/main/deploy/README.md
 Wants=network-online.target
 After=network-online.target nginx.service
 

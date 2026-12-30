@@ -1,23 +1,34 @@
-# MobileCart PH — mobilecart.ph
+# MobileCart PH
 
-Static marketing site for MobileCart PH (Apple devices, Philippines). Plain HTML, CSS and JS: no build step, no backend.
+Astro 7.5.3 builds the public site as static HTML. Use Node.js 24 and npm at the repository root.
 
-## Layout
+## Develop
 
-- `index.html`, `about/`, `contact/`, `products/<model>/`: pages
-- `assets/`: css, js, images, videos
-- `serve.py`: local preview server only (threaded, supports video Range requests). Do not use in production.
-- `deploy/nginx-mobilecart.ph.conf`: production nginx server block
+```sh
+npm ci
+npm run dev
+```
 
-## Local preview
+Open the local URL printed by Astro. Edit the routes in `src/pages/` and the shared layout, components and page helpers in `src/`. See [the page API](src/README.md) for examples.
 
-    python3 serve.py        # http://localhost:8000
+The admin edits `data/products.json` and `data/reviews.json` directly. The build validates the catalog against `data/schema/product.schema.json`, checks product references and images, and validates the review data. Product images belong in `public/assets/images/products/` and box images in `public/assets/images/pdp/box/`. Keep the matching small WebP files alongside them.
 
-## Production
+## Build and preview
 
-Served directly by nginx from `/var/www/mobilecart-preview` on the Contabo VPS, behind Cloudflare.
-UFW only allows 80/443 from Cloudflare. nginx returns 404 for dotfiles, `deploy/`, `*.py` and `*.md`, and directory listings are off.
+```sh
+npm run build
+npm run preview
+```
 
-Deploy: push to `main`. CI checks it, then the server deploys it within about a minute. See `deploy/README.md`.
+The build writes each route to a directory with an `index.html` in `dist/`. Files in `public/`, including `robots.txt` and the versioned CSS and JavaScript assets, are copied unchanged. Serve only `dist/` as the public site. See [deployment instructions](deploy/README.md) for production.
 
-The origin TLS cert lives at `/etc/nginx/ssl/mobilecart.ph/` and is not in this repo.
+## Compare a build with a reference
+
+Use an exported copy of the previous static site as the reference, with its HTML pages, sitemap and robots file at the root.
+
+```sh
+node scripts/parity.mjs --golden /path/to/reference --dist dist
+node scripts/parity.mjs --golden /path/to/reference --page privacy/
+```
+
+The full check compares routes, metadata, structured data, headings, visible text, links, images, scripts, stylesheets, sitemap entries and robots directives. A single-page check skips the sitemap and robots file. Differences cause a nonzero exit.

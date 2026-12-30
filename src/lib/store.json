@@ -1,0 +1,39 @@
+{
+  "@type": [
+    "Organization",
+    "ElectronicsStore"
+  ],
+  "@id": "https://mobilecart.ph/#store",
+  "name": "MobileCart PH",
+  "url": "https://mobilecart.ph/",
+  "logo": "https://mobilecart.ph/assets/images/brand/logo-nav.webp",
+  "telephone": "+63 949 821 1481",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2nd floor, White Plains West Building, 42 Katipunan Ave, White Plains",
+    "addressLocality": "Quezon City",
+    "addressRegion": "Metro Manila",
+    "postalCode": "1110",
+    "addressCountry": "PH"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "09:30",
+    "closes": "20:30"
+  },
+  "sameAs": [
+    "https://www.facebook.com/mobilecartph",
+    "https://www.instagram.com/mobilecart.ph/",
+    "https://www.tiktok.com/@mobilecartph",
+    "https://www.google.com/maps?cid=18434845972390383855"
+  ]
+}

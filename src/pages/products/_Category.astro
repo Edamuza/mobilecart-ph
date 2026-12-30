@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ProductTile from "../../components/ProductTile.astro";
+import { config, getProducts, images, listingPage, srcset } from "../../lib/site.mjs";
+import IntroPassage from "./_IntroPassage.astro";
+import Prefooter from "./_Prefooter.astro";
+
+interface Props {
+  category: "iphone" | "ipad" | "mac" | "accessories";
+  title: string;
+  description: string;
+  hero: string;
+  feature?: { image: string; alt: string };
+}
+
+const { category, title, description, hero, feature } = Astro.props;
+const { label, path } = config.categories[category];
+const page = listingPage("/" + path, title, description, await getProducts());
+const art = images.get("product", hero);
+const featureArt = feature && images.get("product", feature.image);
+---
+<BaseLayout {...page.layout}>
+  <section class="page-intro page-intro--art">
+    <div class="layer page-intro__art" data-parallax="0.18" data-parallax-x="0.04" data-parallax-max="70">
+      <div data-reveal="from-right" data-reveal-delay="200" data-reveal-duration="1800">
+        <img width={art.width} height={art.height} src={"/" + art.path} srcset={srcset(art)}
+          sizes={category === "mac" ? "clamp(400px, 39.5vw, 760px)" : "(max-width: 640px) 100vw, clamp(360px, 37.396vw, 718px)"}
+          alt={page.layout.image.alt} decoding="async" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+    <div class="page-intro__fade" aria-hidden="true"></div>
+    <div class="page-intro__inner">
+      <Breadcrumbs items={page.crumbs} />
+      <h1 class="page-intro__title" data-reveal-text>{label}</h1>
+    </div>
+  </section>
+
+  <section class="product-grid" aria-label={category === "accessories" ? "Accessories and wearables" : label + " models"}>
+    <IntroPassage><slot /></IntroPassage>
+    <ul class="product-grid__list" data-reveal-group="90">
+      {page.listings[category].map(tile => <ProductTile tile={tile} layout="grid" />)}
+    </ul>
+  </section>
+
+  {feature && featureArt && (
+    <section class="feature-dark">
+      <div class="feature-dark__art" data-parallax="-0.08" data-parallax-max="80">
+        <div data-reveal="tilt" data-reveal-duration="1900">
+          <img width={featureArt.width} height={featureArt.height} src={"/" + featureArt.path} srcset={srcset(featureArt)}
+            sizes={category === "mac" ? "auto, clamp(300px, 27vw, 520px)" : "auto, clamp(220px, 16.771vw, 322px)"}
+            alt={feature.alt} loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="feature-dark__copy">
+        <h2 class="feature-dark__title" data-reveal-text><slot name="heading" /></h2>
+        <p class="body-copy" data-reveal-text="words" data-reveal-delay="200" data-reveal-stagger="10"><slot name="copy" /></p>
+      </div>
+    </section>
+  )}
+
+  <Prefooter />
+</BaseLayout>

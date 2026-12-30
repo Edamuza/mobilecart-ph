@@ -1,24 +1,20 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import { config } from "../../tools/site-build/lib/data.mjs";
+import config from "../../tools/site-build/config.json" with { type: "json" };
+import { readPosts } from "./post-file.js";
 
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Pages under products/ that list products instead of describing one.
 export const LISTING_PAGES = new Set(["accessories", "ipad", "iphone", "mac"]);
-/** Hand-written pages with a block of reviews, by the name that data/reviews.json uses for them: "about" -> "About page". */
+/** Pages of their own with a block of reviews, by the name that data/reviews.json uses for them: "about" -> "About page". */
 export const REVIEW_PAGES = new Map(config.review_pages.map((name) => [name, `${name[0].toUpperCase()}${name.slice(1)} page`]));
 
 function scan(repoDir) {
-  const pages = new Set(["/"]);
-  const add = (dir, prefix) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isDirectory() || !SLUG.test(entry.name)) continue;
-      if (readdirSync(path.join(dir, entry.name)).includes("index.html")) pages.add(`${prefix}${entry.name}/`);
-    }
-  };
-  add(repoDir, "/");
-  add(path.join(repoDir, "products"), "/products/");
   const { products } = JSON.parse(readFileSync(path.join(repoDir, "data/products.json"), "utf8"));
+  const pages = new Set([...config.static_pages, ...config.listing_pages].map((page) => `/${page.path}`));
+  for (const { slug } of products) pages.add(`/products/${slug}/`);
+  const posts = readPosts(repoDir).filter((post) => post.status === "published");
+  for (const page of posts.length ? ["", ...posts.map((post) => `${post.slug}/`)] : []) pages.add(`/blog/${page}`);
   return { pages, products: new Map(products.map((p) => [p.slug, p.name])), at: Date.now() };
 }
 

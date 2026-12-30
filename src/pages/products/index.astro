@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ProductTile from "../../components/ProductTile.astro";
+import { config, getProducts, listingPage } from "../../lib/site.mjs";
+import IntroPassage from "./_IntroPassage.astro";
+import Prefooter from "./_Prefooter.astro";
+
+const page = listingPage(
+  "/products/",
+  "All Products: iPhone, Mac, iPad & More | MobileCart PH",
+  "Browse iPhone, Mac, iPad, AirPods and Apple Watch at MobileCart PH: brand new, sealed, with 1-year Apple warranty. Walk in at Quezon City or order by message.",
+  await getProducts(),
+);
+const shelves = [
+  { id: "iphone", subtitle: "The latest lineup" },
+  { id: "mac", subtitle: "MacBook Air & Pro" },
+  { id: "ipad", subtitle: "Every size" },
+  { id: "accessories", subtitle: "Cases, Chargers, & Bands" },
+] as const;
+---
+<BaseLayout {...page.layout}>
+  <section class="page-intro">
+    <div class="page-intro__inner">
+      <Breadcrumbs items={page.crumbs} />
+      <h1 class="page-intro__title" data-reveal-text>All Products</h1>
+    </div>
+  </section>
+
+  <div class="catalogue">
+    <div class="catalogue__inner">
+      <IntroPassage>MobileCart PH sells brand-new, sealed iPhone, Mac, iPad, AirPods and Apple Watch models with a 1-year Apple warranty.</IntroPassage>
+      {shelves.map(({ id, subtitle }) => {
+        const { label, path } = config.categories[id];
+        const titleId = `shelf-${id}-name`;
+        return (
+          <section class="shelf" id={id} aria-labelledby={titleId}>
+            <div class="shelf__head">
+              <h2 class="shelf__title" id={`shelf-${id}`} aria-labelledby={titleId}>
+                <span id={titleId} data-reveal-text>{label}</span> <small data-reveal="fade" data-reveal-delay="250">{subtitle}</small>
+              </h2>
+              <a class="explore" href={"/" + path} data-reveal="fade">Explore <img src="/assets/images/icons/arrow-explore.svg" alt="" /></a>
+            </div>
+            <div class="shelf__rail" data-rail>
+              {page.listings[`products-${id}`].map(tile => <ProductTile tile={tile} layout="shelf" />)}
+            </div>
+            <div class="shelf__nav">
+              <button class="round-btn" type="button" data-rail-prev aria-label={`Previous ${label}`}><img src="/assets/images/icons/arrow-left.svg" alt="" /></button>
+              <button class="round-btn" type="button" data-rail-next aria-label={`Next ${label}`}><img src="/assets/images/icons/arrow-right.svg" alt="" /></button>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+
+  <Prefooter dark />
+</BaseLayout>

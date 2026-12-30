@@ -9,12 +9,14 @@ export const MAX_PHOTO = 15 * 1024 * 1024;
 const MAX_PIXELS = 60_000_000; // a small file can still unpack into a huge picture
 const KEEP_DAYS = 7;
 
-/** Sizes and names from tools/site-build/README.md, "Image names". */
+/** Folders in the repository, sizes and names from tools/site-build/README.md, "Image names". The site serves public/ as its root. */
 export const KINDS = {
-  product: { folder: "assets/images/products", large: [1360, 1360], small: [680, 680] },
-  box: { folder: "assets/images/pdp/box", large: [1120, 1352], small: [560, 676] },
+  product: { folder: "public/assets/images/products", large: [1360, 1360], small: [680, 680] },
+  box: { folder: "public/assets/images/pdp/box", large: [1120, 1352], small: [560, 676] },
+  // The cover of a post. The site has one file of it; the small one is only for the admin.
+  blog: { folder: "public/assets/images/blog", large: [1600, 900], small: [800, 450], single: true },
 };
-const UPLOAD = /^(product|box)-[0-9a-f]{32}$/;
+const UPLOAD = /^(product|box|blog)-[0-9a-f]{32}$/;
 
 /** { width, height } read from the file's own bytes, or null when it is not a JPEG, PNG or WebP. */
 export function pictureSize(bytes) {
@@ -107,19 +109,25 @@ export function createPhotos({ dir, encode = cwebp, now = Date.now }) {
       const [large, small] = photoFiles(kind, base).map((name) => path.join(repoDir, name));
       mkdirSync(path.dirname(large), { recursive: true });
       copyFileSync(file(id, "large"), large);
-      copyFileSync(file(id, "small"), small);
+      if (small) copyFileSync(file(id, "small"), small);
     },
   };
 }
 
-/** The two files of a photo, relative to the repo root. */
+/** The files of a photo, relative to the repo root: the large one and, unless there is only one, the small one. */
 export function photoFiles(kind, base) {
-  const { folder, small } = KINDS[kind];
-  return [`${folder}/${base}.webp`, `${folder}/${base}-${small[0]}.webp`];
+  const { folder, small, single } = KINDS[kind];
+  return [`${folder}/${base}.webp`, ...(single ? [] : [`${folder}/${base}-${small[0]}.webp`])];
 }
 
 /** The small file of a photo already on the site, for previews in the admin. */
 export function sitePhoto(repoDir, kind, base) {
-  if (!Object.hasOwn(KINDS, kind) || !SLUG.test(base)) return null;
+  if (!["product", "box"].includes(kind) || !SLUG.test(base)) return null;
   try { return readFileSync(path.join(repoDir, photoFiles(kind, base)[1])); } catch { return null; }
+}
+
+/** A picture of a post that is already in the site's files. */
+export function postPhoto(repoDir, slug, name) {
+  if (!SLUG.test(slug) || !/^[\w-]+$/.test(name)) return null;
+  try { return readFileSync(path.join(repoDir, KINDS.blog.folder, slug, `${name}.webp`)); } catch { return null; }
 }

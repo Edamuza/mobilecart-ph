@@ -1,0 +1,36 @@
+---
+import ReviewCard from "./ReviewCard.astro";
+import { getProducts, getReviews, reviewsFor } from "../lib/site.mjs";
+import { monthLabel, platformOf, stars } from "../lib/reviews.mjs";
+
+const { page } = Astro.props;
+const about = page === "about";
+const { show, limit } = Astro.props.settings ?? (await getProducts()).defaults.reviews;
+const { summary, reviews } = await getReviews();
+const shown = reviewsFor(page, reviews, limit);
+const label = shown.every((r) => platformOf(r) === "google") ? "Google reviews of MobileCart PH" : "Reviews of MobileCart PH";
+const { rating, count, as_of, read_url, write_url } = summary;
+---
+{(about || show) && (
+  <section class={about ? "reviews" : "pdp-reviews"} id={about ? undefined : "reviews"} aria-labelledby={about ? undefined : "reviews-title"}>
+    {about ? (
+      <div class="reviews__head">
+        <h2 class="reviews__title" data-reveal-text>Don&rsquo;t Take Our Word For It</h2>
+        <p class="reviews__sub" data-reveal="fade" data-reveal-delay="200">Rated {rating.toFixed(1)} on Google from {count} reviews, as of {monthLabel(as_of)}. <a href={read_url} target="_blank" rel="noopener">Read them all on Google</a></p>
+      </div>
+    ) : (
+      <div class="pdp-reviews__summary">
+        <h2 id="reviews-title" data-reveal-text>Customer reviews</h2>
+        <span class="stars" role="img" aria-label={`Rated ${rating} out of 5`}>{stars(Math.round(rating))}</span>
+        <p>Rated {rating.toFixed(1)} on Google · {count} reviews<br /><small>as of {monthLabel(as_of)}</small></p>
+        <a class="link-arrow" href={read_url} target="_blank" rel="noopener">Read all reviews on Google</a>
+        <a class="btn" href={write_url} target="_blank" rel="noopener">Write a review</a>
+      </div>
+    )}
+    {shown.length > 0 && (
+      <div class="reviews__track" role="group" aria-label={label} tabindex="0">
+        {shown.map((review, index) => <ReviewCard review={review} index={about ? index : undefined} />)}
+      </div>
+    )}
+  </section>
+)}

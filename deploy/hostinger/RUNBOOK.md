@@ -1,12 +1,16 @@
 # Moving mobilecart.ph from Contabo to Hostinger
 
+**Is this server already running, and are you switching it from the static site to the built (Astro) site?** Then you need `../ASTRO-CUTOVER.md`, not this guide.
+
+This guide is for a new server after Astro is on `main`. The site is built by CI and put on the branch `site-dist`; the server only downloads and serves it. Switch Contabo first with `../ASTRO-CUTOVER.md`, so that both servers show the same pages.
+
 Contabo keeps serving the site until step 9, and you can go back to it in a minute (step 11). Nothing before step 9 is visible to visitors, except a temporary test address in step 8.
 
 Each command says where to run it: **[Mac]** is your own computer, **[new]** is the Hostinger server, **[old]** is the Contabo server. Replace `NEW_IP` and `OLD_IP` with the servers' addresses.
 
 ## Checklist before you start
 
-- [ ] `main` contains `deploy/hostinger/` and `admin/`, and the last CI run on GitHub is green
+- [ ] `main` contains `deploy/hostinger/` and `admin/`, the last CI run on GitHub is green, and the branch `site-dist` exists
 - [ ] You can log in to Hostinger, Cloudflare, GitHub (as an admin of `Edamuza/mobilecart-ph`) and Google Cloud
 - [ ] You can still log in to Contabo over SSH
 - [ ] **You know what else runs on Contabo.** Run `ls /etc/nginx/sites-enabled` **[old]**. This guide moves only mobilecart.ph.
@@ -88,7 +92,7 @@ Leave Contabo's key in place if there is one.
    - `https://mobilecart.ph/admin/auth/callback`
    - `https://mobilecart.ph/admin/connect/google/callback`
 3. While the app's status is "Testing", add every admin's Google address as a test user.
-4. Run the script again **[new]**. It checks out the code and creates the settings file: `./provision.sh --auto-reboot 20:00`
+4. Run the script again **[new]**. It downloads the site and the admin's code, and creates the settings file: `./provision.sh --auto-reboot 20:00`
 5. Fill in three lines **[new]**: `nano /etc/mobilecart-admin.env`
    - `ADMIN_EMAILS`: the Google accounts allowed in, separated by commas
    - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from the client you just made
@@ -165,7 +169,7 @@ Because the records stay proxied, visitors usually move over within a few minute
 
 1. **[new]** `sudo tail -f /var/log/nginx/mobilecart.access.log`, then open https://mobilecart.ph on your phone. Your visit must appear. This is the proof that visitors reach the new server. Ctrl+C stops it.
 2. Open https://mobilecart.ph/admin/ and sign in with Google.
-3. Make a small change in the admin and save. It should show as live within a few minutes, and the CI run on GitHub should turn green.
+3. Make a small change in the admin and save. The first save is the slowest, because it downloads the packages that build the site. It should show as live within a few minutes, and the CI run on GitHub should turn green.
 4. Tap a "Message to Order" button on your phone and check that it shows up in the admin's report.
 5. Look again the next day: `sudo /opt/mobilecart-kit/deploy/hostinger/verify.sh`
 
@@ -173,7 +177,7 @@ Because the records stay proxied, visitors usually move over within a few minute
 
 In Cloudflare > DNS, put the old addresses from your screenshot back, still **Proxied**.
 
-This is safe at any time while Contabo is running. It keeps deploying every change by itself, so it has the same pages, including those published from the admin. Only the admin and click counting stop until you switch forward again. The counts already collected stay on Hostinger.
+This is safe at any time while Contabo is running and was switched to the built site too (`../ASTRO-CUTOVER.md`, step 3A). It then keeps deploying every change by itself, so it has the same pages, including those published from the admin. A Contabo that was not switched shows the last pages from before Astro. Only the admin and click counting stop until you switch forward again. The counts already collected stay on Hostinger.
 
 ## 12. Closing Contabo
 
@@ -221,9 +225,11 @@ Pages and admin code update themselves after a push to `main`. Files in `deploy/
 | 502 on `/admin/`, the shop is fine | The admin app is not running | `sudo journalctl -u mobilecart-admin -n 50` names the missing setting |
 | Google says `redirect_uri_mismatch` | A redirect address is not exact | Step 5: https, no `www`, no slash at the end |
 | Google says access is blocked | You are not a test user | Step 5, item 3 |
+| Saving in the admin fails while installing or building | The server cannot reach registry.npmjs.org, or it ran out of memory | `sudo journalctl -u mobilecart-admin -n 50`. Nothing was published; save again |
 | Saving in the admin fails while sending | `main` got a branch protection rule, or the key was removed | Let the admin's deploy key bypass the rule |
 | Saved, but never live | CI failed, or the deploy was refused | The Actions tab on GitHub, then `sudo mobilecart-deploy status` |
-| Deploys stop with `dirty-tree` | Someone edited files in `/var/www/mobilecart-preview` | `sudo -u www-data git -C /var/www/mobilecart-preview status` shows them. Move the change into the repo. |
+| Deploys stop with `dirty-tree` | Someone edited files in `/var/www/mobilecart-site` | `sudo -u www-data git -C /var/www/mobilecart-site status` shows them. Move the change into the repo. |
+| The script waits for `site-dist` | CI has not finished a green run on `main` yet | The Actions tab on GitHub, then run the script again |
 | CI stays red after the switch, the site is fine | The new server is not deploying | `sudo journalctl -u mobilecart-deploy -e` |
 | The script warns that a Cloudflare range is missing | Cloudflare added addresses | Add the range to `nginx-mobilecart.ph.conf` in the repo, then apply it |
 | Email stops | An `MX` or `TXT` record was changed | Restore it from your screenshot |

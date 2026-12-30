@@ -1,0 +1,25 @@
+---
+import Breadcrumbs from "../Breadcrumbs.astro";
+import { blogCrumbs, dateLabel, postPath } from "../../lib/blog.mjs";
+const { published } = Astro.props;
+---
+<section class="page-intro">
+  <div class="page-intro__inner">
+    <Breadcrumbs items={blogCrumbs} fade={false} />
+    <h1 class="page-intro__title">Blog</h1>
+  </div>
+</section>
+<div class="blog-list wrap">
+  {published.map(({ id, data: { title, published, summary, cover } }, i) => (
+    <article class="blog-card">
+      {cover && <img class="blog-card__photo" src={cover.image} width={cover.width} height={cover.height}
+        alt={cover.alt} loading={i === 0 ? "eager" : "lazy"} />}
+      <div>
+        <time class="blog-meta" datetime={published}>{dateLabel(published)}</time>
+        <h2><a href={postPath(id)}>{title}</a></h2>
+        <p>{summary}</p>
+      </div>
+    </article>
+  ))}
+  <a class="link-arrow" href="/blog/rss.xml">RSS feed</a>
+</div>

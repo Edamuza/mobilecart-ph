@@ -1,0 +1,23 @@
+---
+// Every listing and product of the test site, on the real layout, data collections and helpers.
+import ProductTile from "../../components/ProductTile.astro";
+import Reviews from "../../components/Reviews.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { config, getProducts, listingTiles, productPage } from "../../lib/site.mjs";
+
+export async function getStaticPaths() {
+  const data = await getProducts();
+  const at = (path, props) => ({ params: { path: path.replace(/^products\//, "").replace(/\/$/, "") || undefined }, props });
+  return [
+    ...config.listing_pages.map((page) => at(page.path, { listing: page, tiles: page.listings.flatMap((name) => listingTiles(name, data)) })),
+    ...data.products.map((product) => at(`products/${product.slug}/`, { product, page: productPage(product, data.defaults) })),
+  ];
+}
+const { listing, tiles, product, page } = Astro.props;
+const layout = page?.layout ?? { path: `/${listing.path}`, title: `Page /${listing.path}`, description: "A listing", bodyClass: "", graph: [] };
+---
+<BaseLayout {...layout}>
+  {product
+    ? <><h1>{product.name}</h1><p set:html={product.description} />{page.pictures.map(({ image, alt }) => <img src={`/${image.path}`} alt={alt} />)}<Reviews page={product.slug} settings={page.reviewSettings} /></>
+    : <ul>{tiles.map((tile) => <ProductTile tile={{ ...tile, eager: false }} layout="grid" />)}</ul>}
+</BaseLayout>

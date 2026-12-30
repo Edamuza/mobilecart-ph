@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mobilecart.ph/data/schema/product.schema.json",
   "title": "data/products.json",
-  "description": "Everything the site generator needs to write the product pages, the tiles on the listing pages and the products in sitemap.xml. To check a single product, use #/$defs/product. Strings are plain text unless their format is inline-html: plain text is escaped by the generator, inline HTML goes into the page as written.",
+  "description": "Everything the site needs for the product pages, the tiles on the listing pages and the products in sitemap.xml. To check a single product, use #/$defs/product. Strings are plain text unless their format is inline-html: plain text is escaped by the page, inline HTML goes into the page as written.",
   "type": "object",
   "required": ["version", "defaults", "products", "extra_tiles", "reviews"],
   "additionalProperties": false,
@@ -107,7 +107,7 @@
             "required": ["icon", "title", "text"],
             "additionalProperties": false,
             "properties": {
-              "icon": { "description": "An SVG in assets/images/icons, without .svg.", "$ref": "#/$defs/slug", "examples": ["microchip", "mobile", "battery-charging", "shield-check", "ruler", "delivery", "clock"] },
+              "icon": { "description": "An SVG in public/assets/images/icons, without .svg.", "$ref": "#/$defs/slug", "examples": ["microchip", "mobile", "battery-charging", "shield-check", "ruler", "delivery", "clock"] },
               "title": { "$ref": "#/$defs/html" },
               "text": { "$ref": "#/$defs/html" }
             }
@@ -120,7 +120,7 @@
           "required": ["image", "items", "note"],
           "additionalProperties": false,
           "properties": {
-            "image": { "description": "Box photo in assets/images/pdp/box, or null for the placeholder.", "anyOf": [{ "$ref": "#/$defs/imageBase" }, { "type": "null" }] },
+            "image": { "description": "Box photo in public/assets/images/pdp/box, or null for the placeholder.", "anyOf": [{ "$ref": "#/$defs/imageBase" }, { "type": "null" }] },
             "items": { "description": "What is in the box.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/html" } },
             "note": { "description": "Line under the list, or null.", "anyOf": [{ "$ref": "#/$defs/html" }, { "type": "null" }] }
           }

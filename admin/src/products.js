@@ -1,4 +1,4 @@
-/* Reads and changes data/products.json. The pages are the generator's job; see
+/* Reads and changes data/products.json. The pages are Astro's job; see
    tools/site-build/README.md for the format. */
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -28,7 +28,7 @@ export const STATUSES = { in_stock: "In stock", pre_order: "Pre-order", coming_s
 
 export const readCatalogue = (repoDir) => JSON.parse(readFileSync(path.join(repoDir, FILE), "utf8"));
 export const readSchema = (repoDir) => JSON.parse(readFileSync(path.join(repoDir, "data/schema/product.schema.json"), "utf8"));
-export const readIcons = (repoDir) => readdirSync(path.join(repoDir, "assets/images/icons")).filter((name) => name.endsWith(".svg")).map((name) => name.slice(0, -4));
+export const readIcons = (repoDir) => readdirSync(path.join(repoDir, "public/assets/images/icons")).filter((name) => name.endsWith(".svg")).map((name) => name.slice(0, -4));
 const write = (repoDir, data) => writeFileSync(path.join(repoDir, FILE), `${JSON.stringify(data, null, 2)}\n`);
 
 /** Changes whenever the thing does, to notice that someone else edited it meanwhile. */
@@ -76,26 +76,23 @@ function placePhotos(repoDir, data, product, uploads, photos) {
   }
 }
 
-function siteFiles(repoDir) {
-  const skip = new Set([".git", "node_modules", "admin", "tools", "deploy", "images", "videos"]);
-  return readdirSync(repoDir, { withFileTypes: true }).flatMap((entry) => {
-    const file = path.join(repoDir, entry.name);
-    if (entry.isDirectory()) return skip.has(entry.name) ? [] : siteFiles(file);
-    return /\.(html|css|js)$/.test(entry.name) ? [file] : [];
-  });
-}
-
-/** Deletes the photos `before` used that no page shows any more. Runs after the pages were rebuilt. */
+/** Deletes the photos `before` used that no page shows any more. Runs once the site is built in dist/. */
 function tidyPhotos(repoDir, before) {
   const used = productBases(before).map((base) => photoFiles("product", base));
   if (before.box.image) used.push(photoFiles("box", before.box.image));
-  const site = siteFiles(repoDir).map((file) => readFileSync(file, "utf8")).join("\n");
+  const dist = path.join(repoDir, "dist");
+  const site = readdirSync(dist, { recursive: true }).filter((file) => /\.(html|css|js)$/.test(file)).map((file) => readFileSync(path.join(dist, file), "utf8")).join("\n");
   for (const files of used) {
-    if (!files.some((file) => site.includes(file))) for (const file of files) rmSync(path.join(repoDir, file), { force: true });
+    if (files.some((file) => site.includes(path.relative("public", file)))) continue;
+    // Also from dist/, so that the site check looks at the site as it will be.
+    for (const file of files) for (const copy of [file, path.join("dist", path.relative("public", file))]) rmSync(path.join(repoDir, copy), { force: true });
   }
 }
 
-/* ---------- Changes; each returns what to do once the pages are rebuilt ---------- */
+/* ---------- Changes; each returns what to do once the site is built ---------- */
+
+/** True when src/pages has a page of its own at this address, which would hide a product's. */
+const hasOwnPage = (repoDir, slug) => ["", ".astro", ".html", ".md"].some((ending) => existsSync(path.join(repoDir, "src/pages/products", slug + ending)));
 
 const firstOrder = (data, listing) => Math.min(20, ...listingTiles(listing, data).map((tile) => tile.order)) - 10;
 
@@ -107,7 +104,7 @@ function setListings(data, product, wanted) {
 
 export function createProduct(repoDir, { product, uploads, listings }, { photos, today }) {
   const data = readCatalogue(repoDir);
-  if (data.products.some((p) => p.slug === product.slug) || existsSync(path.join(repoDir, "products", product.slug))) {
+  if (data.products.some((p) => p.slug === product.slug) || hasOwnPage(repoDir, product.slug)) {
     throw new HttpError(409, "Another page already uses that address. Choose a different one.");
   }
   const created = { ...structuredClone(product), lastmod: today };

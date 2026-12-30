@@ -53,7 +53,7 @@ export function openDb(file) {
       step TEXT,
       error TEXT,
       sha TEXT,
-      draft TEXT,                   -- JSON of a submitted product, so a failed save can be reopened
+      draft TEXT,                   -- JSON of a submitted product or post, so a failed save can be reopened
       created_at INTEGER NOT NULL
     );
   `);

@@ -4,3 +4,7 @@ __pycache__/
 # never commit TLS keys
 *.pem
 *.key
+
+node_modules/
+dist/
+.astro/

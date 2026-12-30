@@ -1,5 +1,5 @@
-// What a product entry implies but does not spell out. The renderer uses these
-// to fill in the page; extract.mjs uses them to leave defaults out of the data.
+// What a product entry implies but does not spell out. The pages and the admin
+// both ask here, so they always agree.
 
 const colourImage = (product, name) => product.colours.find((colour) => colour.name === name)?.image ?? null;
 

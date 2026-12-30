@@ -1,0 +1,79 @@
+---
+import { render } from "astro:content";
+import Breadcrumbs from "../Breadcrumbs.astro";
+import ProductTile from "../ProductTile.astro";
+import { dateLabel, postPath, relatedTiles } from "../../lib/blog.mjs";
+import { config, getProducts } from "../../lib/site.mjs";
+
+const { entry, crumbs, published } = Astro.props;
+const { Content } = await render(entry);
+const { title, author, published: date, updated, summary, cover, faq, related_posts, related_products } = entry.data;
+const related = related_posts.map(id => published.find(post => post.id === id)).filter(Boolean);
+const tiles = related_products.length ? relatedTiles(related_products, (await getProducts()).products) : [];
+const placeholder = config.placeholder_image;
+---
+<div class="breadcrumbs-bar">
+  {published.length
+    ? <Breadcrumbs items={crumbs} fade={false} />
+    : <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <span>Blog</span><span aria-hidden="true">/</span>
+        <span aria-current="page">{title}</span>
+      </nav>}
+</div>
+<article class="blog-post wrap">
+  <div class="blog-copy">
+    {entry.data.status === "draft" && <p class="blog-draft" role="status">Draft preview — not published on the live site</p>}
+    <h1>{title}</h1>
+    <div class="blog-meta">
+      <span>By {author?.url ? <a rel="noopener" href={author.url}>{author.name}</a> : author?.name ?? "MobileCart PH"}{author?.role && `, ${author.role}`}</span>
+      {date && <span>Published <time datetime={date}>{dateLabel(date)}</time></span>}
+      {updated && <span>Updated <time datetime={updated}>{dateLabel(updated)}</time></span>}
+      {faq.length > 0 && <a href="#faq">Jump to FAQ</a>}
+    </div>
+    <p class="blog-summary">{summary}</p>
+    {cover && <img class="blog-cover" src={cover.image} width={cover.width} height={cover.height} alt={cover.alt} fetchpriority="high" />}
+    <div class="blog-body"><Content /></div>
+    {faq.length > 0 && (
+      <section class="blog-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq-list">
+          {faq.map(({ q, a }) => (
+            <details class="faq-item">
+              <summary>
+                <h3>{q}</h3>
+                <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 6v12M6 12h12" />
+                </svg>
+              </summary>
+              <div class="faq-answer" set:html={a} />
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+  {tiles.length > 0 && (
+    <section class="blog-products">
+      <h2>Related products</h2>
+      <ul class="product-grid__list">
+        {tiles.map(tile => tile.image ? <ProductTile tile={tile} layout="grid" /> : (
+          <li><a class="tile" href={"/" + tile.href}>
+            <div class="tile__media"><img src={"/" + placeholder.path} alt={placeholder.alt}
+              width={placeholder.width} height={placeholder.height} loading="lazy" /></div>
+            <p class="tile__name">{tile.name}</p>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <div class="blog-copy">
+    {related.length > 0 && (
+      <section class="blog-related">
+        <h2>Related posts</h2>
+        {related.map(post => <a class="link-arrow" href={postPath(post.id)}>{post.data.title}</a>)}
+      </section>
+    )}
+    <a class="btn btn--bold" href="https://ig.me/m/mobilecart.ph" rel="noopener">Message to order</a>
+  </div>
+</article>

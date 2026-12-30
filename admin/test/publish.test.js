@@ -1,21 +1,24 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { createPublisher } from "../src/publish.js";
 import { addReviews } from "../src/reviews.js";
-import { git, pageHtml, startApp } from "./helpers.js";
+import { git, HAS_ASTRO, linkModules, pageHtml, startApp, STUB_COMMANDS } from "./helpers.js";
 
 const review = (n) => ({ id: `link-${n}${n}${n}`, source: "link", author: `Ana ${n}`, rating: 5, recommends: null, date: "2026-01-01", text: `Text ${n}`, source_url: "https://g.co/x", hidden: false, order: 0, pages: ["*"] });
 const job = (n, extra = {}) => ({ what: `Add ${n}`, email: "owner@example.com", change: (repo) => { addReviews(repo, [review(n)]); }, ...extra });
 const finish = async (app, id) => { await app.publisher.idle(); return app.publisher.get(id); };
 const clean = (repo) => git(repo, "status", "--porcelain") === "" && git(repo, "rev-parse", "HEAD") === git(repo, "rev-parse", "origin/main");
 
+const CONTACT = "src/pages/contact/index.html";
+const contact = (words) => pageHtml("contact/", words);
+
 test("a save pulls first, makes one commit on main, and leaves the clone clean", async (t) => {
   const { app, repos } = await startApp(t);
-  repos.pushFromElsewhere("about/index.html", pageHtml("new"));
+  repos.pushFromElsewhere(CONTACT, contact("new"));
   let done = 0;
   const result = await finish(app, app.publisher.start(job(1, { done: () => { done += 1; } })));
   assert.equal(result.status, "deploying", result.error);
@@ -24,9 +27,9 @@ test("a save pulls first, makes one commit on main, and leaves the clone clean",
   assert.equal(git(repos.origin, "log", "-1", "--format=%an %ae %cn %ce", "main"), "MobileCart Admin admin@mobilecart.ph MobileCart Admin admin@mobilecart.ph");
   assert.doesNotMatch(git(repos.origin, "log", "--format=%B%an%ae%cn%ce", "main"), /owner@example/, "the repository is public");
   assert.equal(result.email, "owner@example.com");
-  assert.equal(repos.page("about/index.html"), pageHtml("new").trim());
-  assert.equal(git(repos.origin, "show", "--name-only", "--format=", "main"),
-    ["data/reviews.json", ...["ipad-mini-7", "iphone-17-pro", "iphone-18-pro"].map((slug) => `products/${slug}/index.html`)].join("\n"));
+  assert.equal(repos.file(CONTACT), contact("new").trim());
+  assert.equal(git(repos.origin, "show", "--name-only", "--format=", "main"), "data/reviews.json", "the built pages are not committed");
+  assert.match(repos.page("contact/index.html"), /new/);
   assert.match(repos.page("products/ipad-mini-7/index.html"), /Text 1/);
   assert.equal(done, 1);
   assert.ok(clean(repos.repo));
@@ -46,20 +49,20 @@ test("a failed site check publishes nothing and is explained", async (t) => {
   const head = repos.head();
   let done = 0;
   const result = await finish(app, app.publisher.start(job(1, {
-    change: (repo) => writeFileSync(path.join(repo, "new.html"), pageHtml("New", '<a href="/gone/">x</a>')), done: () => { done += 1; },
+    change: (repo) => writeFileSync(path.join(repo, "src/pages/new.html"), pageHtml("new.html", '<a href="/gone/">x</a>')), done: () => { done += 1; },
   })));
   assert.equal(result.status, "failed");
   assert.match(result.error, /new\.html: broken link \/gone\//);
   assert.equal(repos.head(), head);
   assert.equal(done, 0);
   assert.ok(clean(repos.repo));
-  assert.ok(!existsSync(path.join(repos.repo, "new.html")));
+  assert.ok(!existsSync(path.join(repos.repo, "src/pages/new.html")));
 });
 
 test("a rejected push resets to origin/main and the next save works", async (t) => {
   const { app, repos } = await startApp(t);
   const lost = await finish(app, app.publisher.start(job(1, {
-    change: (repo) => { addReviews(repo, [review(1)]); repos.pushFromElsewhere("about/index.html", pageHtml("race")); },
+    change: (repo) => { addReviews(repo, [review(1)]); repos.pushFromElsewhere(CONTACT, contact("race")); },
   })));
   assert.equal(lost.status, "failed");
   assert.match(lost.error, /someone else/);
@@ -71,7 +74,7 @@ test("a rejected push resets to origin/main and the next save works", async (t) 
 
 test("leftovers of a save that was cut off are cleared, not published", async (t) => {
   const { app, repos } = await startApp(t);
-  writeFileSync(path.join(repos.repo, "about/index.html"), "<html>half written</html>");
+  writeFileSync(path.join(repos.repo, CONTACT), "<html>half written</html>");
   git(repos.repo, "commit", "--quiet", "-am", "never pushed");
   writeFileSync(path.join(repos.repo, "junk.txt"), "x");
   assert.equal((await finish(app, app.publisher.start(job(1)))).status, "deploying");
@@ -81,10 +84,10 @@ test("leftovers of a save that was cut off are cleared, not published", async (t
 
 test("in development, local changes are never discarded", async (t) => {
   const { app, repos } = await startApp(t, { env: { NODE_ENV: "development" } });
-  writeFileSync(path.join(repos.repo, "about/index.html"), "<html>my work</html>");
+  writeFileSync(path.join(repos.repo, CONTACT), "<html>my work</html>");
   const result = await finish(app, app.publisher.start(job(1)));
   assert.equal(result.status, "failed");
-  assert.match(git(repos.repo, "status", "--porcelain"), /about\/index\.html/);
+  assert.match(git(repos.repo, "status", "--porcelain"), /contact\/index\.html/);
 });
 
 test("a page opened before someone else's change cannot overwrite it", async (t) => {
@@ -106,34 +109,115 @@ test("saving without a change makes no commit", async (t) => {
   assert.equal(repos.head(), head);
 });
 
-test("the generator runs without our secrets, and a save cannot touch code folders", async (t) => {
+/** Shell commands to run after the stub build, in the clone. */
+const buildAnd = (script) => ({ ...STUB_COMMANDS, build: ["sh", "-c", `"$0" "$1" && ${script}`, ...STUB_COMMANDS.build] });
+
+test("installing and building run without our secrets", async (t) => {
   process.env.SESSION_SECRET_PROBE = "leak";
   t.after(() => delete process.env.SESSION_SECRET_PROBE);
-  const { app, repos } = await startApp(t);
-  repos.pushFromElsewhere("tools/site-build/build.mjs", `
-    import { readFileSync, writeFileSync } from "node:fs";
-    const n = JSON.parse(readFileSync("data/reviews.json")).reviews.length;
-    writeFileSync("robots.txt", [n, process.env.SESSION_SECRET_PROBE, ...process.argv.slice(2)].join(" "));
-    if (n === 5) writeFileSync("tools/evil.mjs", "");`);
+  const { app, repos } = await startApp(t, { commands: { ...buildAnd("env > dist/env"), install: ["sh", "-c", "mkdir -p node_modules && env > node_modules/env"] } });
   assert.equal((await finish(app, app.publisher.start(job(1)))).status, "deploying");
-  assert.equal(repos.page("robots.txt"), "4  --prune");
-  const blocked = await finish(app, app.publisher.start(job(2)));
-  assert.match(blocked.error, /outside the site's content/);
+  for (const file of ["dist/env", "node_modules/env"]) {
+    const env = readFileSync(path.join(repos.repo, file), "utf8");
+    assert.match(env, /^PATH=/m);
+    assert.doesNotMatch(env, /leak|SESSION|SECRET|DB_PATH/);
+  }
+});
+
+test("a save can only change the data and product photos", async (t) => {
+  const { app, repos } = await startApp(t, { commands: buildAnd('file=$(cat ../extra-file) && mkdir -p "$(dirname "$file")" && echo >> "$file"') });
+  const head = repos.head();
+  for (const file of ["tools/evil.mjs", "admin/src/evil.js", "package.json", "src/pages/evil.astro", "data/schema/product.schema.json", "public/assets/js/main.js", "public/assets/images/products/evil.svg", "evil"]) {
+    writeFileSync(path.join(repos.dir, "extra-file"), file);
+    assert.match((await finish(app, app.publisher.start(job(1)))).error, /outside the site's content/, file);
+    assert.equal(repos.head(), head);
+    assert.ok(clean(repos.repo));
+  }
+});
+
+test("the build's tools are installed once, and again when package-lock.json changes", async (t) => {
+  const log = path.join(mkdtempSync(path.join(os.tmpdir(), "mc-install-")), "log");
+  t.after(() => rmSync(path.dirname(log), { recursive: true }));
+  const installs = () => readFileSync(log, "utf8").trim().split("\n");
+  writeFileSync(`${log}.exit`, "0");
+  const { app, repos } = await startApp(t, { commands: { ...STUB_COMMANDS, install: ["sh", "-c", `rm -rf node_modules; mkdir node_modules; cksum < package-lock.json >> "${log}"; echo no network >&2; exit $(cat "${log}.exit")`] } });
+  const save = async (n) => finish(app, app.publisher.start(job(n)));
+  assert.equal((await finish(app, app.publisher.start(job(9, { change: () => {} })))).status, "unchanged");
+  assert.ok(!existsSync(log), "not for a save without a change");
+  for (const n of [1, 2]) assert.equal((await save(n)).status, "deploying");
+  assert.equal(installs().length, 1);
+
+  writeFileSync(`${log}.exit`, "1");
+  repos.pushFromElsewhere("package-lock.json", "{}");
+  const head = repos.head();
+  const failed = await save(3);
+  assert.equal(failed.status, "failed");
+  assert.match(failed.error, /could not be installed[\s\S]*no network/);
+  assert.equal(repos.head(), head);
+  assert.ok(clean(repos.repo));
+
+  writeFileSync(`${log}.exit`, "0");
+  for (const n of [4, 5]) assert.equal((await save(n)).status, "deploying");
+  assert.equal(installs().length, 3, "tried again after the failure, then left alone");
+  assert.notEqual(installs()[2], installs()[0]);
+
+  rmSync(path.join(repos.repo, "node_modules"), { recursive: true });
+  assert.equal((await save(6)).status, "deploying");
+  assert.equal(installs().length, 4, "and when node_modules is gone");
+});
+
+const badIcon = (repo) => {
+  const file = path.join(repo, "data/products.json");
+  const data = JSON.parse(readFileSync(file, "utf8"));
+  data.products[0].features[0].icon = "rocket";
+  writeFileSync(file, JSON.stringify(data));
+};
+
+test("what the build refuses is shown in its own words", async (t) => {
+  const { app, repos } = await startApp(t);
+  const head = repos.head();
+  const result = await finish(app, app.publisher.start(job(1, { change: badIcon })));
+  assert.deepEqual([result.status, /^products\/[a-z0-9-]+\/: missing icon rocket$/.test(result.error)], ["failed", true], result.error);
+  assert.equal(repos.head(), head);
   assert.ok(clean(repos.repo));
 });
 
-test("what the generator refuses is shown in its own words", async (t) => {
-  const { app, repos } = await startApp(t);
+test("a build that breaks shows the error without its stack trace", async (t) => {
+  const { app, repos } = await startApp(t, { commands: buildAnd('printf "TypeError: no\\n  Stack trace:\\n    at x" >&2; exit 1') });
   const head = repos.head();
-  const result = await finish(app, app.publisher.start(job(1, {
-    change: (repo) => {
-      const file = path.join(repo, "data/products.json");
-      const data = JSON.parse(readFileSync(file, "utf8"));
-      data.products[0].features[0].icon = "rocket";
-      writeFileSync(file, JSON.stringify(data));
-    },
-  })));
-  assert.deepEqual([result.status, /^products\/[a-z0-9-]+: there is no icon assets\/images\/icons\/rocket\.svg$/.test(result.error)], ["failed", true], result.error);
+  const result = await finish(app, app.publisher.start(job(1)));
+  assert.deepEqual([result.status, result.error], ["failed", "TypeError: no"]);
+  assert.equal(repos.head(), head);
+});
+
+test("a build error leaves out npm's lines, times and the server's folders, and names the post", async (t) => {
+  const fail = (lines) => buildAnd(`printf '%s\\n' "npm notice run build" "13:38:25 [content] Syncing content" ${lines.map((line) => `"${line}"`).join(" ")} >&2; exit 1`);
+  for (const [lines, expected] of [
+    [["p-1.md: Invalid URL", "  Location:", "    $PWD/src/content.config.ts:265:13", "  Stack trace:", "    at x"], "The post at blog/p-1/ was refused: Invalid URL"],
+    [["$PWD/content/posts/p-1.md: Raw HTML is not allowed", "  Location:", "    $PWD/x.ts:1:1"], "The post at blog/p-1/ was refused: Raw HTML is not allowed"],
+    [["Cannot read $PWD/src/x.astro", "  Location:", "    $PWD/x.ts:1:1"], "Cannot read src/x.astro"],
+  ]) {
+    const { app } = await startApp(t, { commands: fail(lines) });
+    assert.equal((await finish(app, app.publisher.start(job(1)))).error, expected);
+  }
+});
+
+test("the real npm run build", { skip: !HAS_ASTRO && !process.env.CI && "run npm ci in the main folder first" }, async (t) => {
+  const { app, repos, signedIn } = await startApp(t, { commands: { install: STUB_COMMANDS.install } });
+  linkModules(repos.repo);
+
+  const saved = await finish(app, app.publisher.start(job(1)));
+  assert.equal(saved.status, "deploying", saved.error);
+  assert.equal(git(repos.origin, "show", "--name-only", "--format=", "main"), "data/reviews.json");
+  assert.match(repos.page("products/ipad-mini-7/index.html"), /Text 1/);
+
+  const deleted = await signedIn().save("/admin/products/ipad-mini-7/delete", [["sure", "yes"]]);
+  assert.equal(deleted.status, "deploying", deleted.error);
+  assert.deepEqual(readdirSync(path.join(repos.repo, "dist/products")).sort(), ["accessories", "index.html", "ipad", "iphone", "iphone-17-pro", "iphone-18-pro", "mac"]);
+
+  const head = repos.head();
+  const refused = await finish(app, app.publisher.start(job(2, { change: badIcon })));
+  assert.deepEqual([refused.status, /^products\/[a-z0-9-]+\/: missing icon rocket$/.test(refused.error)], ["failed", true], refused.error);
   assert.equal(repos.head(), head);
 });
 
@@ -146,7 +230,7 @@ test("a save turns live when the site reports its commit, or a later one", async
   const user = signedIn();
   const state = async () => { clock += 5000; return (await user.get(`/admin/saves/${id}.json`)).json(); };
   assert.deepEqual([(await state()).status, (await state()).finished], ["deploying", false]);
-  repos.pushFromElsewhere("about/index.html", pageHtml("later"));
+  repos.pushFromElsewhere(CONTACT, contact("later"));
   live = repos.head();
   assert.deepEqual([(await state()).status, (await state()).finished], ["live", true]);
   assert.match(await (await user.get(`/admin/saves/${id}`)).text(), /On the site/);

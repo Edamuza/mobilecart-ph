@@ -1,0 +1,18 @@
+---
+import { monthLabel, platformOf, publicName, stars } from "../lib/reviews.mjs";
+const { review, index } = Astro.props;
+const platform = platformOf(review);
+const source = platform === "google" ? "" : platform === "facebook" ? " · Facebook" : " · Web";
+const reveal = index === undefined ? {} : {
+  "data-reveal": "rise",
+  "data-reveal-watch": ".reviews",
+  "data-reveal-delay": index * 130,
+};
+---
+<figure class="review" {...reveal}>
+  <figcaption><cite>{publicName(review.author)}</cite> · <time datetime={review.date.slice(0, 7)}>{monthLabel(review.date)}</time>{source}</figcaption>
+  {review.rating
+    ? <span class="stars" role="img" aria-label={`Rated ${review.rating} out of 5`}>{stars(review.rating)}</span>
+    : <small>{review.recommends ? "Recommends MobileCart PH" : "Does not recommend MobileCart PH"}</small>}
+  <blockquote>{review.text}</blockquote>
+</figure>

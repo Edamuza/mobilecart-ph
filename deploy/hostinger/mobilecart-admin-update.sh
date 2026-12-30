@@ -8,13 +8,17 @@
 # /usr/local/sbin/mobilecart-admin-update and, like the deploy script, no deploy changes it.
 set -Eeuo pipefail
 
-readonly WEB_ROOT=/var/www/mobilecart-preview
+readonly SITE_DIR=/var/www/mobilecart-site
+readonly DEPLOYED=/var/lib/mobilecart-deploy/deployed-sha
 readonly DONE=${STATE_DIRECTORY:?run through systemd}/code
 
 systemctl is-enabled --quiet mobilecart-admin || exit 0
-code=$(runuser -u www-data -- env HOME=/nonexistent git -C "$WEB_ROOT" ls-tree HEAD admin tools)
+# The live site is a build without source code, but its clone also holds main, which
+# mobilecart-deploy fetches. If the commit is not there, restart to be safe.
+live=$(cat "$DEPLOYED")
+code=$(runuser -u www-data -- env HOME=/nonexistent git -C "$SITE_DIR" ls-tree "$live" admin tools) || code=$live
 [ "$code" != "$(cat "$DONE" 2>/dev/null)" ] || exit 0
 
-echo "admin/ or tools/ changed in the live site: restarting mobilecart-admin"
+echo "admin/ or tools/ changed in $live: restarting mobilecart-admin"
 systemctl restart mobilecart-admin
 printf '%s\n' "$code" >"$DONE"
