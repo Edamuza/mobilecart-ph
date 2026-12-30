@@ -38,6 +38,10 @@ const share = new URL(image.path, config.origin).href;
   {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
   <link rel="stylesheet" href="/assets/css/motion.css?v=4" />
   <link rel="stylesheet" href="/assets/css/style.css?v=12" />
+  {path.startsWith("/blog/") && <>
+    <link rel="stylesheet" href="/assets/css/blog.css?v=3" />
+    {Astro.props.showBlog && <link rel="alternate" type="application/rss+xml" title="MobileCart PH Blog" href="/blog/rss.xml" />}
+  </>}
   <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
   <script is:inline>document.documentElement.classList.add("js");</script>
   <JsonLd graph={graph} />

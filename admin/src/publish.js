@@ -1,13 +1,13 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { HttpError } from "./http.js";
 
 const BRANCH = "main";
 const REMOTE_REF = `refs/remotes/origin/${BRANCH}`;
 // All that a save may change. The pages are built from it in dist/, which git ignores.
-const CONTENT = /^(data\/(products|reviews)\.json|public\/assets\/images\/(products|pdp\/box)\/[^/]+\.webp)$/;
+const CONTENT = /^(data\/(products|reviews)\.json|content\/posts\/[a-z0-9-]+\.md|public\/assets\/images\/((products|pdp\/box)\/[^/]+|blog\/([^/]+\/)+[^/]+)\.webp)$/;
 // Run in the clone, to see that the site still builds. The public site itself is built elsewhere, from main.
 const COMMANDS = { install: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], build: ["npm", "run", "build"] };
 const AUTHOR = ["-c", "user.name=MobileCart Admin", "-c", "user.email=admin@mobilecart.ph"];
@@ -118,15 +118,24 @@ export function createPublisher({ config, db, site, commands, fetch = globalThis
     writeFileSync(note, lock);
   }
 
+  /** What went wrong in a build, without npm's own lines, times, places in the code and folders of the server. */
+  function buildError(output) {
+    // Astro writes each problem in the data as "**where**: what", with nothing between the stars when it is about the whole file.
+    const problems = [...output.matchAll(/^\s*\*\*(.*?)\*\*: (.+)$/gm)].map(([, where, what]) => (where ? `${where}: ${what}` : what));
+    // Our own loader (src/content.config.ts) names the file of the post.
+    const posts = [...output.matchAll(/^(?:\S*\/)?([a-z0-9-]+)\.md: (.+)$/gm)].map(([, slug, what]) => `The post at blog/${slug}/ was refused: ${what}`);
+    if (problems.length || posts.length) return new HttpError(422, [...posts, ...problems].join("\n"));
+    const text = output.split(/\n\s*(?:Location|Stack trace):/)[0].replaceAll(`${realpathSync(repo)}/`, "").replaceAll(`${repo}/`, "").split("\n").filter((line) => !/^(?:npm |\d\d:\d\d:\d\d )/.test(line)).join("\n");
+    return text.trim() ? new Error(tail(text)) : null;
+  }
+
   /** Builds the site from the data into dist/. When the data is refused, only the list of problems is shown. */
   async function buildSite() {
     rmSync(path.join(repo, "dist"), { recursive: true, force: true });
     const [command, ...args] = build;
     await run(command, args, 300_000).catch((error) => {
       if (error.killed || !error.output) throw error;
-      // Astro writes each one as "**where**: what", with nothing between the stars when it is about the whole file.
-      const problems = [...error.output.matchAll(/^\s*\*\*(.*?)\*\*: (.+)$/gm)].map(([, where, what]) => (where ? `${where}: ${what}` : what));
-      throw problems.length ? new HttpError(422, problems.join("\n")) : new Error(tail(error.output.split(/\n\s*Stack trace:/)[0]) || error.message);
+      throw buildError(error.output) ?? error;
     });
   }
 
@@ -150,7 +159,7 @@ export function createPublisher({ config, db, site, commands, fetch = globalThis
       afterBuild?.();
       step("Checking the site");
       await run("python3", [".github/scripts/check_site.py", "dist"]).catch((error) => {
-        throw explain?.(error.message) ?? error;
+        throw explain?.(error.message) ?? Object.assign(error, { message: error.message.replace(/^::error::/gm, "") });
       });
       await git("add", "--all");
       const files = (await git("diff", "--cached", "--no-renames", "--name-only", "-z")).split("\0").filter(Boolean);

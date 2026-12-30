@@ -1,7 +1,8 @@
 ---
-const { path } = Astro.props;
+const { path, showBlog } = Astro.props;
 const links = [["/", "Home"], ["/about/", "About"], ["/products/", "Shop"], ["/contact/", "Contact"]];
-const current = path.startsWith("/products/") ? "/products/" : path;
+if (showBlog) links.splice(3, 0, ["/blog/", "Blog"]);
+const current = path.startsWith("/products/") ? "/products/" : path.startsWith("/blog/") ? "/blog/" : path;
 ---
 <header class="site-header">
   <div class="site-header__inner">

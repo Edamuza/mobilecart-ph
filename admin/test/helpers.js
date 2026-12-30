@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createSign, generateKeyPairSync } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
@@ -49,6 +49,18 @@ export const STUB_COMMANDS = {
   build: [process.execPath, path.join(import.meta.dirname, "fixtures/stub-build.js")],
 };
 
+/** What the real `npm run build` needs: the packages of this checkout, in a folder of its own because Astro keeps its cache there. */
+export const HAS_ASTRO = existsSync(path.join(CODE_ROOT, "node_modules/astro"));
+export function linkModules(repo) {
+  const modules = path.join(repo, "node_modules");
+  mkdirSync(modules);
+  for (const name of readdirSync(path.join(CODE_ROOT, "node_modules"))) {
+    if (name === ".bin" || !name.startsWith(".")) symlinkSync(path.join(CODE_ROOT, "node_modules", name), path.join(modules, name));
+  }
+}
+/** The pages of the blog are code: what they show comes from content/posts/, of which the test site has none of its own. */
+export const HAS_BLOG = existsSync(path.join(CODE_ROOT, "src/pages/blog"));
+
 /**
  * A small site: the real layout, data rules and site check, with three products of the frozen catalogue
  * and pages of its own. Both the stub and Astro can build it. Made once per test file.
@@ -66,6 +78,11 @@ function makeSeed() {
     cpSync(path.join(CODE_ROOT, part), path.join(seed, part), { recursive: true });
   }
   cpSync(path.join(import.meta.dirname, "fixtures/pages"), path.join(seed, "src/pages"), { recursive: true });
+
+  if (HAS_BLOG) {
+    rmSync(path.join(seed, "src/pages/sitemap.xml.js"));
+    for (const part of ["src/pages/blog", "src/pages/sitemap.xml.ts"]) cpSync(path.join(CODE_ROOT, part), path.join(seed, part), { recursive: true });
+  }
 
   const data = catalogue();
   data.products = data.products.filter((p) => ["iphone-18-pro", "iphone-17-pro", "ipad-mini-7"].includes(p.slug));

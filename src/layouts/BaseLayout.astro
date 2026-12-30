@@ -1,19 +1,21 @@
 ---
+import { getPosts } from "../lib/blog.mjs";
 import Head from "../components/Head.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Scripts from "../components/Scripts.astro";
 
+const showBlog = (await getPosts()).published.length > 0;
 const { path, bodyClass } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en-PH">
-  <Head {...Astro.props} />
+  <Head {...Astro.props} showBlog={showBlog} />
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header path={path} />
+    <Header path={path} showBlog={showBlog} />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer showBlog={showBlog} />
     <Scripts />
   </body>
 </html>

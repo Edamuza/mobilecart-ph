@@ -3,25 +3,27 @@ import { when } from "./layout.js";
 
 /** How a save is described to people, used by both the page and the live status check. */
 export function saveState(job, nowSeconds) {
+  const isDraft = JSON.parse(job.draft || "null")?.post?.status === "draft";
   const slow = job.status === "deploying" && nowSeconds - job.created_at > 20 * 60;
   const text = {
     queued: "Waiting for another save to finish",
     running: `${job.step || "Working"}…`,
-    deploying: slow ? "Saved, but not on the site after 20 minutes. Check the run on GitHub Actions." : "Saved. It should be on the site in about 5 minutes.",
+    deploying: isDraft ? "Saved as a draft. It is not shown on the site." : slow ? "Saved, but not on the site after 20 minutes. Check the run on GitHub Actions." : "Saved. It should be on the site in about 5 minutes.",
     unsure: "The connection to GitHub broke while saving. Checking whether the change arrived…",
-    live: "On the site",
+    live: isDraft ? "Saved as a draft" : "On the site",
     unchanged: "Nothing had changed, so there was nothing to publish",
     failed: "Not saved. The site is unchanged.",
   }[job.status];
   return { status: job.status, text, finished: ["live", "unchanged", "failed"].includes(job.status) };
 }
 
-/** Where to go on from a save: the product or the reviews it was about. */
+/** Where to go on from a save: the product, post or reviews it was about. */
 function nextLinks(job) {
   const draft = JSON.parse(job.draft || "null");
-  if (!draft) return html`<a class="btn btn--quiet" href="/admin/reviews">Reviews</a> <a class="btn btn--quiet" href="/admin/products">Products</a>`;
-  if (job.status === "failed") return html`<a class="btn" href="/admin/products/${draft.isNew ? "new" : draft.product.slug}?draft=${job.id}">Open my changes again</a>`;
-  return html`<a class="btn btn--quiet" href="/admin/products/${draft.product.slug}">Back to ${draft.product.name}</a>`;
+  if (!draft) return html`<a class="btn btn--quiet" href="/admin/reviews">Reviews</a> <a class="btn btn--quiet" href="/admin/products">Products</a> <a class="btn btn--quiet" href="/admin/posts">Posts</a>`;
+  const [section, slug, name] = draft.post ? ["posts", draft.slug, draft.post.title] : ["products", draft.product.slug, draft.product.name];
+  if (job.status === "failed") return html`<a class="btn" href="/admin/${section}/${draft.isNew ? "new" : (draft.post ?? draft.product).slug}?draft=${job.id}">Open my changes again</a>`;
+  return html`<a class="btn btn--quiet" href="/admin/${section}/${slug}">Back to ${name}</a>`;
 }
 
 export function savePage({ job, now }) {

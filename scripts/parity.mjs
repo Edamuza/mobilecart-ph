@@ -4,11 +4,12 @@ import { join } from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { decodeEntities } from "../tools/site-build/lib/html.mjs";
 
-const { values: { golden, dist, page } } = parseArgs({
+const { values: { golden, dist, page, "with-blog": withBlog } } = parseArgs({
   options: {
     golden: { type: "string", default: "/private/tmp/claude-501/swarm-astro/golden" },
     dist: { type: "string", default: "dist" },
     page: { type: "string" },
+    "with-blog": { type: "boolean" },
   },
 });
 
@@ -155,6 +156,11 @@ function difference(a, b, path = "") {
 
 function check() {
   const expected = pages(golden), actual = pages(dist);
+  // Opt in only for builds with published posts. Still check every original page.
+  if (withBlog) {
+    if (!actual.has("blog/index.html")) throw new Error("Missing blog index");
+    for (const file of actual) if (file.startsWith("blog/")) actual.delete(file);
+  }
   let files = unique([...expected, ...actual]);
   if (page !== undefined) {
     const path = page.replace(/^\/+|\/+$/g, "");
@@ -171,7 +177,17 @@ function check() {
       continue;
     }
     try {
-      const read = (root) => extract(readFileSync(join(root, file), "utf8"), file);
+      const read = (root) => {
+        let html = readFileSync(join(root, file), "utf8");
+        if (withBlog && root === dist) {
+          const link = '<a href="/blog/">Blog</a>';
+          const header = html.match(/<header\b.*?<\/header>/s)?.[0];
+          const footer = html.match(/<footer\b.*?<\/footer>/s)?.[0];
+          if (!header?.includes(link) || !footer?.includes(link)) throw new Error("Missing Blog link");
+          html = html.replace(link, "").replace(`<li>${link}</li>`, "");
+        }
+        return extract(html, file);
+      };
       const a = read(golden), b = read(dist);
       const fields = unique([...Object.keys(a), ...Object.keys(b)]);
       const changed = fields.filter((key) => !isDeepStrictEqual(a[key], b[key]));
@@ -188,7 +204,12 @@ function check() {
     try {
       const read = (root) => {
         const bytes = readFileSync(join(root, file));
-        return file === "sitemap.xml" ? sitemap(bytes.toString()) : bytes;
+        if (file !== "sitemap.xml") return bytes;
+        const entries = sitemap(bytes.toString());
+        if (withBlog && root === dist) {
+          for (const url of entries.keys()) if (url.startsWith(origin + "blog/")) entries.delete(url);
+        }
+        return entries;
       };
       if (!isDeepStrictEqual(read(golden), read(dist))) throw new Error("different");
       console.log(file, "equal");

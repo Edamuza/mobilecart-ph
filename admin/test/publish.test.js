@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { createPublisher } from "../src/publish.js";
 import { addReviews } from "../src/reviews.js";
-import { CODE_ROOT, git, pageHtml, startApp, STUB_COMMANDS } from "./helpers.js";
+import { git, HAS_ASTRO, linkModules, pageHtml, startApp, STUB_COMMANDS } from "./helpers.js";
 
 const review = (n) => ({ id: `link-${n}${n}${n}`, source: "link", author: `Ana ${n}`, rating: 5, recommends: null, date: "2026-01-01", text: `Text ${n}`, source_url: "https://g.co/x", hidden: false, order: 0, pages: ["*"] });
 const job = (n, extra = {}) => ({ what: `Add ${n}`, email: "owner@example.com", change: (repo) => { addReviews(repo, [review(n)]); }, ...extra });
@@ -190,15 +190,21 @@ test("a build that breaks shows the error without its stack trace", async (t) =>
   assert.equal(repos.head(), head);
 });
 
-const hasAstro = existsSync(path.join(CODE_ROOT, "node_modules/astro"));
-test("the real npm run build", { skip: !hasAstro && !process.env.CI && "run npm ci in the main folder first" }, async (t) => {
-  const { app, repos, signedIn } = await startApp(t, { commands: { install: STUB_COMMANDS.install } });
-  // The packages of this checkout, in a folder of its own because Astro keeps its cache there.
-  const modules = path.join(repos.repo, "node_modules");
-  mkdirSync(modules);
-  for (const name of readdirSync(path.join(CODE_ROOT, "node_modules"))) {
-    if (name === ".bin" || !name.startsWith(".")) symlinkSync(path.join(CODE_ROOT, "node_modules", name), path.join(modules, name));
+test("a build error leaves out npm's lines, times and the server's folders, and names the post", async (t) => {
+  const fail = (lines) => buildAnd(`printf '%s\\n' "npm notice run build" "13:38:25 [content] Syncing content" ${lines.map((line) => `"${line}"`).join(" ")} >&2; exit 1`);
+  for (const [lines, expected] of [
+    [["p-1.md: Invalid URL", "  Location:", "    $PWD/src/content.config.ts:265:13", "  Stack trace:", "    at x"], "The post at blog/p-1/ was refused: Invalid URL"],
+    [["$PWD/content/posts/p-1.md: Raw HTML is not allowed", "  Location:", "    $PWD/x.ts:1:1"], "The post at blog/p-1/ was refused: Raw HTML is not allowed"],
+    [["Cannot read $PWD/src/x.astro", "  Location:", "    $PWD/x.ts:1:1"], "Cannot read src/x.astro"],
+  ]) {
+    const { app } = await startApp(t, { commands: fail(lines) });
+    assert.equal((await finish(app, app.publisher.start(job(1)))).error, expected);
   }
+});
+
+test("the real npm run build", { skip: !HAS_ASTRO && !process.env.CI && "run npm ci in the main folder first" }, async (t) => {
+  const { app, repos, signedIn } = await startApp(t, { commands: { install: STUB_COMMANDS.install } });
+  linkModules(repos.repo);
 
   const saved = await finish(app, app.publisher.start(job(1)));
   assert.equal(saved.status, "deploying", saved.error);

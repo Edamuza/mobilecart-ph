@@ -2,13 +2,18 @@
 """Check the built site: every local file a page or stylesheet points at must
 exist, every page must have what search engines need (a unique title, a
 description, its own canonical URL and JSON-LD that parses), and the sitemap
-must list exactly the pages we have.
+must list exactly the pages we have. Blog posts must also describe themselves
+as a BlogPosting and keep their title and description short enough for search
+results.
 
     npm run build && python3 .github/scripts/check_site.py [folder]
 
 The folder is the web root to check. Default: dist/ of this checkout.
+No page may be hidden from search engines, except the error page. Only with
+BLOG_DRAFTS=1, for a build that was made with it, posts may be: those are drafts.
 """
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -23,6 +28,9 @@ REQUIRED = [
     "products/iphone/index.html", "products/mac/index.html", "products/ipad/index.html", "products/accessories/index.html",
     "robots.txt",
 ]
+POST = re.compile(r"blog/[^/]+/index\.html")
+POST_FIELDS = ("headline", "datePublished", "author", "publisher")
+TITLE_MAX, DESCRIPTION_MAX = 60, 160
 CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")]+)")
 
 
@@ -111,6 +119,33 @@ def check_head(page, url, titles):
     return errors
 
 
+def nodes(value):
+    """Every object in some JSON-LD, however deep."""
+    if isinstance(value, dict):
+        yield value
+        value = list(value.values())
+    for item in value if isinstance(value, list) else []:
+        yield from nodes(item)
+
+
+def check_post(page, draft):
+    """Problems only a blog post can have. Its canonical and the rest of its head are checked like those of any page."""
+    errors = []
+    for what, text, limit in (("title", page.title, TITLE_MAX), ("description", page.description, DESCRIPTION_MAX)):
+        length = len(" ".join(text.split()))
+        if length > limit:
+            errors.append(f"{what} has {length} characters, the limit is {limit}")
+    found = []
+    for block in page.json_ld:
+        try:
+            found += [node for node in nodes(json.loads(block)) if "BlogPosting" in (node.get("@type"), *(node["@type"] if isinstance(node.get("@type"), list) else []))]
+        except ValueError:
+            pass  # check_head reports it
+    if len(found) != 1:
+        errors.append(f"needs one BlogPosting in its JSON-LD, found {len(found)}")
+    return errors + [f"BlogPosting has no {field}" for node in found[:1] for field in POST_FIELDS if not node.get(field) and not (draft and field == "datePublished")]
+
+
 def check_sitemap(root, pages):
     """Problems with sitemap.xml: unreadable, or not a list of exactly `pages`."""
     try:
@@ -126,8 +161,8 @@ def check_sitemap(root, pages):
     ]
 
 
-def check(root):
-    """(number of links checked, problems) for the site in `root`."""
+def check(root, drafts=False):
+    """(number of links checked, problems) for the site in `root`. `drafts`: it was built with the drafts of the blog."""
     errors = [f"missing file: {file}" for file in REQUIRED if not (root / file).is_file()]
     checked = 0
     titles = {}
@@ -146,8 +181,15 @@ def check(root):
                     errors.append(f"{file}: no closing </html>, file looks cut off")
                 url = None if file == "404.html" else ORIGIN + re.sub(r"(^|/)index\.html$", r"\1", file)
                 errors += [f"{file}: {problem}" for problem in check_head(page, url, titles)]
-                if url and "noindex" not in page.robots:
+                hidden = bool({"noindex", "none"} & {rule.strip() for rule in page.robots.split(",")})
+                is_post = POST.fullmatch(file)
+                draft = bool(drafts and is_post and hidden)
+                if is_post:
+                    errors += [f"{file}: {problem}" for problem in check_post(page, draft)]
+                if url and not hidden:
                     listed.add(url)
+                elif url and not draft:
+                    errors.append(f"{file}: hidden from search engines (noindex)")
         checked += len(links)
         errors += [f"{file}: broken link {link}" for link in links if not exists(root, file, link)]
     return checked, errors + check_sitemap(root, listed)
@@ -161,7 +203,7 @@ def main(args):
     if not root.is_dir():
         print(f"::error::there is no folder {root}: run npm run build first")
         return 1
-    checked, errors = check(root)
+    checked, errors = check(root, drafts=os.environ.get("BLOG_DRAFTS") == "1")
     print(f"{checked} links checked, {len(errors)} problems")
     for error in errors:
         print(f"::error::{error}")

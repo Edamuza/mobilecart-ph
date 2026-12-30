@@ -7,7 +7,9 @@ import { createCollector, manilaDay } from "./collect.js";
 import { getSetting, setSetting } from "./db.js";
 import { cookie, cookieName, FormError, HttpError, readBody, readBytes, readCookies, securityHeaders } from "./http.js";
 import { createFacebookReviews, createGoogleReviews, createQueue, GBP_SCOPE } from "./importers.js";
-import { createPhotos, cwebp, MAX_PHOTO, sitePhoto } from "./photos.js";
+import { createPhotos, cwebp, MAX_PHOTO, postPhoto, sitePhoto } from "./photos.js";
+import { createPostRoutes } from "./post-routes.js";
+import { releaseProduct } from "./posts.js";
 import { schemaProblems } from "../../tools/site-build/lib/schema.mjs";
 import { EMPTY_PRODUCT, productProblems, readProductForm } from "./product-form.js";
 import {
@@ -71,6 +73,7 @@ export function createApp({ config, db, fetch = globalThis.fetch, now = Date.now
     }
   };
   const today = () => manilaDay(seconds());
+  const findPost = createPostRoutes({ config, db, photos, publisher, publish, show, back, today });
 
   async function importFrom(ctx, name, source, sourceUrl) {
     const { reviews: found, skipped, summary } = await source.fetchReviews(sourceUrl);
@@ -235,7 +238,7 @@ export function createApp({ config, db, fetch = globalThis.fetch, now = Date.now
   function draftOf(ctx, isNew, slug) {
     const job = /^\d{1,12}$/.test(ctx.query.get("draft") || "") && publisher.get(Number(ctx.query.get("draft")));
     const draft = job && JSON.parse(job.draft || "null");
-    return draft && draft.isNew === isNew && (isNew || draft.product.slug === slug)
+    return draft?.product && draft.isNew === isNew && (isNew || draft.product.slug === slug)
       ? { ...draft, notice: "These are your changes from the save that failed. Nothing is on the site yet." } : null;
   }
   /**
@@ -310,10 +313,15 @@ export function createApp({ config, db, fetch = globalThis.fetch, now = Date.now
     },
     delete(ctx, product) {
       if (ctx.form.get("sure") !== "yes") throw new HttpError(400, "Tick the box to confirm the deletion.");
-      publish(ctx, `Delete ${product.name}`, (repo) => deleteProduct(repo, product.slug), {
+      publish(ctx, `Delete ${product.name}`, (repo) => {
+        releaseProduct(repo, product.slug);
+        return deleteProduct(repo, product.slug);
+      }, {
         explain(message) {
           const pages = [...message.matchAll(/::error::(\S+): broken link (\S+)/g)].filter(([, , link]) => link.includes(`products/${product.slug}/`)).map(([, page]) => page);
-          return pages.length ? new HttpError(409, `Not deleted: ${[...new Set(pages)].join(", ")} still links to this product, and that page is written by hand. Ask your developer to change it first.`) : null;
+          if (!pages.length) return null;
+          const byHand = pages.some((page) => !page.startsWith("blog/"));
+          return new HttpError(409, `Not deleted: ${[...new Set(pages)].join(", ")} still links to this product${byHand ? ", and that page is written by hand. Ask your developer to change it first." : ". Take the link out of that post first."}`);
         },
       });
     },
@@ -344,6 +352,10 @@ export function createApp({ config, db, fetch = globalThis.fetch, now = Date.now
     if (product && !product[2] && (method === "GET" || method === "POST")) return (ctx) => productRoute(ctx, product[1]);
     const photo = /^\/admin\/(?:photos\/(product|box)|uploads)\/([a-z0-9-]{1,120})\.webp$/.exec(path);
     if (photo && method === "GET") return (ctx) => sendPhoto(ctx, photo[1] ? sitePhoto(config.repoDir, photo[1], photo[2]) : photos.preview(photo[2]));
+    const picture = /^\/admin\/photos\/blog\/([a-z0-9-]{1,100})\/([\w-]{1,100})\.webp$/.exec(path);
+    if (picture && method === "GET") return (ctx) => sendPhoto(ctx, postPhoto(config.repoDir, picture[1], picture[2]));
+    const post = findPost(method, path);
+    if (post) return post;
     const save = /^\/admin\/saves\/(\d{1,12})(\.json)?$/.exec(path);
     if (save && method === "GET") return (ctx) => saveRoute(ctx, save[1], Boolean(save[2]));
     return null;

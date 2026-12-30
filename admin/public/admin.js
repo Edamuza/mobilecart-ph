@@ -92,7 +92,10 @@
     form.addEventListener("change", function (event) {
       if (event.target.name === "visible") event.target.closest("li").setAttribute("data-hidden", event.target.checked ? "no" : "yes");
     });
-    form.addEventListener("submit", function () { dirty = false; });
+    form.addEventListener("submit", function (event) {
+      // A preview opens beside the form, which stays unsaved.
+      if (!event.submitter || !event.submitter.hasAttribute("data-aside")) dirty = false;
+    });
     window.addEventListener("beforeunload", function (event) { if (dirty) event.preventDefault(); });
   });
 
@@ -108,7 +111,7 @@
     if (note) note.remove();
   });
 
-  /* ---------- Product editor ---------- */
+  /* ---------- Product and post editor ---------- */
   var editor = document.querySelector("[data-editor]");
   if (editor) setUpEditor(editor);
 
@@ -136,62 +139,97 @@
     });
 
     /* The choice of first colour follows the names as they are typed. */
-    var choice = form.querySelector("[data-default-colour]");
+    var choice = form.querySelector("[data-default-colour]"); // not in a post
     var chosen = null;
     var colourInputs = function () { return Array.prototype.slice.call(form.querySelectorAll("[data-rows=colour] [data-list] [data-colour-name]")); };
     function syncColours() {
+      if (!choice) return;
       var inputs = colourInputs();
       if (inputs.indexOf(chosen) < 0) chosen = inputs[0] || null;
       choice.textContent = "";
       inputs.forEach(function (input) { choice.add(new Option(input.value || "(no name)", input.value, false, input === chosen)); });
       choice.disabled = !inputs.length;
     }
-    chosen = colourInputs().filter(function (input) { return input.value === choice.value; })[0] || null;
-    syncColours();
-    choice.addEventListener("change", function () { chosen = colourInputs()[choice.selectedIndex]; });
+    if (choice) {
+      chosen = colourInputs().filter(function (input) { return input.value === choice.value; })[0] || null;
+      syncColours();
+      choice.addEventListener("change", function () { chosen = colourInputs()[choice.selectedIndex]; });
+    }
     form.addEventListener("input", function (event) {
       if (event.target.matches("[data-colour-name]")) syncColours();
-      if (event.target.hasAttribute("data-max")) count(event.target);
+      form.querySelectorAll("[data-max]").forEach(function (field) {
+        if (field === event.target || field.getAttribute("data-or") === event.target.name) count(field);
+      });
     });
     form.addEventListener("listchange", syncColours);
 
+    var measure = function (field) { return field.value.replace(/\s+/g, " ").trim().length; };
     function count(field) {
       var max = Number(field.getAttribute("data-max"));
-      var length = field.value.replace(/\s+/g, " ").trim().length;
+      var length = measure(field);
+      // Left empty, this field takes its text from another one.
+      var other = !length && form.elements[field.getAttribute("data-or")];
+      if (other) length = measure(other);
       var note = field.parentNode.querySelector("[data-count]");
-      note.textContent = length + " of " + max + " characters" + (length > max ? ". Too long" : "");
+      note.textContent = (other ? "The title of the post has " : "") + length + " of " + max + " characters" + (length > max ? ". Too long" : "");
       note.classList.toggle("is-over", length > max);
     }
     form.querySelectorAll("[data-max]").forEach(count);
 
-    var faq = form.querySelector("[data-shows]");
-    var toggle = function () { form.querySelector('[data-shown-by="' + faq.getAttribute("data-shows") + '"]').hidden = !faq.checked; };
-    faq.addEventListener("change", toggle);
-    toggle();
+    form.querySelectorAll("[data-shows]").forEach(function (box) {
+      var toggle = function () { form.querySelector('[data-shown-by="' + box.getAttribute("data-shows") + '"]').hidden = !box.checked; };
+      box.addEventListener("change", toggle);
+      toggle();
+    });
+    form.querySelectorAll("[data-switch]").forEach(function (choice) {
+      var name = choice.getAttribute("data-switch") + " ";
+      var update = function () {
+        form.querySelectorAll('[data-shown-for^="' + name + '"]').forEach(function (part) { part.hidden = part.getAttribute("data-shown-for") !== name + choice.value; });
+      };
+      choice.addEventListener("change", update);
+      update();
+    });
 
-    /* The address of a new product follows its name until someone types their own. */
+    form.querySelectorAll("[data-chosen]").forEach(function (note) {
+      var picker = note.closest("details");
+      picker.addEventListener("change", function () { note.textContent = " " + picker.querySelectorAll("input:checked").length + " chosen"; });
+    });
+
+    /* The address of a new product or post follows its name until someone types their own. */
     var slug = form.querySelector("[data-slug]");
     if (slug && !slug.value) {
       var own = false;
+      var source = form.elements[slug.getAttribute("data-slug") || "name"];
       slug.addEventListener("input", function () { own = true; });
-      form.elements.name.addEventListener("input", function () {
-        if (!own) slug.value = form.elements.name.value.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      source.addEventListener("input", function () {
+        if (!own) slug.value = source.value.normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 100).replace(/^-|-$/g, "");
       });
     }
 
+    /* What only makes sense with a photo is hidden without one. */
+    function showPhotoParts(box, hasPhoto) {
+      var clear = box.querySelector("[data-clear]");
+      if (clear) clear.hidden = !hasPhoto;
+      if (box.getAttribute("data-photo") === "blog") form.querySelectorAll("[data-with-photo]").forEach(function (part) { part.hidden = !hasPhoto; });
+    }
+
     /* ---------- Photos: fitted to the site's canvas here, then sent at once ---------- */
-    var CANVAS = { product: [1360, 1360], box: [1120, 1352] };
+    var CANVAS = { product: [1360, 1360], box: [1120, 1352], blog: [1600, 900] };
     var sending = 0;
     var submit = form.querySelector(".savebar .btn");
 
     function fit(file, kind) {
       // createImageBitmap also turns phone photos the right way up.
       return createImageBitmap(file).then(function (picture) {
-        if (Math.max(picture.width, picture.height) < 680) throw new Error("That photo is too small. Use one at least 680 pixels wide or high.");
+        // The cover of a post fills its canvas and loses its edges; other photos are shown whole.
+        var fills = kind === "blog";
+        if (fills ? picture.width < 800 || picture.height < 450 : Math.max(picture.width, picture.height) < 680) {
+          throw new Error("That photo is too small. Use one at least " + (fills ? "800 pixels wide and 450 high." : "680 pixels wide or high."));
+        }
         var canvas = document.createElement("canvas");
         canvas.width = CANVAS[kind][0];
         canvas.height = CANVAS[kind][1];
-        var scale = Math.min(canvas.width / picture.width, canvas.height / picture.height);
+        var scale = Math[fills ? "max" : "min"](canvas.width / picture.width, canvas.height / picture.height);
         var width = Math.round(picture.width * scale);
         var height = Math.round(picture.height * scale);
         var context = canvas.getContext("2d");
@@ -225,7 +263,8 @@
         picture.alt = "New photo";
         picture.src = "/admin/uploads/" + answer.id + ".webp";
         box.querySelector("[data-view]").replaceChildren(picture);
-        status.textContent = "Ready. Save to publish it.";
+        status.textContent = kind === "blog" ? "Ready. Save to keep it." : "Ready. Save to publish it.";
+        showPhotoParts(box, true);
         announce();
       }).catch(function (error) {
         status.textContent = error instanceof TypeError ? "The photo could not be sent. Check your connection and try again." : error.message;
@@ -239,7 +278,9 @@
       var box = event.target.closest("[data-photo]");
       box.querySelectorAll("input[type=hidden]").forEach(function (field) { field.value = ""; });
       box.querySelector("[data-view]").textContent = "No photo";
-      box.querySelector("[data-photo-status]").textContent = "Removed. Save to publish.";
+      box.querySelector("[data-photo-status]").textContent = box.getAttribute("data-photo") === "blog" ? "Removed. Save to keep it that way." : "Removed. Save to publish.";
+      showPhotoParts(box, false);
+      box.querySelector("[type=file]").focus();
       announce();
     });
   }

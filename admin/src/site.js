@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import config from "../../tools/site-build/config.json" with { type: "json" };
+import { readPosts } from "./post-file.js";
 
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Pages under products/ that list products instead of describing one.
@@ -12,6 +13,8 @@ function scan(repoDir) {
   const { products } = JSON.parse(readFileSync(path.join(repoDir, "data/products.json"), "utf8"));
   const pages = new Set([...config.static_pages, ...config.listing_pages].map((page) => `/${page.path}`));
   for (const { slug } of products) pages.add(`/products/${slug}/`);
+  const posts = readPosts(repoDir).filter((post) => post.status === "published");
+  for (const page of posts.length ? ["", ...posts.map((post) => `${post.slug}/`)] : []) pages.add(`/blog/${page}`);
   return { pages, products: new Map(products.map((p) => [p.slug, p.name])), at: Date.now() };
 }
 

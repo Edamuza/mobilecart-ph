@@ -2,13 +2,17 @@
   "name": "mobilecart-ph",
   "private": true,
   "type": "module",
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "7.5.3"
+    "@astrojs/markdown-satteri": "0.5.1",
+    "astro": "7.5.3",
+    "yaml": "2.9.1"
   }
 }
