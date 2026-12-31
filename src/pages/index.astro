@@ -25,14 +25,20 @@ const page = staticPage(
     </div>
 
     <div class="home-hero__stage">
-      <div class="layer home-hero__glow" data-parallax="0.4" data-parallax-from="top" aria-hidden="true"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="2200"><img width="1395" height="959" src="/assets/images/home/hero-glow.webp" alt="" decoding="async" fetchpriority="low" /></div></div>
+      <div class="layer home-hero__glow" data-parallax="0.4" data-parallax-from="top" aria-hidden="true"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="2200"><img width="1395" height="959" src="/assets/images/home/hero-glow.webp" srcset="/assets/images/home/hero-glow-1120.webp 1120w, /assets/images/home/hero-glow-1280.webp 1280w, /assets/images/home/hero-glow.webp 1395w" sizes="calc(min((100vw - 36px) / 0.701, 96vw + 160px, max(380px, 115svh - 210px), 1140px) * 1.35)" alt="" decoding="async" fetchpriority="low" /></div></div>
       <div class="layer home-hero__duo" data-parallax="0.26" data-parallax-from="top">
         <div data-reveal="fade" data-reveal-delay="350" data-reveal-duration="1200">
+          <!-- preload="metadata": the parser pulls only the clip's header, the
+               poster is the picture on first paint, and main.js asks for the
+               data at script time so the bytes never race it. A reduced-motion
+               visitor never downloads the clip at all. No role attribute:
+               role="img" on <video> is not an appropriate role; aria-label
+               alone keeps the accessible name. -->
           <video class="home-hero__video" data-play-once data-play-delay="900"
             data-still="/assets/images/home/iphone-duo-fold-open.webp"
             poster="/assets/images/home/iphone-duo-fold-closed.webp"
-            width="1600" height="1000" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
-            role="img" aria-label="iPhone Duo in Night Sky unfolding to its full inner display">
+            width="1600" height="1000" muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+            aria-label="iPhone Duo in Night Sky unfolding to its full inner display">
             <source src="/assets/videos/iphone-duo-fold-sm.mp4" type="video/mp4" media="(max-width: 640px), (max-height: 500px)" />
             <source src="/assets/videos/iphone-duo-fold.mp4" type="video/mp4" />
           </video>
@@ -106,7 +112,7 @@ const page = staticPage(
         <a class="link-arrow" href="/products/iphone/">See iPhones</a>
       </div>
       <div class="cat-card__media">
-        <div class="layer cat-iphone" data-parallax="0.08" data-parallax-max="0 60"><div data-reveal="rise" data-reveal-delay="250"><img width="933" height="702" src="/assets/images/home/cat-iphone.webp" alt="iPhone 17 Pro, iPhone Air and iPhone 17" decoding="async" loading="lazy" /></div></div>
+        <div class="layer cat-iphone" data-parallax="0.08" data-parallax-max="0 60"><div data-reveal="rise" data-reveal-delay="250"><img width="933" height="702" src="/assets/images/home/cat-iphone.webp" srcset="/assets/images/home/cat-iphone-480.webp 480w, /assets/images/home/cat-iphone.webp 933w" sizes="(max-width: 767px) calc(0.67553 * (100vw - 28px)), min(0.67553 * (50vw - 20.5px), 475px)" alt="iPhone 17 Pro, iPhone Air and iPhone 17" decoding="async" loading="lazy" /></div></div>
         <div class="cat-card__fade" aria-hidden="true"></div>
       </div>
     </article>
@@ -118,7 +124,7 @@ const page = staticPage(
         <a class="link-arrow" href="/products/ipad/">See iPads</a>
       </div>
       <div class="cat-card__media">
-        <div class="layer cat-ipad" data-parallax="0.06"><div data-reveal="zoom" data-reveal-delay="300"><img width="1194" height="675" src="/assets/images/home/cat-ipad.webp" alt="The iPad lineup" decoding="async" loading="lazy" /></div></div>
+        <div class="layer cat-ipad" data-parallax="0.06"><div data-reveal="zoom" data-reveal-delay="300"><img width="1194" height="675" src="/assets/images/home/cat-ipad.webp" srcset="/assets/images/home/cat-ipad-360.webp 360w, /assets/images/home/cat-ipad-650.webp 650w, /assets/images/home/cat-ipad.webp 1194w" sizes="(max-width: 767px) calc(0.91489 * (100vw - 28px)), min(0.91489 * (50vw - 20.5px), 643px)" alt="The iPad lineup" decoding="async" loading="lazy" /></div></div>
         <div class="cat-card__fade" aria-hidden="true"></div>
       </div>
     </article>
@@ -130,7 +136,7 @@ const page = staticPage(
         <a class="link-arrow" href="/products/mac/">See Macs</a>
       </div>
       <div class="cat-card__media">
-        <div class="layer cat-mac" data-parallax="0.1" data-parallax-rotate="-1"><div data-reveal="tilt" data-reveal-delay="250"><img width="610" height="543" src="/assets/images/home/cat-mac.webp" alt="Two MacBook Pros, one open, one closed" decoding="async" loading="lazy" /></div></div>
+        <div class="layer cat-mac" data-parallax="0.1" data-parallax-rotate="-1"><div data-reveal="tilt" data-reveal-delay="250"><img width="610" height="543" src="/assets/images/home/cat-mac.webp" srcset="/assets/images/home/cat-mac-400.webp 400w, /assets/images/home/cat-mac.webp 610w" sizes="(max-width: 767px) calc(0.56596 * (100vw - 28px)), min(0.56596 * (50vw - 20.5px), 398px)" alt="Two MacBook Pros, one open, one closed" decoding="async" loading="lazy" /></div></div>
         <div class="cat-card__fade" aria-hidden="true"></div>
       </div>
     </article>
@@ -143,12 +149,12 @@ const page = staticPage(
       </div>
       <!-- Anchored to the card, not the picture area: its arm is cut flat and
            has to start on the card's top edge at every width. -->
-      <div class="layer acc-watch" data-parallax="-0.12" data-parallax-max="60 0"><div data-reveal="sink" data-reveal-delay="1000" data-reveal-duration="1900"><img width="532" height="798" src="/assets/images/home/acc-watch.webp" alt="A hand holding an Apple Watch" decoding="async" loading="lazy" /></div></div>
+      <div class="layer acc-watch" data-parallax="-0.12" data-parallax-max="60 0"><div data-reveal="sink" data-reveal-delay="1000" data-reveal-duration="1900"><img width="532" height="798" src="/assets/images/home/acc-watch.webp" srcset="/assets/images/home/acc-watch-125.webp 125w, /assets/images/home/acc-watch-170.webp 170w, /assets/images/home/acc-watch.webp 532w" sizes="(max-width: 603px) calc(0.18 * (100vw - 28px)), (max-width: 767px) calc(0.24 * (100vw - 28px)), min(0.24 * (50vw - 20.5px), 169px)" alt="A hand holding an Apple Watch" decoding="async" loading="lazy" /></div></div>
       <div class="cat-card__media">
-        <div class="layer acc-cases" data-parallax="0.12"><div data-reveal="from-left" data-reveal-delay="200" data-reveal-duration="1500"><img width="482" height="861" src="/assets/images/home/acc-cases.webp" alt="Colourful iPhone cases" decoding="async" loading="lazy" /></div></div>
-        <div class="layer acc-earpods" data-parallax="-0.06" data-parallax-max="0 40"><div data-reveal="sink" data-reveal-delay="480" data-reveal-duration="1500"><img width="292" height="756" src="/assets/images/home/acc-earpods.webp" alt="EarPods" decoding="async" loading="lazy" /></div></div>
-        <div class="layer acc-airpods" data-parallax="0.16"><div data-reveal="rise" data-reveal-delay="640" data-reveal-duration="1400"><img width="438" height="718" src="/assets/images/home/acc-airpods.webp" alt="AirPods Pro and case" decoding="async" loading="lazy" /></div></div>
-        <div class="layer acc-band" data-parallax="0.07" data-parallax-rotate="2.5"><div data-reveal="tilt" data-reveal-delay="820" data-reveal-duration="1600"><img width="567" height="628" src="/assets/images/home/acc-band.webp" alt="WHOOP bands" decoding="async" loading="lazy" /></div></div>
+        <div class="layer acc-cases" data-parallax="0.12"><div data-reveal="from-left" data-reveal-delay="200" data-reveal-duration="1500"><img width="482" height="861" src="/assets/images/home/acc-cases.webp" srcset="/assets/images/home/acc-cases-240.webp 240w, /assets/images/home/acc-cases.webp 482w" sizes="(max-width: 603px) calc(0.32 * (100vw - 28px)), (max-width: 767px) calc(0.34 * (100vw - 28px)), min(0.34 * (50vw - 20.5px), 239px)" alt="Colourful iPhone cases" decoding="async" loading="lazy" /></div></div>
+        <div class="layer acc-earpods" data-parallax="-0.06" data-parallax-max="0 40"><div data-reveal="sink" data-reveal-delay="480" data-reveal-duration="1500"><img width="292" height="756" src="/assets/images/home/acc-earpods.webp" srcset="/assets/images/home/acc-earpods-110.webp 110w, /assets/images/home/acc-earpods.webp 292w" sizes="(max-width: 767px) calc(0.15532 * (100vw - 28px)), min(0.15532 * (50vw - 20.5px), 109px)" alt="EarPods" decoding="async" loading="lazy" /></div></div>
+        <div class="layer acc-airpods" data-parallax="0.16"><div data-reveal="rise" data-reveal-delay="640" data-reveal-duration="1400"><img width="438" height="718" src="/assets/images/home/acc-airpods.webp" srcset="/assets/images/home/acc-airpods-170.webp 170w, /assets/images/home/acc-airpods.webp 438w" sizes="(max-width: 767px) calc(0.23298 * (100vw - 28px)), min(0.23298 * (50vw - 20.5px), 164px)" alt="AirPods Pro and case" decoding="async" loading="lazy" /></div></div>
+        <div class="layer acc-band" data-parallax="0.07" data-parallax-rotate="2.5"><div data-reveal="tilt" data-reveal-delay="820" data-reveal-duration="1600"><img width="567" height="628" src="/assets/images/home/acc-band.webp" srcset="/assets/images/home/acc-band-235.webp 235w, /assets/images/home/acc-band.webp 567w" sizes="(max-width: 767px) calc(0.32787 * (100vw - 28px)), min(0.32787 * (50vw - 20.5px), 231px)" alt="WHOOP bands" decoding="async" loading="lazy" /></div></div>
         <div class="cat-card__fade" style="height:39%" aria-hidden="true"></div>
       </div>
     </article>
@@ -213,11 +219,11 @@ const page = staticPage(
        The strip slides sideways as the page scrolls past it. -->
   <section class="customers" aria-label="Our customers">
     <div class="customers__track" role="group" aria-label="Customer photos" tabindex="0">
-      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="0" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-1.webp" alt="Two customers with their new Apple devices at the MobileCart PH store" loading="lazy" decoding="async" /></figure>
-      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="110" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-2.webp" alt="A customer collecting a new MacBook at the MobileCart PH store" loading="lazy" decoding="async" /></figure>
-      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="220" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-3.webp" alt="Two customers with their MobileCart PH order" loading="lazy" decoding="async" /></figure>
-      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="330" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-4.webp" alt="Customers with new iPhones beside the MobileCart PH display case" loading="lazy" decoding="async" /></figure>
-      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="440" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-5.webp" alt="A group of customers with their new iPhones at the MobileCart PH counter" loading="lazy" decoding="async" /></figure>
+      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="0" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-1.webp" srcset="/assets/images/home/customers-1-380.webp 380w, /assets/images/home/customers-1-530.webp 530w, /assets/images/home/customers-1.webp 1000w" sizes="(max-width: 1000px) calc(0.78 * (100vw - 41px)), clamp(240px, 26.042vw, 500px)" alt="Two customers with their new Apple devices at the MobileCart PH store" loading="lazy" decoding="async" /></figure>
+      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="110" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-2.webp" srcset="/assets/images/home/customers-2-380.webp 380w, /assets/images/home/customers-2-530.webp 530w, /assets/images/home/customers-2.webp 1000w" sizes="(max-width: 1000px) calc(0.78 * (100vw - 41px)), clamp(240px, 26.042vw, 500px)" alt="A customer collecting a new MacBook at the MobileCart PH store" loading="lazy" decoding="async" /></figure>
+      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="220" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-3.webp" srcset="/assets/images/home/customers-3-380.webp 380w, /assets/images/home/customers-3-530.webp 530w, /assets/images/home/customers-3.webp 1000w" sizes="(max-width: 1000px) calc(0.78 * (100vw - 41px)), clamp(240px, 26.042vw, 500px)" alt="Two customers with their MobileCart PH order" loading="lazy" decoding="async" /></figure>
+      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="330" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-4.webp" srcset="/assets/images/home/customers-4-380.webp 380w, /assets/images/home/customers-4-530.webp 530w, /assets/images/home/customers-4.webp 1000w" sizes="(max-width: 1000px) calc(0.78 * (100vw - 41px)), clamp(240px, 26.042vw, 500px)" alt="Customers with new iPhones beside the MobileCart PH display case" loading="lazy" decoding="async" /></figure>
+      <figure class="customers__card" data-reveal="zoom" data-reveal-watch=".customers" data-reveal-delay="440" style="margin:0"><img width="1000" height="1200" src="/assets/images/home/customers-5.webp" srcset="/assets/images/home/customers-5-380.webp 380w, /assets/images/home/customers-5-530.webp 530w, /assets/images/home/customers-5.webp 1000w" sizes="(max-width: 1000px) calc(0.78 * (100vw - 41px)), clamp(240px, 26.042vw, 500px)" alt="A group of customers with their new iPhones at the MobileCart PH counter" loading="lazy" decoding="async" /></figure>
     </div>
   </section>
 

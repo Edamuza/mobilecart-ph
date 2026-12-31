@@ -87,9 +87,18 @@ check "certificate is valid for 30 more days" openssl x509 -in "$certificate" -n
 expect "private key is readable by root only" 'root 600' "$(stat -c '%U %a' "/etc/nginx/ssl/$DOMAIN/privkey.pem" 2>/dev/null || true)"
 
 echo "== Site (asking $IP directly, not through Cloudflare)"
-for path in / /products/ /about/ /contact/ /assets/css/style.css; do
+for path in / /products/ /about/ /contact/; do
   expect "$path opens" 200 "$(status "https://$DOMAIN$path")"
 done
+# The build gives each stylesheet a content-hashed address (style.<8 hex>.css),
+# so read the address the home page links instead of asking for a fixed name.
+stylesheet=$(request "https://$DOMAIN/" | grep -o '/assets/css/style\.[0-9a-f]\{8\}\.css' | head -n 1 || true)
+expect "the home page links the hashed stylesheet" '/assets/css/style\.[0-9a-f]{8}\.css' "$stylesheet"
+if [ -n "$stylesheet" ]; then
+  expect "$stylesheet opens" 200 "$(status "https://$DOMAIN$stylesheet")"
+else
+  check "the home page's stylesheet opens" false
+fi
 expect "http goes to https" "https://$DOMAIN/" "$(location "http://$DOMAIN/")"
 expect "www goes to the main address" "https://$DOMAIN/about/" "$(location "https://www.$DOMAIN/about/")"
 live=$(request "https://$DOMAIN/deploy/version")

@@ -42,8 +42,8 @@
   --inset: max(var(--gutter), (100% - var(--measure)) / 2);
   --band-y: clamp(64px, 6.25vw, 120px);
 
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Inter Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-inter: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
   /* Keep the design curve at a 16px root. Scale the viewport term too,
      so larger default text still grows between the rem bounds. */

@@ -13,7 +13,12 @@ const page = staticPage(
   <!-- ================= HERO (Figma 887:20) ================= -->
   <section class="about-hero">
     <div class="about-hero__bg" data-parallax="0.35" data-parallax-max="120" aria-hidden="true">
-      <img width="1281" height="941" src="/assets/images/about/store.webp" alt="" fetchpriority="low" />
+      <!-- No srcset here on purpose: the cover crop is driven by the box
+           height (the bg spans 160% of the hero), so the needed source width
+           is max(100vw, 1.6 * hero-height * 1281/941) — far above the 730w
+           variant at every realistic height. The original file is also the
+           LCP element, so it stays at full quality like the baseline. -->
+      <img width="1281" height="941" src="/assets/images/about/store.webp" alt="" fetchpriority="high" />
     </div>
     <div class="about-hero__copy">
       <h1 class="about-hero__title" data-reveal-text>The story behind <em>MobileCart PH</em></h1>
@@ -29,15 +34,15 @@ const page = staticPage(
       <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="10">In mid-2020, as the pandemic shuttered malls and physical stores, Prince and Valeri recognized a massive demand for reliable devices to support remote work and study-from-home setups. MobileCart began humbly as an Instagram-only shop, sourcing sealed, authentic Apple products and delivering them safely around Metro Manila.</p>
     </div>
     <div class="macs">
-      <div class="layer mac-1" data-parallax="0.18" data-parallax-x="-0.03"><div data-reveal="from-right" data-reveal-delay="150" data-reveal-duration="1500"><img width="814" height="716" src="/assets/images/about/mac-1.webp" alt="MacBook Pro in Space Black" decoding="async" loading="lazy" /></div></div>
-      <div class="layer mac-2" data-parallax="0.08" data-parallax-x="0.04" data-parallax-rotate="1"><div data-reveal="from-right" data-reveal-delay="380" data-reveal-duration="1500"><img width="796" height="714" src="/assets/images/about/mac-2.webp" alt="MacBook Air in Sky Blue" decoding="async" loading="lazy" /></div></div>
-      <div class="layer mac-3" data-parallax="-0.03" data-parallax-rotate="-1"><div data-reveal="rise" data-reveal-delay="620" data-reveal-duration="1600"><img width="946" height="714" src="/assets/images/about/mac-3.webp" alt="MacBook Air in Yellow" decoding="async" loading="lazy" /></div></div>
+      <div class="layer mac-1" data-parallax="0.18" data-parallax-x="-0.03"><div data-reveal="from-right" data-reveal-delay="150" data-reveal-duration="1500"><img width="814" height="716" src="/assets/images/about/mac-1.webp" srcset="/assets/images/about/mac-1-320.webp 320w, /assets/images/about/mac-1-440.webp 440w, /assets/images/about/mac-1-660.webp 660w, /assets/images/about/mac-1.webp 814w" sizes="(max-width: 1000px) min(calc(0.6705 * (100vw - 41px)), 375px), min(max(241px, 21.19vw), 407px)" alt="MacBook Pro in Space Black" decoding="async" loading="lazy" /></div></div>
+      <div class="layer mac-2" data-parallax="0.08" data-parallax-x="0.04" data-parallax-rotate="1"><div data-reveal="from-right" data-reveal-delay="380" data-reveal-duration="1500"><img width="796" height="714" src="/assets/images/about/mac-2.webp" srcset="/assets/images/about/mac-2-320.webp 320w, /assets/images/about/mac-2-440.webp 440w, /assets/images/about/mac-2-650.webp 650w, /assets/images/about/mac-2.webp 796w" sizes="(max-width: 1000px) min(calc(0.6553 * (100vw - 41px)), 367px), min(max(236px, 20.71vw), 398px)" alt="MacBook Air in Sky Blue" decoding="async" loading="lazy" /></div></div>
+      <div class="layer mac-3" data-parallax="-0.03" data-parallax-rotate="-1"><div data-reveal="rise" data-reveal-delay="620" data-reveal-duration="1600"><img width="946" height="714" src="/assets/images/about/mac-3.webp" srcset="/assets/images/about/mac-3-370.webp 370w, /assets/images/about/mac-3-520.webp 520w, /assets/images/about/mac-3-770.webp 770w, /assets/images/about/mac-3.webp 946w" sizes="(max-width: 1000px) min(calc(0.77924 * (100vw - 41px)), 436px), min(max(281px, 24.63vw), 473px)" alt="MacBook Air in Yellow" decoding="async" loading="lazy" /></div></div>
     </div>
   </section>
 
   <!-- ================= WHY "MOBILECART PH"? (Figma 887:30) ================= -->
   <section class="why-name">
-    <div class="layer why-name__art" data-parallax="0.1" data-parallax-max="80"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="1800"><img width="1248" height="923" src="/assets/images/about/cart-podium.webp" alt="Apple devices on a glowing podium under the MobileCart logo" decoding="async" loading="lazy" /></div></div>
+    <div class="layer why-name__art" data-parallax="0.1" data-parallax-max="80"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="1800"><img width="1248" height="923" src="/assets/images/about/cart-podium.webp" srcset="/assets/images/about/cart-podium-660.webp 660w, /assets/images/about/cart-podium-990.webp 990w, /assets/images/about/cart-podium.webp 1248w" sizes="(max-width: 1000px) min(100vw - 41px, 560px), clamp(560px, 62.76vw, 1205px)" alt="Apple devices on a glowing podium under the MobileCart logo" decoding="async" loading="lazy" /></div></div>
     <div class="why-name__copy">
       <h2 class="split-title" data-reveal-text>Why &ldquo;MobileCart PH&rdquo;?</h2>
       <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="10">You might have known us as Apple Cart PH. As the shop grew beyond one brand and one product line, the name became MobileCart PH — a cart for every mobile gadget, from the Philippines. Same owners, same team, same store. If you see &ldquo;Apple Cart PH&rdquo; on an old post, that&rsquo;s still us.</p>
@@ -109,6 +114,6 @@ const page = staticPage(
       <p class="body-copy" data-reveal-text="words" data-reveal-delay="150" data-reveal-stagger="14">@mobilecart.ph on Instagram and @mobilecartph on Facebook and TikTok are the official places to reach us.</p>
       <div data-reveal data-reveal-delay="300"><a class="btn" href="https://www.instagram.com/mobilecart.ph/">Follow @mobilecart.ph</a></div>
     </div>
-    <div class="layer online__art" data-parallax="-0.08" data-parallax-max="60"><div data-reveal="rise" data-reveal-delay="150" data-reveal-duration="1800"><img width="1672" height="881" src="/assets/images/about/find-online.webp" alt="Apple devices around an Instagram logo and the MobileCart app icon" decoding="async" loading="lazy" /></div></div>
+    <div class="layer online__art" data-parallax="-0.08" data-parallax-max="60"><div data-reveal="rise" data-reveal-delay="150" data-reveal-duration="1800"><img width="1672" height="881" src="/assets/images/about/find-online.webp" srcset="/assets/images/about/find-online-660.webp 660w, /assets/images/about/find-online-900.webp 900w, /assets/images/about/find-online.webp 1672w" sizes="(max-width: 1000px) min(100vw - 41px, 560px), min(61.563vw, 897px)" alt="Apple devices around an Instagram logo and the MobileCart app icon" decoding="async" loading="lazy" /></div></div>
   </section>
 </BaseLayout>

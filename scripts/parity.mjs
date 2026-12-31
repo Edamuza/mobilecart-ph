@@ -64,6 +64,10 @@ function extract(html, file) {
     const [src, ...size] = item.trim().split(/\s+/);
     return [url(src), ...size];
   });
+  // The old site hand-bumped versions (style.css?v=12); the Astro build content-hashes
+  // instead (style.3772d1f5.css). Compare the file an address points at, not the address.
+  const plain = (address) => address && address.replace(/[?#].*$/, "")
+    .replace(/^(.*\/assets\/(?:css|js|fonts)\/[^/]+)\.[0-9a-f]{8}(\.[a-z0-9]+)$/, "$1$2");
 
   const result = { lang: null, title: [], canonical: [], "JSON-LD": [], headings: [] };
   const body = [], links = [], images = [], scripts = [], styles = [];
@@ -107,10 +111,10 @@ function extract(html, file) {
     if (tag === "link") {
       const rel = (attrs.rel ?? "").toLowerCase().split(/\s+/);
       if (rel.includes("canonical")) result.canonical.push(url(attrs.href));
-      if (rel.includes("stylesheet")) styles.push(url(attrs.href));
+      if (rel.includes("stylesheet")) styles.push(plain(url(attrs.href)));
     }
     if (tag === "script") {
-      if (attrs.src !== undefined) scripts.push(url(attrs.src));
+      if (attrs.src !== undefined) scripts.push(plain(url(attrs.src)));
       if (attrs.type?.toLowerCase() === "application/ld+json") result["JSON-LD"].push(JSON.parse(raw));
     }
     if (tag === "a" && attrs.href !== undefined) links.push(url(attrs.href));

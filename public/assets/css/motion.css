@@ -37,6 +37,14 @@
 .js [data-reveal-text] { visibility: hidden; }
 .js [data-reveal-text].is-reveal-ready { visibility: visible; }
 
+/* Exception: words-mode paragraphs. The module shows them whole — there is
+   no mask structure to build and nothing to measure against the web font,
+   so hiding them until fonts.ready only keeps real text invisible for no
+   visual gain. Painted from the first render, they are the largest text on
+   the page; the split modes above keep their gate. (Mirror of the instant
+   branch in reveal.js: words mode on a <p>.) */
+.js p[data-reveal-text="words"] { visibility: visible; }
+
 /* Line mode stacks masks in a flex column: block siblings would collapse the
    negative bleed margins into each other and shift every line up. */
 [data-reveal-text].is-reveal-ready:not([data-reveal-text="words"]) {

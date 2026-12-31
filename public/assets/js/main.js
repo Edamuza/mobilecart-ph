@@ -185,6 +185,14 @@
 
     if (reduce.matches || video.error || !window.IntersectionObserver) return showStill();
 
+    /* The markup keeps preload="metadata" so the parser only pulls the clip's
+       header — the poster above it is what the first paint shows. The data
+       itself is asked for here, at script time, after the stylesheets are in:
+       playback still has the head start it needs to start on cue, the clip's
+       bytes never race the first paint, and a reduced-motion visitor (caught
+       by the early return above) never fetches them at all. */
+    if (video.preload !== "auto") video.preload = "auto";
+
     video.addEventListener("ended", finish);
     /* A <source> skipped by its media query also reports an error, and the
        browser moves on to the next. Only the last one failing is the end. */

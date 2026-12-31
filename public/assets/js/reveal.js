@@ -186,6 +186,18 @@
     item.el.classList.remove(REVEALED);
   }
 
+  /* Words-mode paragraphs are revealed whole (see init): no mask, no
+     measuring, no animation. Waiting for the web font before showing them
+     only keeps real text invisible — the stylesheet already paints them,
+     this lands the matching classes early so nothing down the line ever
+     sees them as pending. Split modes still need the font gate below. */
+  function showParagraphs() {
+    var paragraphs = document.querySelectorAll('p[data-reveal-text="words"]');
+    for (var i = 0; i < paragraphs.length; i++) {
+      paragraphs[i].classList.add(READY, REVEALED);
+    }
+  }
+
   function init() {
     var nodes = document.querySelectorAll(SELECTOR);
     if (!nodes.length) return;
@@ -340,6 +352,7 @@
      in. Wait for the fonts, but never hold the text hidden for long: if they
      are slow, split against the fallback and re-split once they land. */
   function start() {
+    showParagraphs();
     var fonts = document.fonts;
     if (!fonts || !fonts.ready) {
       init();

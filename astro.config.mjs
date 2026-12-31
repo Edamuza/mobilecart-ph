@@ -2,6 +2,7 @@ import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
+import optimize from "./src/integrations/optimize.mjs";
 
 // Astro copies public/ wholesale, including photos belonging to unpublished posts.
 const blogImages = {
@@ -26,5 +27,5 @@ export default defineConfig({
   trailingSlash: "always",
   build: { format: "directory" },
   outDir: "dist",
-  integrations: [blogImages],
+  integrations: [blogImages, optimize({ inlineCss: false })],
 });

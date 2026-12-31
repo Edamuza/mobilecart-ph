@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The build writes each route to a directory with an `index.html` in `dist/`. Files in `public/`, including `robots.txt` and the versioned CSS and JavaScript assets, are copied unchanged. Serve only `dist/` as the public site. See [deployment instructions](deploy/README.md) for production.
+The build writes each route to a directory with an `index.html` in `dist/`. Files in `public/` are copied unchanged, except CSS, JavaScript and fonts: the build minifies the CSS and JavaScript and gives all three content-hashed names (`style.<8 hex>.css`), rewriting every reference in the built pages (`src/integrations/optimize.mjs`). Serve only `dist/` as the public site. See [deployment instructions](deploy/README.md) for production.
 
 ## Compare a build with a reference
 

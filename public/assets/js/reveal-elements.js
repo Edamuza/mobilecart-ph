@@ -155,9 +155,13 @@
   if (reduced.addEventListener) reduced.addEventListener("change", onPrefChange);
   else if (reduced.addListener) reduced.addListener(onPrefChange);
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start);
-  } else {
-    start();
-  }
+  /* This file loads at the end of <body>, after every reveal target is
+     parsed, and its classes decide visibility only after the stylesheets
+     are applied — so the first layout that can paint anything is also the
+     first one that can reveal it. Starting here (rather than at
+     DOMContentLoaded) puts the above-the-fold entrances at the first
+     render instead of a beat behind it; the observer below still owns
+     everything that scrolls into view later. A deferred load lands after
+     parsing too, so both script modes run against the full DOM. */
+  start();
 })();

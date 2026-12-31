@@ -7,7 +7,7 @@ const current = path.startsWith("/products/") ? "/products/" : path.startsWith("
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__logo" href="/" aria-label="MobileCart PH home">
-      <img src="/assets/images/brand/logo-nav.webp" alt="MobileCart" width="520" height="102" />
+      <img src="/assets/images/brand/logo-nav-260.webp" alt="MobileCart" width="260" height="51" srcset="/assets/images/brand/logo-nav-260.webp 260w, /assets/images/brand/logo-nav.webp 520w" sizes="130px" />
     </a>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
       {links.map(([href, label]) => <a href={href} aria-current={href === current ? "page" : undefined}>{label}</a>)}

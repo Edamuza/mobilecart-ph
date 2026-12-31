@@ -73,7 +73,7 @@ function makeSeed() {
     writeFileSync(path.join(seed, file), content);
   };
   for (const part of [".gitignore", "package.json", "package-lock.json", "astro.config.mjs", "tsconfig.json", "tools/site-build", "data/schema", ".github/scripts/check_site.py",
-    "src/content.config.ts", "src/lib", "src/layouts", "src/components", "public/robots.txt", "public/assets/css", "public/assets/js",
+    "src/content.config.ts", "src/lib", "src/layouts", "src/components", "src/integrations", "public/robots.txt", "public/assets/css", "public/assets/js", "public/assets/fonts",
     "public/assets/images/icons", "public/assets/images/brand", "public/assets/images/about", "public/assets/images/products/placeholder.svg", "public/assets/images/pdp/why-store.webp"]) {
     cpSync(path.join(CODE_ROOT, part), path.join(seed, part), { recursive: true });
   }

@@ -32,14 +32,15 @@ const share = new URL(image.path, config.origin).href;
   <meta name="twitter:image" content={share} />
   <meta name="twitter:image:alt" content={image.alt} />
   <link rel="icon" href="/assets/images/brand/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Inter is self-hosted (see /assets/css/fonts.css and /assets/fonts/OFL.txt);
+       the address is rewritten to the content-hashed file at build time. -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-300-800.woff2" />
   {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
-  <link rel="stylesheet" href="/assets/css/motion.css?v=4" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=12" />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/motion.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
   {path.startsWith("/blog/") && <>
-    <link rel="stylesheet" href="/assets/css/blog.css?v=3" />
+    <link rel="stylesheet" href="/assets/css/blog.css" />
     {Astro.props.showBlog && <link rel="alternate" type="application/rss+xml" title="MobileCart PH Blog" href="/blog/rss.xml" />}
   </>}
   <!-- Lets the reveal CSS hide its targets only when JS can animate them. -->
