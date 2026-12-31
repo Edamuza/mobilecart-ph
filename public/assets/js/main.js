@@ -289,18 +289,43 @@
     };
 
     var sync = function () {
+      var left = rail.scrollLeft;
       var max = rail.scrollWidth - rail.clientWidth - 2;
-      prev.disabled = rail.scrollLeft <= 2;
-      next.disabled = rail.scrollLeft >= max;
+      prev.disabled = left <= 2;
+      next.disabled = left >= max;
     };
+
+    /* sync() reads layout (scrollLeft, scrollWidth, clientWidth), and a
+       read with a dirty style tree forces a recalculation of its own. In a
+       fling the rail can deliver several scroll events per frame, so
+       running it once per frame through the same sync() keeps the arrows'
+       behaviour identical without multiplying that cost. A height-only
+       resize (iOS toolbar collapse) cannot change a horizontal rail's
+       width, so resize skips scheduling until innerWidth actually moves. */
+    var railFrame = 0;
+    var lastWidth = window.innerWidth;
+    function railScheduled() {
+      railFrame = 0;
+      sync();
+    }
+    function railOnScroll() {
+      if (railFrame) return;
+      railFrame = requestAnimationFrame(railScheduled);
+    }
+    function railOnResize() {
+      var width = window.innerWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      railOnScroll();
+    }
 
     function move(direction) {
       rail.scrollBy({ left: direction * step(), behavior: reducedMotion.matches ? "instant" : "smooth" });
     }
     prev.addEventListener("click", function () { move(-1); });
     next.addEventListener("click", function () { move(1); });
-    rail.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
+    rail.addEventListener("scroll", railOnScroll, { passive: true });
+    window.addEventListener("resize", railOnResize);
     sync();
   });
 
@@ -542,6 +567,26 @@
 
       apply();
     });
+  })();
+
+  /* ---------- Stock dot: give the pulse a rest while it is off screen ----------
+     The in-stock dot pulses on an endless box-shadow animation, and an
+     animated box-shadow repaints the dot's layer for every frame of the
+     2 s cycle — a cycle that never stops, even once the dot has scrolled
+     a screen away and nothing of it can be seen. The stylesheet pauses
+     the animation for a dot carrying is-offscreen (the rule sits with the
+     .stock__state::before one in style.css); all this block does is flip
+     that class, so a dot on screen pulses exactly as it always did, and
+     the reduced-motion rule there is left to do its own job. */
+  (function () {
+    var dots = document.querySelectorAll(".stock__state");
+    if (!dots.length || !window.IntersectionObserver) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+      });
+    });
+    dots.forEach(function (dot) { observer.observe(dot); });
   })();
 
   /* ---------- Product gallery ----------

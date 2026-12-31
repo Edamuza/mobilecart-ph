@@ -170,7 +170,7 @@
 
 /* ============================================================
    PARALLAX — assets/js/parallax.js
-   The script writes its offset to --parallax and nothing else, so an element
+   The fallback writes its offset to --parallax, so an element
    that already carries a transform of its own keeps it by composing the two:
 
      transform: translateY(-50%) translate3d(0, var(--parallax, 0px), 0);
@@ -190,6 +190,40 @@
   [data-parallax].is-near { will-change: transform; }
 }
 
+/* Animate the transform itself. Animating a registered custom property
+   would still need a main-thread style update for each scroll position. */
+@supports (animation-timeline: view()) and (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-parallax].has-timeline {
+      --before: var(--rise-range, var(--enter));
+      --after: var(--fall-range, var(--leave));
+      --start-y: var(--rise-y, calc(-1 * var(--before) * var(--slope)));
+      animation-name: var(--parallax-motion, parallax);
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      --parallax-range: cover calc(50% - var(--before)) cover calc(50% + var(--after));
+      animation-range: var(--parallax-range);
+    }
+
+    [data-parallax-from="top"].has-timeline {
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--after);
+    }
+  }
+
+  @keyframes parallax {
+    from {
+      transform: translate3d(calc(-1 * var(--before) * var(--drift, 0)), var(--start-y), 0)
+        rotate(var(--start-turn, 0deg));
+    }
+    to {
+      transform: translate3d(calc(var(--after) * var(--drift, 0)), calc(var(--after) * var(--slope)), 0)
+        rotate(var(--end-turn, 0deg));
+    }
+  }
+}
+
 [data-parallax-axis="x"] {
   transform: translate3d(var(--parallax, 0px), 0, 0);
 }
@@ -197,6 +231,7 @@
 .parallax-frame {
   position: relative;
   overflow: hidden;
+  overflow: clip;
 }
 
 .parallax-bleed {

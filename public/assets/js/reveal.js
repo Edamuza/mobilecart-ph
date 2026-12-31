@@ -35,6 +35,7 @@
 
   var items = []; // { el, mode, needsRemeasure, revealed }
   var observer = null;
+  var lastWidth = window.innerWidth;
 
   function number(el, attr, fallback) {
     var value = parseFloat(el.getAttribute(attr));
@@ -117,6 +118,7 @@
     var frag = document.createDocumentFragment();
     var lines = [];
     var i;
+    var authoredBreaks = false;
 
     if (item.mode === "words") {
       var words = el.textContent.replace(/\s+/g, " ").trim().split(" ");
@@ -128,7 +130,11 @@
       }
     } else {
       var groups;
+      /* Read the authored markup, not the split DOM: from here on the
+         teardown below drops every <br> from the element, so a check made
+         after it could never see an authored break. */
       if (el.querySelector("br")) {
+        authoredBreaks = true;
         groups = groupsFromBreaks(el);
       } else if (el.children.length) {
         // contains markup — reveal in one piece rather than destroy it
@@ -172,8 +178,12 @@
       if (!isNaN(duration)) inner.style.transitionDuration = Math.min(duration, 650) + "ms";
     }
 
+    /* Only a heading split on *measured* breaks can re-split usefully:
+       authored <br> groups keep their breaks at any width, and a single
+       measured line has nothing to re-wrap. The <br> test uses the flag
+       captured above, before the teardown emptied the element. */
     item.needsRemeasure =
-      item.mode !== "words" && !el.querySelector("br") && lines.length > 1;
+      item.mode !== "words" && !authoredBreaks && lines.length > 1;
   }
 
   function reveal(item) {
@@ -199,6 +209,7 @@
   }
 
   function init() {
+    lastWidth = window.innerWidth;
     var nodes = document.querySelectorAll(SELECTOR);
     if (!nodes.length) return;
 
@@ -339,10 +350,20 @@
     });
   }
 
+  /* iOS fires resize whenever its toolbars collapse or expand — a height-only
+     change that cannot move a line break. Skip resize events whose viewport
+     width has not changed so headings are not torn down mid-scroll; genuine
+     width changes (rotation, desktop resize) still re-split after debounce. */
   var resizeTimer = null;
   window.addEventListener("resize", function () {
+    if (window.innerWidth === lastWidth) return;
     if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(remeasureAll, 180);
+    resizeTimer = setTimeout(function () {
+      var width = window.innerWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      remeasureAll();
+    }, 180);
   });
 
   /* Line measuring has to happen against the metrics the text will actually
