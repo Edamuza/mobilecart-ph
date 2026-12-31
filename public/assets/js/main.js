@@ -140,6 +140,8 @@
     var delay = Number(video.getAttribute("data-play-delay")) || 0;
     var visible = false;
     var finished = false;
+    var ready = false;
+    var started = false;
     var timer;
     var observer;
 
@@ -162,9 +164,40 @@
       video.load();
     }
 
+    /* Get the whole clip before play() is called. Safari drops the poster the
+       moment play() runs, so a clip still on its way left an empty space where
+       the phone was, and then a wait. Until the clip is ready the poster stays. */
+    function fetchClip() {
+      var source = Array.prototype.find.call(video.querySelectorAll("source"), function (item) {
+        return !item.media || window.matchMedia(item.media).matches;
+      });
+      fetch(source.src, { priority: "low" }).then(function (response) {
+        if (!response.ok) throw new Error("clip " + response.status);
+        return response.blob();
+      }).then(function (blob) {
+        if (finished) return;
+        function go() {
+          if (ready) return;
+          ready = true;
+          if (!delay) sync();
+        }
+        video.addEventListener("canplaythrough", go, { once: true });
+        // src before preload, or the browser fetches the <source> again.
+        // iPhones need the load() call to get going.
+        video.src = URL.createObjectURL(blob);
+        video.preload = "auto";
+        video.load();
+        // The clip is all here, so never wait on an event that may not come
+        // (Low Power Mode holds it back).
+        setTimeout(go, 1000);
+      }).catch(showStill);
+    }
+
     function play() {
       if (finished || !visible || document.hidden || reduce.matches) return;
       delay = 0;
+      if (!ready) return;
+      started = true;
       /* Asked here, not at load: every video reports NO_SOURCE for a moment
          while the browser is still choosing between its <source>s. */
       if (video.networkState === video.NETWORK_NO_SOURCE) return showStill();
@@ -185,13 +218,10 @@
 
     if (reduce.matches || video.error || !window.IntersectionObserver) return showStill();
 
-    /* The markup keeps preload="metadata" so the parser only pulls the clip's
-       header — the poster above it is what the first paint shows. The data
-       itself is asked for here, at script time, after the stylesheets are in:
-       playback still has the head start it needs to start on cue, the clip's
-       bytes never race the first paint, and a reduced-motion visitor (caught
-       by the early return above) never fetches them at all. */
-    if (video.preload !== "auto") video.preload = "auto";
+    /* The markup says preload="none", so nothing is pulled until here and a
+       reduced-motion visitor (caught by the early return above) never fetches
+       the clip at all. */
+    fetchClip();
 
     video.addEventListener("ended", finish);
     /* A <source> skipped by its media query also reports an error, and the
@@ -207,7 +237,9 @@
       /* Judged by height alone: on a phone the clip's white margins hang off
          both sides, so its visible AREA never gets near the whole. */
       var entry = entries[entries.length - 1];
-      var shown = entry.intersectionRect.height >= entry.boundingClientRect.height * 0.55;
+      /* Once it is unfolding, let it finish: only leaving the screen pauses it. */
+      var share = entry.intersectionRect.height / (entry.boundingClientRect.height || 1);
+      var shown = started ? share > 0 : share >= 0.55;
       if (shown === visible) return;
       visible = shown;
       sync();

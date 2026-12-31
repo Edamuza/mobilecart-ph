@@ -28,16 +28,16 @@ const page = staticPage(
       <div class="layer home-hero__glow" data-parallax="0.4" data-parallax-from="top" aria-hidden="true"><div data-reveal="zoom" data-reveal-delay="100" data-reveal-duration="2200"><img width="1395" height="959" src="/assets/images/home/hero-glow-560.webp" alt="" decoding="async" fetchpriority="low" /></div></div>
       <div class="layer home-hero__duo" data-parallax="0.26" data-parallax-from="top">
         <div data-reveal="fade" data-reveal-delay="350" data-reveal-duration="1200">
-          <!-- preload="metadata": the parser pulls only the clip's header, the
-               poster is the picture on first paint, and main.js asks for the
-               data at script time so the bytes never race it. A reduced-motion
+          <!-- preload="none": the poster is the picture on first paint, and
+               main.js fetches the whole clip before it plays, so the phone
+               never blinks out while a clip is still arriving. A reduced-motion
                visitor never downloads the clip at all. No role attribute:
                role="img" on <video> is not an appropriate role; aria-label
                alone keeps the accessible name. -->
           <video class="home-hero__video" data-play-once data-play-delay="900"
             data-still="/assets/images/home/iphone-duo-fold-open.webp"
             poster="/assets/images/home/iphone-duo-fold-closed.webp"
-            width="1600" height="1000" muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback
+            width="1600" height="1000" muted playsinline preload="none" disablepictureinpicture disableremoteplayback
             aria-label="iPhone Duo in Night Sky unfolding to its full inner display">
             <source src="/assets/videos/iphone-duo-fold-sm.mp4" type="video/mp4" media="(max-width: 640px), (max-height: 500px)" />
             <source src="/assets/videos/iphone-duo-fold.mp4" type="video/mp4" />
