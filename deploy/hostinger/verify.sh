@@ -114,6 +114,53 @@ for path in /SOURCE_SHA /.git/config /.git/HEAD /README.md /deploy/README.md /de
   expect "$path is hidden" 404 "$(status "https://$DOMAIN$path")"
 done
 
+echo "== Markdown copies"
+no_header() { ! grep -qi "^$1:" <<<"$2"; }
+browser_accept='text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+browser_headers=$(request "https://$DOMAIN/" -H "Accept: $browser_accept" -o /dev/null -D - | tr -d '\r')
+check "browser Accept gets HTML on /" grep -qi '^content-type: text/html' <<<"$browser_headers"
+check "browser Accept has no X-Robots-Tag on /" no_header "x-robots-tag" "$browser_headers"
+served_browser_html() { cmp -s "$SITE_DIR/site/index.html" <(request "https://$DOMAIN/" -H "Accept: $browser_accept"); }
+check "browser Accept serves byte-identical HTML" served_browser_html
+wildcard_headers=$(request "https://$DOMAIN/" -H "Accept: text/markdown;q=0.9, */*" -o /dev/null -D - | tr -d '\r')
+check "wildcard Accept prefers HTML on /" grep -qi '^content-type: text/html' <<<"$wildcard_headers"
+for path in /deploy/index.html.md /__md/index.html.md; do
+  expect "$path is hidden" 404 "$(status "https://$DOMAIN$path" -H 'Accept: text/markdown')"
+done
+md_direct_hdrs=$(request "https://$DOMAIN/index.html.md" -o /dev/null -D - | tr -d '\r')
+md_direct_code=$(status "https://$DOMAIN/index.html.md")
+if [ "$md_direct_code" = 200 ]; then
+  check "direct /index.html.md carries X-Robots-Tag: noindex" grep -qi '^x-robots-tag: noindex$' <<<"$md_direct_hdrs"
+fi
+if [ -f "$SITE_DIR/site/index.html.md" ]; then
+  expect "direct /index.html.md opens" 200 "$md_direct_code"
+  check "direct /index.html.md is text/markdown" grep -qi '^content-type: text/markdown; charset=utf-8$' <<<"$md_direct_hdrs"
+  check "direct /index.html.md has canonical Link" grep -qi "^link: <https://$DOMAIN/>; rel=\"canonical\"$" <<<"$md_direct_hdrs"
+  check "direct /index.html.md has Vary: Accept" grep -qi '^vary: accept$' <<<"$md_direct_hdrs"
+  check "direct /index.html.md has Cache-Control: no-cache" grep -qi '^cache-control: no-cache$' <<<"$md_direct_hdrs"
+  served_direct_md() { cmp -s "$SITE_DIR/site/index.html.md" <(request "https://$DOMAIN/index.html.md"); }
+  check "direct /index.html.md matches built file" served_direct_md
+
+  md_neg_hdrs=$(request "https://$DOMAIN/" -H 'Accept: text/markdown' -o /dev/null -D - | tr -d '\r')
+  expect "Accept: text/markdown on / opens" 200 "$(status "https://$DOMAIN/" -H 'Accept: text/markdown')"
+  check "Accept: text/markdown returns text/markdown" grep -qi '^content-type: text/markdown; charset=utf-8$' <<<"$md_neg_hdrs"
+  check "Accept: text/markdown sends Cache-Control: no-store" grep -qi '^cache-control: no-store$' <<<"$md_neg_hdrs"
+  check "Accept: text/markdown carries X-Robots-Tag: noindex" grep -qi '^x-robots-tag: noindex$' <<<"$md_neg_hdrs"
+  check "Accept: text/markdown has canonical Link" grep -qi "^link: <https://$DOMAIN/>; rel=\"canonical\"$" <<<"$md_neg_hdrs"
+  check "Accept: text/markdown has Vary: Accept" grep -qi '^vary: accept$' <<<"$md_neg_hdrs"
+  served_neg_md() { cmp -s "$SITE_DIR/site/index.html.md" <(request "https://$DOMAIN/" -H 'Accept: text/markdown'); }
+  check "Accept: text/markdown body matches built file" served_neg_md
+else
+  printf 'skip  Markdown body checks (%s/site/index.html.md not in build yet)\n' "$SITE_DIR"
+  expect "direct /index.html.md is 404 before build lands" 404 "$md_direct_code"
+  md_neg_hdrs=$(request "https://$DOMAIN/" -H 'Accept: text/markdown' -o /dev/null -D - | tr -d '\r')
+  expect "Accept: text/markdown falls back to 200 before build lands" 200 "$(status "https://$DOMAIN/" -H 'Accept: text/markdown')"
+  check "Accept: text/markdown falls back to HTML before build lands" grep -qi '^content-type: text/html' <<<"$md_neg_hdrs"
+  check "Accept: text/markdown fallback has no X-Robots-Tag" no_header "x-robots-tag" "$md_neg_hdrs"
+  served_fallback_html() { cmp -s "$SITE_DIR/site/index.html" <(request "https://$DOMAIN/" -H 'Accept: text/markdown'); }
+  check "Accept: text/markdown fallback body is byte-identical HTML" served_fallback_html
+fi
+
 if [ "$SKIP_ADMIN" = 1 ]; then
   echo "== Admin app: skipped"
 else

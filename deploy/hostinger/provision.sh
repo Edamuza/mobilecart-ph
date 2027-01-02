@@ -170,7 +170,8 @@ preflight() {
   step "Check this machine and the kit"
   local f os
   for f in "$KIT/nginx-mobilecart.ph.conf" "$KIT/mobilecart-admin.service" \
-    "$KIT"/mobilecart-admin-update.{sh,service,path} "$KIT"/../mobilecart-deploy.{sh,service,timer}; do
+    "$KIT"/mobilecart-admin-update.{sh,service,path} "$KIT"/../mobilecart-deploy.{sh,service,timer} \
+    "$KIT/../nginx-markdown-maps.conf" "$KIT/../nginx-markdown-locations.conf"; do
     [ -f "$f" ] || die "missing $f. Run this from a complete checkout of the repo."
   done
   # shellcheck source=/dev/null
@@ -591,8 +592,12 @@ certificate_problem() {
 SITE_ENABLED=0
 web_server() {
   step "nginx: serve $DOMAIN"
-  local ssl=/etc/nginx/ssl/$DOMAIN available=/etc/nginx/sites-available/$DOMAIN problem old=""
-  run install -d -m 0755 /etc/nginx/ssl
+  local ssl=/etc/nginx/ssl/$DOMAIN available=/etc/nginx/sites-available/$DOMAIN \
+    snippets=/etc/nginx/snippets \
+    maps_dest=/etc/nginx/snippets/mobilecart-markdown-maps.conf \
+    locs_dest=/etc/nginx/snippets/mobilecart-markdown-locations.conf \
+    problem old="" old_maps="" old_locs="" tmp
+  run install -d -m 0755 /etc/nginx/ssl "$snippets"
   run install -d -m 0700 "$ssl"
   if [ "$DRY_RUN" = 0 ]; then
     problem=$(certificate_problem "$ssl")
@@ -600,17 +605,24 @@ web_server() {
     chown root:root "$ssl"/*.pem
     chmod 0600 "$ssl/privkey.pem"
     if [ -f "$available" ]; then old=$(mktemp); cp "$available" "$old"; fi
+    if [ -f "$maps_dest" ]; then old_maps=$(mktemp); cp "$maps_dest" "$old_maps"; fi
+    if [ -f "$locs_dest" ]; then old_locs=$(mktemp); cp "$locs_dest" "$old_locs"; fi
   else
     note "+ check the certificate in $ssl: key matches, not expiring, covers $DOMAIN"
   fi
+  put_file "$maps_dest" 0644 root:root <"$KIT/../nginx-markdown-maps.conf"
+  sed "s/mobilecart\.ph/$DOMAIN/g" "$KIT/../nginx-markdown-locations.conf" | put_file "$locs_dest" 0644 root:root
   sed "s/mobilecart\.ph/$DOMAIN/g" "$KIT/nginx-mobilecart.ph.conf" | put_file "$available" 0644 root:root
   run ln -sfn "$available" "/etc/nginx/sites-enabled/$DOMAIN"
   run rm -f /etc/nginx/sites-enabled/default
   if ! run nginx -t; then
-    if [ -n "$old" ]; then cp "$old" "$available"; else rm -f "/etc/nginx/sites-enabled/$DOMAIN"; fi
+    if [ -n "$old" ]; then cp "$old" "$available"; else rm -f "/etc/nginx/sites-enabled/$DOMAIN" "$available"; fi
+    if [ -n "$old_maps" ]; then cp "$old_maps" "$maps_dest"; else rm -f "$maps_dest"; fi
+    if [ -n "$old_locs" ]; then cp "$old_locs" "$locs_dest"; else rm -f "$locs_dest"; fi
+    for tmp in "$old" "$old_maps" "$old_locs"; do [ -z "$tmp" ] || rm -f "$tmp"; done
     die "nginx rejected the new config; the previous one was put back and nginx was not reloaded"
   fi
-  [ -z "$old" ] || rm -f "$old"
+  for tmp in "$old" "$old_maps" "$old_locs"; do [ -z "$tmp" ] || rm -f "$tmp"; done
   run systemctl enable --now nginx
   run systemctl reload nginx
   SITE_ENABLED=1

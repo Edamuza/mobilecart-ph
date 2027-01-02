@@ -203,6 +203,8 @@ If you copied the certificate (step 3, option A), make a new one with option B a
 
 Pages and admin code update themselves after a push to `main`. Files in `deploy/` run as root, so they change only when you apply them.
 
+**Order when rolling out Markdown page copies (server rule first):** apply the `deploy/` nginx rules on **both** Hostinger (`provision.sh`, which installs the snippets first and puts the old config back if `nginx -t` fails) and Contabo (see `deploy/README.md`, with backup and rollback) **before** merging the Astro Markdown build change to `main`. With the old build, the new nginx rules stay clean (HTML fallback and `404` on `.md`), and `verify.sh` checks both states safely. Shipping the build first would expose bare `index.html.md` files without `X-Robots-Tag: noindex` or a canonical `Link`. Merge the build second, re-run `sudo /opt/mobilecart-kit/deploy/hostinger/verify.sh` (and check live through Cloudflare that `Accept: text/markdown` is not cached for browsers), and add the `<head>` alternate link last. Each of the three steps is a separate merge to `main` with only its own files; the list is in `deploy/README.md`, "Rollout order for Markdown page copies".
+
 **Back up the admin's database.** Click statistics, the history of saves and the places of hidden products exist only there, not on GitHub. Turn on Hostinger's backups, and for a copy of your own:
 
 ```
